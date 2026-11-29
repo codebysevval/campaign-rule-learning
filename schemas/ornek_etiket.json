@@ -1,0 +1,15 @@
+{
+  "urun_id": "p001",
+  "url": "https://www.idefix.com/ORNEK-URL-GERCEK-DEGIL",
+  "urun_adi": "ORNEK URUN (gercek degil, bicim gostermek icin)",
+  "guncel_fiyat": 899.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": 1199.0,
+  "indirim_yuzdesi": 25.0,
+  "sepette_indirim": { "var": true, "deger": "Sepette %10 indirim", "nihai_fiyat": 809.1 },
+  "kupon": { "var": false, "kod": null, "kosul": null },
+  "ucretsiz_kargo": { "var": true, "kosul": "Ornek: 300 TL ve uzeri siparislerde" },
+  "kampanya_metni": "Ornek kampanya metni",
+  "kampanya_kosullari": null,
+  "kaynak": { "yontem": "etiket", "kural_surumu": null, "toplama_zamani": null }
+}

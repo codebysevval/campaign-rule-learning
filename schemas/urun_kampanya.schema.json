@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UrunKampanyaKaydi",
+  "description": "Bir ürün sayfasının kampanya/promosyon kaydı. Hem elle etiketler hem sistem çıktısı için ortak şema. Durum ayrımı: 'var': false veya düz alanlarda null = sayfada bu öğe yok (kontrol edildi); nesne alanın kendisi null = belirsiz / etiketlenemedi / kural bulamadı.",
+  "x-sema-surumu": "1.0",
+  "type": "object",
+  "required": [
+    "urun_id", "url", "urun_adi", "guncel_fiyat", "para_birimi",
+    "eski_fiyat", "indirim_yuzdesi", "sepette_indirim", "kupon",
+    "ucretsiz_kargo", "kampanya_metni", "kampanya_kosullari"
+  ],
+  "properties": {
+    "urun_id": {
+      "type": "string",
+      "pattern": "^p\\d{3}$",
+      "description": "Ürün kimliği, ör. p001"
+    },
+    "url": { "type": "string", "format": "uri" },
+    "urun_adi": { "type": "string", "minLength": 1 },
+    "guncel_fiyat": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Sayfada görünen güncel satış fiyatı (sepette indirim hariç)"
+    },
+    "para_birimi": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "eski_fiyat": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "Üstü çizili eski fiyat; yoksa null"
+    },
+    "indirim_yuzdesi": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "description": "Ondalık olabilir (ör. 12.5); sayfada yazan rozet/yüzde, yoksa null"
+    },
+    "sepette_indirim": {
+      "type": ["object", "null"],
+      "required": ["var", "deger", "nihai_fiyat"],
+      "properties": {
+        "var": { "type": "boolean" },
+        "deger": {
+          "type": ["string", "null"],
+          "description": "Sayfadaki ifade, ör. 'Sepette %10 indirim'"
+        },
+        "nihai_fiyat": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "description": "Sayfada açıkça yazan sepet fiyatı; yazmıyorsa null (hesaplanmaz)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "kupon": {
+      "type": ["object", "null"],
+      "required": ["var", "kod", "kosul"],
+      "properties": {
+        "var": { "type": "boolean" },
+        "kod": { "type": ["string", "null"] },
+        "kosul": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "ucretsiz_kargo": {
+      "type": ["object", "null"],
+      "required": ["var", "kosul"],
+      "properties": {
+        "var": { "type": "boolean" },
+        "kosul": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "kampanya_metni": { "type": ["string", "null"] },
+    "kampanya_kosullari": { "type": ["string", "null"] },
+    "cikarim_durumu": {
+      "type": "object",
+      "description": "Sistem çıktısında alan bazında durum; etiketlerde isteğe bağlı",
+      "additionalProperties": {
+        "enum": ["bulundu", "yok", "bulunamadi", "belirsiz"]
+      }
+    },
+    "kaynak": {
+      "type": "object",
+      "required": ["yontem"],
+      "properties": {
+        "yontem": {
+          "enum": ["etiket", "sabit_kural", "sayfa_basi_llm", "ogrenilen_kural", "hibrit"]
+        },
+        "kural_surumu": { "type": ["string", "null"] },
+        "toplama_zamani": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
