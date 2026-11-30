@@ -3,3 +3,4 @@ __pycache__/
 .env
 data/html/*
 !data/html/.gitkeep
+config/user_agent.txt
