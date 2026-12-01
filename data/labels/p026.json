@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p026",
+  "url": "https://www.idefix.com/bigjoy-bigwhey-whey-protein-classic-2520g-72-servis-cikolata-p-1205678",
+  "urun_adi": "Bigjoy Sports Bigjoy BIGWHEY Whey Protein Classic 2520g 72 Servis Çikolata",
+  "guncel_fiyat": 5890.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Bigjoy Mağazasında Sepette %13 İndirim | Seçili Ürünlerde Sepette İndirim! | Sepette %15 İndirim",
+    "nihai_fiyat": 4355.65
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL | 200 TL | Alt Limit: 2.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": false,
+    "kosul": null
+  },
+  "kampanya_metni": "Bigjoy Mağazasında Sepette %13 İndirim | Seçili Ürünlerde Sepette İndirim! | Sepette %15 İndirim",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
