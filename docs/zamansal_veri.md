@@ -3,7 +3,7 @@
 Kampanyalar zamanla başlar, değişir ve biter. Aynı ürün sayfasının farklı haftalardaki hali, kural öğrenme yaklaşımını
 "sayfa yapısı veya içerik değiştiğinde ne olur?" sorusuyla sınamamızı sağlar. Bu belge, indirme takvimini ve kayıt düzenini tanımlar.
 
-> Durum: öneri taslağı. Elifnur Görmez ile teyit edilecek; gerekirse danışmanla konuşulacak.
+> Durum: öneri taslağı. Ekip içinde teyit edilecek; gerekirse danışmanla konuşulacak.
 
 ## Takvim
 

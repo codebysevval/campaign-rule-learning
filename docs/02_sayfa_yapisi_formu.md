@@ -1,6 +1,6 @@
 # Sayfa yapısı (DOM) incelemesi formu
 
-> **Durum: eksik.** Bu dosya Elifnur Görmez'in `DOM_incelemesi.xlsx` çalışmasının aktarımıdır (29–30.11.2026).
+> **Durum: eksik.** Bu dosya `docs/ham_belgeler/DOM_incelemesi.xlsx` çalışmasının aktarımıdır (29–30.11.2026).
 > Plan "gerçek seçicileri forma yaz" der; kaynak dosyada `KODLAR` sütunu `#VALUE!` hatası verdiği için seçiciler **yoktur**.
 > İncelenen 17 sayfa `data/urun_listesi.csv` içinde **yer almaz** (farklı sayfalar). Seçiciler ve öğrenme havuzu eşleşmesi tamamlanacak.
 

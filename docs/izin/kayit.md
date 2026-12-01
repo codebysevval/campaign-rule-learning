@@ -15,7 +15,7 @@ Not: Ekran görüntüleri dosyaların yalnızca ilk bölümünü gösterir; ası
 
 ## Kullanım şartları incelemesi
 
-Bu bölüm henüz doldurulmadı. Elifnur Görmez ön incelemede engel görmediğini bildirdi; yazılı kayıt aşağıya eklenecek.
+Bu bölüm henüz doldurulmadı. Ön incelemede engel görülmediği bildirildi; yazılı kayıt aşağıya eklenecek.
 
 | Site | Şartlar sayfası (URL) | İnceleyen | Tarih | Otomatik erişim / akademik kullanım hakkında bulgu |
 |---|---|---|---|---|
