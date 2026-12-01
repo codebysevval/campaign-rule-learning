@@ -1,0 +1,30 @@
+{
+  "urun_id": "p031",
+  "url": "https://www.idefix.com/slazenger-smart-katlanir-ofis-masali-egimli-hazir-kurulumlu-kosu-bandi-p-12158422",
+  "urun_adi": "Slazenger Smart Katlanır-Ofis Masalı-Eğimli-Hazır Kurulumlu Koşu Bandı",
+  "guncel_fiyat": 17999.90,
+  "para_birimi": "TRY",
+  "eski_fiyat": 18999.90,
+  "indirim_yuzdesi": 5,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "350 TL ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
