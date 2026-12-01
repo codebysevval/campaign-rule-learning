@@ -1,0 +1,30 @@
+{
+  "urun_id": "p033",
+  "url": "https://www.idefix.com/okuma-outrax-or-4000sga-11bb-olta-makinesi-p-14542389",
+  "urun_adi": "Okuma Outrac OR-4000SGA 1+1BB Olta Makinesi",
+  "guncel_fiyat": 1200.00,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette %22 İndirim",
+    "nihai_fiyat": 936.00
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Sepette %22 İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
