@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p018",
+  "url": "https://www.idefix.com/apple-macbook-pro-m5-pro-24-gb-1-tb-ssd-142-mgdr4tua-uzay-siyahi-apple-turkiye-garantili-p-21786742",
+  "urun_adi": "Apple Macbook Pro M5 Pro 24 Gb 1 Tb Ssd 14.2\" Mgdr4Tu/A Uzay Siyahı - Apple Türkiye Garantili",
+  "guncel_fiyat": 140000.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim Fırsatı",
+    "nihai_fiyat": 138600.0
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "Sepette indirim fırsatı | 350 TL ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
