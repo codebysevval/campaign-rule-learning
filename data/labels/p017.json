@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p017",
+  "url": "https://www.idefix.com/epson-ecotank-l3260-fotokopi-tarayici-wifi-direct-tankli-murekkep-puskurtmeli-yazici-p-800519",
+  "urun_adi": "Epson EcoTank L3260 Fotokopi + Tarayıcı + Wifi Direct + Tanklı Mürekkep Püskürtmeli Yazıcı",
+  "guncel_fiyat": 11053.80,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "350 TL ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
