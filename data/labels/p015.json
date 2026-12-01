@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p015",
+  "url": "https://www.idefix.com/lenovo-ideapad-pro-5-14imh9-intel-ultra-5-225h-32gb-1tb-ssd-14-oled-83jk002btr-freedos-tasinabilir-bilgisayar-p-16952270",
+  "urun_adi": "Lenovo Ideapad Pro 5 14IMH9 Intel Ultra 5-225H 32GB 1tb SSD 14\" OLED 83JK002BTR Freedos Taşınabilir Bilgisayar",
+  "guncel_fiyat": 86857.59,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim",
+    "nihai_fiyat": 83643.86
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "Sepette İndirim | 350 TL ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
