@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p020",
+  "url": "https://www.idefix.com/thermalright-assassin-spirit-120-plus-v2-120mm-intel-amd-uyumlu-hava-sogutucu-p-5291598",
+  "urun_adi": "Thermal Right Thermalright Assassin Spirit 120 Plus V2 120Mm Intel-Amd Uyumlu Hava Soğutucu",
+  "guncel_fiyat": 1470.46,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim",
+    "nihai_fiyat": 1455.76
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "Sepette indirim | Sepette indirim fırsatı | 350tl ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
