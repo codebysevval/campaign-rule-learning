@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p025",
+  "url": "https://www.idefix.com/funky-chairs-tenteli-golgelikli-kamp-sandalyesi-haki-p-3416628",
+  "urun_adi": "Funky Chairs Tenteli Gölgelikli Kamp Sandalyesi - Haki",
+  "guncel_fiyat": 3900.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "350 TL ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
