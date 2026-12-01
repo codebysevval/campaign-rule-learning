@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p019",
+  "url": "https://www.idefix.com/samsung-galaxy-tab-s10-fe-plus-sm-x620-mavi-128-gb-131-tablet-p-9518555",
+  "urun_adi": "Samsung Galaxy Tab S10 Fe Plus Sm-X620 Mavi 128 Gb 13.1\" Tablet",
+  "guncel_fiyat": 30000.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim Fırsatı",
+    "nihai_fiyat": 28500.0
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "Sepette indirim fırsatı | 350 TL ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
