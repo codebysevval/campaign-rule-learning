@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p021",
+  "url": "https://www.idefix.com/thermalright-tl-m12qr-argb-120mm-kasa-fani-p-13263473",
+  "urun_adi": "Thermalright Tl-M12Qr Argb 120Mm Kasa Fanı",
+  "guncel_fiyat": 764.29,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim",
+    "nihai_fiyat": 756.65
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "Sepette indirim | Sepette indirim fırsatı | 350tl ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
