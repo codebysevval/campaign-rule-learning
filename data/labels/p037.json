@@ -1,0 +1,30 @@
+{
+  "urun_id": "p037",
+  "url": "https://www.idefix.com/lufian-laon-smart-erkek-polo-tisort-haki-p-8194003",
+  "urun_adi": "LUFIAN Lufian Laon Smart Erkek Polo Tişört Haki",
+  "guncel_fiyat": 584.99,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL | 100 TL Alt Limit: 1.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
