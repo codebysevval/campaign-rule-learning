@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p022",
+  "url": "https://www.idefix.com/stanley-10-09382-004-klasik-kasikli-040-litre-celik-yemek-termosu-yesil-p-1013162",
+  "urun_adi": "Stanley 10-09382-004 Klasik Kaşıklı 0,40 Litre Çelik Yemek Termosu - Yeşil",
+  "guncel_fiyat": 1300.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim",
+    "nihai_fiyat": 1157.0
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
