@@ -30,12 +30,12 @@ Durum: ilk sürüm (01.12.2026). Şema v1.0'a ve proje kararlarına dayanır. Si
 | `guncel_fiyat` | Sepete eklemeden önce ürün sayfasında görünen **ana satış fiyatı**. Sayı olarak yaz: nokta ondalık, binlik ayracı yok | `1199.9` |
 | `para_birimi` | Büyük harf, üç harf | `"TRY"` |
 | `eski_fiyat` | **Üstü çizili** fiyat. Yoksa `null` | `1499.0` |
-| `indirim_yuzdesi` | Sayfada **yazan** indirim yüzdesi (ondalık olabilir). Yazmıyorsa `null`. Fiyatlardan hesaplama | `25.0` |
+| `indirim_yuzdesi` | Yalnızca tek başına duran bir yüzde rozeti varsa (ondalık olabilir). Cümle içindeki yüzde (örn. "Sepette %35 İndirim") buraya yazılmaz, sepette_indirim.deger içinde kalır (bkz. Ek). Yazmıyorsa `null`. Fiyatlardan hesaplama | `25.0` |
 | `sepette_indirim` | Sayfada "sepette indirim / sepette X TL" gibi ifade varsa `var: true`. `deger`: yazan ifade. `nihai_fiyat`: sepette ödenecek fiyat **sayfada açıkça yazıyorsa** sayı, yazmıyorsa `null` | `{"var": true, "deger": "Sepette %10 indirim", "nihai_fiyat": 809.1}` |
 | `kupon` | Ürün sayfasında tanımlı kupon varsa `var: true`, `kod` ve `kosul` yazan haliyle. Kod yazmıyorsa `kod: null` | `{"var": true, "kod": null, "kosul": "500 TL üzeri 50 TL kupon"}` |
 | `ucretsiz_kargo` | Sayfada ücretsiz kargo ifadesi varsa `var: true`, `kosul` yazan haliyle. Koşul yoksa `null` | `{"var": true, "kosul": "300 TL ve üzeri siparişlerde"}` |
 | `kampanya_metni` | Sayfadaki genel kampanya / promosyon ifadesi, yazıldığı gibi. Yoksa `null` | |
-| `kampanya_kosullari` | Kampanyanın koşul metni (süre, sınır vb.), yazıldığı gibi. Yoksa `null` | |
+| `kampanya_kosullari` | **idefix için her zaman `null`** (bkz. Ek). Başka sitelerde: kampanyanın koşul metni (süre, sınır vb.), yazıldığı gibi. Yoksa `null` | |
 | `kaynak` | İskelette hazır (`"yontem": "etiket"`), değiştirme | |
 
 Sepette ödenecek fiyat, sayfada yalnızca sepete eklenince görünüyorsa **etikete yazma** (`nihai_fiyat: null`). Sepet ve ödeme sayfalarına bu proje kapsamında girilmez.
@@ -58,7 +58,7 @@ Sepette ödenecek fiyat, sayfada yalnızca sepete eklenince görünüyorsa **eti
 ## Etiketledikten sonra
 
 1. `py scripts\check_format.py data\labels\p021.json` (şemaya ve mantık kurallarına uygunluk)
-2. `py scripts\check_labels.py --aralik p021-p030` (eksik veya doldurulmamış alan)
+2. `py scripts\check_labels.py --aralik p011-p030` (eksik veya doldurulmamış alan)
 3. Hata varsa düzelt, sonra commit'le. Doldurulmamış iskeletleri commit'leme.
 
 ## Belirsiz kayıtlar
@@ -67,7 +67,7 @@ Etiketlerken emin olamadığın ve `null` bıraktığın yerleri buraya yaz (`pN
 
 ## Ek: siteye özgü kurallar (idefix)
 
-Kararlar 01.12.2026'da p001–p010 etiketlenirken alındı. Kaynak, tarayıcıdan "Web sayfası, tamamlandı" ile kaydedilen HTML'dir. Betikle indirilen ham HTML'de kampanya, kupon ve kargo bölümü yoktur (JavaScript sonradan doldurur).
+Kararlar 01.12.2026'da p001–p010 etiketlenirken alındı. Bu Ek, yukarıdaki tablo ve örneklerle çeliştiği yerde geçerlidir. Kaynak, tarayıcıdan "Web sayfası, tamamlandı" ile kaydedilen HTML'dir. Betikle indirilen ham HTML'de kampanya, kupon ve kargo bölümü yoktur (JavaScript sonradan doldurur).
 
 ### Fiyat alanları
 - guncel_fiyat: sepette indirim uygulanmamış satış fiyatı. "Sepette İndirim" başlığı varsa altındaki iki fiyattan yüksek olanı, başlık yoksa sayfadaki tek satış fiyatı.
