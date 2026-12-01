@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p023",
+  "url": "https://www.idefix.com/electrofold-efb10-noir-250-w-katlanabilir-elektrikli-bisiklet-p-28110583",
+  "urun_adi": "OLA Electrofold EFB10 Noir 250 W Katlanabilir Elektrikli Bisiklet",
+  "guncel_fiyat": 23490.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "350 TL ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
