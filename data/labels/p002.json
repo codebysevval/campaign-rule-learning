@@ -1,0 +1,30 @@
+{
+  "urun_id": "p002",
+  "url": "https://www.idefix.com/ds-damat-gri-duz-55-cm-kravat-p-34786136",
+  "urun_adi": "D's Damat Ds Damat Gri Düz 5,5 Cm Kravat",
+  "guncel_fiyat": 799.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette %35 İndirim",
+    "nihai_fiyat": 519.35
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL Son 30 gün | 75 TL Alt Limit: 1.000 TL Son 15 gün"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Sepette %35 İndirim | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

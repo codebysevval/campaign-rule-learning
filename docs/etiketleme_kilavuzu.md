@@ -65,6 +65,28 @@ Sepette ödenecek fiyat, sayfada yalnızca sepete eklenince görünüyorsa **eti
 
 Etiketlerken emin olamadığın ve `null` bıraktığın yerleri buraya yaz (`pNNN`, alan, neden).
 
-## Ek: siteye özgü kurallar
+## Ek: siteye özgü kurallar (idefix)
 
-İlk 3 sayfa birlikte etiketlendikten sonra doldurulacak. Örnek başlıklar: idefix'te sepette indirimin görünme biçimi, "kupon" ve "indirim kodu"nun ayrımı, "Hızlı teslimat / ücretsiz kargo" ifadelerinin hangi bölümde yer aldığı, ürün kapsayıcısının sınırları.
+Kararlar 01.12.2026'da p001–p010 etiketlenirken alındı. Kaynak, tarayıcıdan "Web sayfası, tamamlandı" ile kaydedilen HTML'dir. Betikle indirilen ham HTML'de kampanya, kupon ve kargo bölümü yoktur (JavaScript sonradan doldurur).
+
+### Fiyat alanları
+- guncel_fiyat: sepette indirim uygulanmamış satış fiyatı. "Sepette İndirim" başlığı varsa altındaki iki fiyattan yüksek olanı, başlık yoksa sayfadaki tek satış fiyatı.
+- sepette_indirim.nihai_fiyat: "Sepette İndirim" başlığı altındaki düşük fiyat. Başlık yoksa sepette_indirim.var false, diğer alanlar null.
+- eski_fiyat: sepette indiriminden bağımsız, üstü çizili fiyat. Yoksa null.
+- indirim_yuzdesi: yalnızca tek başına duran bir yüzde rozeti varsa. Cümle içinde geçen yüzde (örn. "Sepette %35 İndirim") sepette_indirim.deger alanına yazılır. Yoksa null.
+- Grup Alışverişi: ana fiyat satırındaki büyük fiyat guncel_fiyat, üstü çizili fiyat eski_fiyat sayılır. Grup Alışverişi ayrıca kampanya olarak yazılmaz.
+
+### Kampanya alanları
+- sepette_indirim.deger: "Ürünün Kampanyaları" kutusundaki sepette indirim satırları, birden fazlaysa " | " ile. Kutuda yüzde yazan satır yoksa "Sepette İndirim" başlığı yazılır.
+- ucretsiz_kargo.kosul: kutudaki kargo bedava satırı. Yoksa var false.
+- kampanya_metni: kutudaki satırların tamamı " | " ile. Mağazaya özel kampanyalar (örn. "Perfume Point Mağazasında İndirim") buraya girer.
+- kampanya_kosullari: null.
+- kupon: "Kuponlar" bölümündeki tüm kartlar (kaydırma okları olabilir). kod null. kosul: "tutar Alt Limit: ... Son N gün", kartlar " | " ile.
+
+### Etikete girmeyenler
+"Kazancını gör" tutarı, taksit ve alışveriş kredisi satırları, puan / Premium / hediye promosyonları, Premium avantaj listesindeki "Ücretsiz Kargo", satıcının minimum sepet tutarı, teslimat tarihi, "Ürün Koruma Ek Hizmetleri", "Diğer Satıcılar" bölümü, benzer ürün kartları.
+
+### Yazım ve araçlar
+- urun_adi: başlıktaki marka ve model satırları boşlukla birleştirilir. Kopyalanan metinde görünmez karakter olabilir, temizlenir. Ürün adında " işareti varsa JSON'da \" yazılır.
+- Sayfa özeti: py scripts\sayfa_ozet.py pNNN --klasor data\html\2026-12-01-tarayici --urun
+- Alanları yazıp kontrol etmek: py scripts\etiket_yaz.py pNNN yama.json

@@ -19,9 +19,17 @@ SEMA = os.path.join(os.path.dirname(__file__), "..", "schemas", "urun_kampanya.s
 YUZDE_TOLERANS = 2.0  # puan; doğrulama kümesinde ayarlanacak
 
 
+def _sayi(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
 def mantik_hatalari(k):
     h = []
     eski, guncel, yuzde = k.get("eski_fiyat"), k.get("guncel_fiyat"), k.get("indirim_yuzdesi")
+    # Türü yanlış olan alanlar şema hatası olarak zaten raporlanır; mantık denetiminde atlanır.
+    eski = eski if _sayi(eski) else None
+    guncel = guncel if _sayi(guncel) else None
+    yuzde = yuzde if _sayi(yuzde) else None
     if eski is not None and guncel is not None and eski <= guncel:
         h.append("eski_fiyat guncel_fiyat'tan büyük olmalı")
     if eski is not None and guncel is not None and yuzde is not None and eski > guncel:
@@ -42,7 +50,7 @@ def mantik_hatalari(k):
             elif n.get(ana) is None:
                 h.append(f"{alan}: var=true iken {ana} dolu olmalı")
     sd = k.get("sepette_indirim")
-    if isinstance(sd, dict) and sd.get("nihai_fiyat") is not None and guncel is not None:
+    if isinstance(sd, dict) and _sayi(sd.get("nihai_fiyat")) and guncel is not None:
         if sd["nihai_fiyat"] > guncel:
             h.append("sepette_indirim.nihai_fiyat guncel_fiyat'tan büyük olamaz")
     return h

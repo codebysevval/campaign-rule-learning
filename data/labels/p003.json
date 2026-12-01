@@ -1,0 +1,30 @@
+{
+  "urun_id": "p003",
+  "url": "https://www.idefix.com/acco-altinyildiz-classics-erkek-bordo-slim-fit-dar-kesim-kivrilmaz-polo-yaka-kisa-kollu-tisort-p-30973956",
+  "urun_adi": "AC&Co / Altınyıldız Classics Erkek Bordo Slim Fit Dar Kesim Kıvrılmaz Polo Yaka Kısa Kollu Tişört",
+  "guncel_fiyat": 257.12,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette %5 İndirim",
+    "nihai_fiyat": 244.26
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "300 TL Alt Limit: 900 TL Son 6 gün | 500 TL Alt Limit: 5.000 TL Son 30 gün | 50 TL Alt Limit: 500 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": false,
+    "kosul": null
+  },
+  "kampanya_metni": "Sepette %5 İndirim",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

@@ -3,6 +3,7 @@
 Kullanım (depo kökünden):
     py scripts\\download_pages.py --kuru            # indirmeden yalnızca robots.txt denetimi
     py scripts\\download_pages.py --limit 3         # önce 3 sayfayla dene
+    py scripts\\download_pages.py --aralik p021-p030   # yalnızca bu aralıktaki sayfalar
     py scripts\\download_pages.py                   # 50 sayfanın tamamı
     py scripts\\download_pages.py --yedekler        # durum=yedek olanları da indir
 
@@ -67,6 +68,7 @@ def main():
     ap.add_argument("--tarih", default=datetime.date.today().isoformat())
     ap.add_argument("--bekle", type=float, default=3.0, help="istekler arası saniye (en az 2 önerilir)")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--aralik", default="", help="yalnızca bu aralık, örn. p021-p030")
     ap.add_argument("--yedekler", action="store_true")
     ap.add_argument("--kuru", action="store_true", help="indirme yapma, yalnızca robots.txt denetimi")
     ap.add_argument("--robots-dosya", default=None, help="canlı yerine yerel robots.txt kullan")
@@ -75,6 +77,13 @@ def main():
     ua = user_agent_oku()
     satirlar = [r for r in csv.DictReader(open(a.liste, encoding="utf-8"))
                 if r["urun_id"] and (a.yedekler or r.get("durum", "") != "yedek")]
+    if a.aralik:
+        m = re.fullmatch(r"p(\d{3})-p(\d{3})", a.aralik)
+        if not m:
+            sys.exit("HATA: --aralik biçimi pNNN-pNNN olmalı (örn. p021-p030)")
+        ilk, son_no = int(m.group(1)), int(m.group(2))
+        satirlar = [r for r in satirlar if re.fullmatch(r"p\d{3}", r["urun_id"])
+                    and ilk <= int(r["urun_id"][1:]) <= son_no]
     if a.limit:
         satirlar = satirlar[: a.limit]
     klasor = os.path.join(a.cikti, a.tarih)
