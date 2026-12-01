@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p014",
+  "url": "https://www.idefix.com/amd-ryzen-9-9950x3d-tray-430ghz-64mb-am5-islemci-grafik-kart-var-fan-yok-p-7482129",
+  "urun_adi": "AMD Ryzen 9 9950X3D TRAY 4.30GHz 64MB AM5 İşlemci (Grafik Kart VAR, Fan YOK)",
+  "guncel_fiyat": 36968.69,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri bedava kargo"
+  },
+  "kampanya_metni": "350 TL ve üzeri bedava kargo",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
