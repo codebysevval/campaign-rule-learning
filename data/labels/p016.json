@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p016",
+  "url": "https://www.idefix.com/vivobook-go-15-e1504fa-bq4463-amd-ryzen-5-40-8gb-512gb-ssd-freedos-156-60hz-tasinabilir-bilgisayar-p-23105372",
+  "urun_adi": "ASUS Vivobook Go 15 E1504FA-BQ4463 AMD Ryzen 5 40 8GB 512GB SSD Freedos 15.6\" 60Hz Taşınabilir Bilgisayar",
+  "guncel_fiyat": 26189.03,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim",
+    "nihai_fiyat": 26189.03
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL | Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "Sepette İndirim | 350 TL ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
