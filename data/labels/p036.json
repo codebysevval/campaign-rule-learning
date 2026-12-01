@@ -1,0 +1,30 @@
+{
+  "urun_id": "p036",
+  "url": "https://www.idefix.com/ds-damat-siyah-kutulu-hakiki-deri-akilli-takip-cihazli-kaybolmayan-cuzdan-p-33784998",
+  "urun_adi": "D's Damat Ds Damat Siyah Kutulu Hakiki Deri Akıllı Takip Cihazlı Kaybolmayan Cüzdan",
+  "guncel_fiyat": 3499.00,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette %35 İndirim",
+    "nihai_fiyat": 2274.35
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "1000 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Sepette %35 İndirim | 1000 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
