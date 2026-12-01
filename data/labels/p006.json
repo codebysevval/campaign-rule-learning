@@ -1,0 +1,30 @@
+{
+  "urun_id": "p006",
+  "url": "https://www.idefix.com/michael-kors-sexy-amber-edp-100-ml-kadin-parfum-022548289655-p-1936603",
+  "urun_adi": "Michael Kors Sexy Amber Edp 100 Ml Kadın Parfüm 022548289655",
+  "guncel_fiyat": 3969.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim",
+    "nihai_fiyat": 3651.48
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL Son 30 gün"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Perfume Point Mağazasında İndirim | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

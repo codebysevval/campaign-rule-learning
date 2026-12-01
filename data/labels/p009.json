@@ -1,0 +1,30 @@
+{
+  "urun_id": "p009",
+  "url": "https://www.idefix.com/afnan-supremacy-collectors-edition-100-ml-erkek-p-9827632",
+  "urun_adi": "Afnan Supremacy Collector's Edition 100 ml Erkek",
+  "guncel_fiyat": 3870.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | Sepette 100₺ İndirim",
+    "nihai_fiyat": 3242.2
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL Son 30 gün"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | Sepette 100₺ İndirim | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

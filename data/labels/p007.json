@@ -1,0 +1,30 @@
+{
+  "urun_id": "p007",
+  "url": "https://www.idefix.com/gskill-gskill-tz5-neo-rgb-ddr5-6000mhz-cl30-32gb-2x16gb-dual-30-38-38-96-135v-amd-expo-teknoloji-p-32460477",
+  "urun_adi": "G.Skill GSKILL TZ5 Neo RGB DDR5-6000Mhz CL30 32GB (2X16GB) DUAL (30-38-38-96) 1.35V AMD EXPO Teknoloji",
+  "guncel_fiyat": 41696.88,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim",
+    "nihai_fiyat": 40842.52
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL Son 30 gün"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Sepette İndirim | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
