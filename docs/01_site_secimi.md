@@ -66,7 +66,7 @@ Bu bölüm, yukarıdaki yer tutucuların yerine geçer.
 **§2 Kullanım şartları:** idefix için belirsiz (Madde 6 geniş, otomatik erişim açıkça yasaklanmıyor). dr.com.tr için site kullanım şartları bulunamadı. İki site aynı şirkete ait. Ayrıntı: docs/izin/kayit.md
 
 **§3 Altı ölçüt:**
-- Sunucu taraflı HTML: HAYIR. Kampanya, kupon ve kargo kutusu JavaScript ile yükleniyor. Etiketleme için tarayıcıda kaydedilmiş ("Web sayfası, tamamlandı") HTML kullanıldı.
+- Sunucu taraflı HTML: KISMEN. Fiyat ham HTML içinde görünüyor (p001: fiyat ifadesi 2 kez). Kupon (Alt Limit) ve kargo (Kargo Bedava) ifadeleri ham HTML içinde yok (p001: 0), kutu JavaScript ile yükleniyor. Etiketleme için tarayıcıda kaydedilmiş HTML kullanıldı. Kontrol yalnızca p001 üzerinde yapıldı.
 - Örneklem: 50 sayfa, 4 ürün grubu (evet).
 - Kampanya öğeleri 50 sayfada: sepette indirim 33, kupon 48, ücretsiz kargo 43, eski fiyat 3, indirim yüzdesi 2. Son iki alan çok seyrek.
 
