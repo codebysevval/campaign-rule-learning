@@ -14,7 +14,7 @@
   "kupon": {
     "var": true,
     "kod": null,
-    "kosul": "500 TL Alt Limit: 5.000 TL Son 30 gün | 75 TL Alt Limit: 1.000 TL Son 15 gün"
+    "kosul": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
   },
   "ucretsiz_kargo": {
     "var": true,

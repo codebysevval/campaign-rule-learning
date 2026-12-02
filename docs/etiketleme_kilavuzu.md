@@ -81,7 +81,7 @@ Kararlar 01.12.2026'da p001–p010 etiketlenirken alındı. Bu Ek, yukarıdaki t
 - ucretsiz_kargo.kosul: kutudaki kargo bedava satırı. Yoksa var false.
 - kampanya_metni: kutudaki satırların tamamı " | " ile. Mağazaya özel kampanyalar (örn. "Perfume Point Mağazasında İndirim") buraya girer.
 - kampanya_kosullari: null.
-- kupon: "Kuponlar" bölümündeki tüm kartlar (kaydırma okları olabilir). kod null. kosul: "tutar Alt Limit: ... Son N gün", kartlar " | " ile.
+- kupon: "Kuponlar" bölümündeki tüm kartlar (kaydırma okları olabilir). kod null. kosul: "tutar Alt Limit: tutar", kartlar " | " ile. "Son N gün" yazılmaz (her gün değişen geri sayım).
 
 ### Etikete girmeyenler
 "Kazancını gör" tutarı, taksit ve alışveriş kredisi satırları, puan / Premium / hediye promosyonları, Premium avantaj listesindeki "Ücretsiz Kargo", satıcının minimum sepet tutarı, teslimat tarihi, "Ürün Koruma Ek Hizmetleri", "Diğer Satıcılar" bölümü, benzer ürün kartları.

@@ -15,13 +15,13 @@
   "kupon": {
     "var": true,
     "kod": null,
-    "kosul": "500 TL | Alt Limit: 5.000 TL"
+    "kosul": "500 TL Alt Limit: 5.000 TL"
   },
   "ucretsiz_kargo": {
     "var": true,
-    "kosul": "350 TL ve üzeri kargo bedava"
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
   },
-  "kampanya_metni": "Sepette İndirim | 350 TL ve üzeri kargo bedava",
+  "kampanya_metni": "Sepette İndirim | 350 TL ve Üzeri Kargo Bedava",
   "kampanya_kosullari": null,
   "kaynak": {
     "yontem": "etiket",

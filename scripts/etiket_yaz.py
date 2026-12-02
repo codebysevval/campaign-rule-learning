@@ -13,10 +13,10 @@ IZINLI = {"urun_adi", "guncel_fiyat", "para_birimi", "eski_fiyat", "indirim_yuzd
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit("Kullanım: py scripts\\etiket_yaz.py pNNN yama.json")
     urun, yama_yol = sys.argv[1], sys.argv[2]
-    hedef = os.path.join(KOK, "data", "labels", urun + ".json")
+    hedef = os.path.join(sys.argv[3] if len(sys.argv) == 4 else os.path.join(KOK, "data", "labels"), urun + ".json")
     if not os.path.exists(hedef):
         sys.exit(f"HATA: {hedef} yok. Önce: py scripts\\etiket_iskeleti.py --aralik {urun}-{urun}")
     with open(hedef, encoding="utf-8") as f:
