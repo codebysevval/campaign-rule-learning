@@ -58,3 +58,16 @@ Ekran görüntüleri ve kopyalar `docs/izin/` altına eklenecek.
 
 - Seçilen sitenin adresi tarayıcıda açılarak doğrulandı mı: [E / H]
 - Seyrek öğe gözlemi: [ ]
+
+
+## Güncelleme (2 Aralık 2026): §2, §3 ve §6 sonuçları
+Bu bölüm, yukarıdaki yer tutucuların yerine geçer.
+
+**§2 Kullanım şartları:** idefix için belirsiz (Madde 6 geniş, otomatik erişim açıkça yasaklanmıyor). dr.com.tr için site kullanım şartları bulunamadı. İki site aynı şirkete ait. Ayrıntı: docs/izin/kayit.md
+
+**§3 Altı ölçüt:**
+- Sunucu taraflı HTML: HAYIR. Kampanya, kupon ve kargo kutusu JavaScript ile yükleniyor. Etiketleme için tarayıcıda kaydedilmiş ("Web sayfası, tamamlandı") HTML kullanıldı.
+- Örneklem: 50 sayfa, 4 ürün grubu (evet).
+- Kampanya öğeleri 50 sayfada: sepette indirim 33, kupon 48, ücretsiz kargo 43, eski fiyat 3, indirim yüzdesi 2. Son iki alan çok seyrek.
+
+**§6 Doğrulama:** Etiketler ve sayıları docs/alan_istatistigi.md içinde.
