@@ -1,0 +1,30 @@
+{
+  "urun_id": "p024",
+  "url": "https://www.idefix.com/bestway-67374-sisme-yatak-yastikli-pompali-203x152x22-cm-p-9556271",
+  "urun_adi": "Bestway 67374 Şişme Yatak Yastıklı Pompalı 203X152X22 Cm",
+  "guncel_fiyat": 1349.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL Son 29 gün"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

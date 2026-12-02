@@ -1,0 +1,30 @@
+{
+  "urun_id": "p012",
+  "url": "https://www.idefix.com/logitech-mk295-silent-siyah-kablosuz-klavye-mouse-seti-p-503400",
+  "urun_adi": "Logitech LOGITECH MK295 Silent Siyah Kablosuz Klavye Mouse Seti",
+  "guncel_fiyat": 1631.63,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL Son 29 gün"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

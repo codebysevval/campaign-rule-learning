@@ -1,0 +1,30 @@
+{
+  "urun_id": "p013",
+  "url": "https://www.idefix.com/keenetic-hopper-dsl-ax3000-wi-fi-mesh-vdsl2adsl2-ebeveyn-kontrol-modem-fiber-vpn-router-4x1gbits-usb30-kn-3611-p-14796446",
+  "urun_adi": "Keenetic Hopper DSL AX3000 Wi-Fi Mesh VDSL2/ADSL2+ Ebeveyn Kontrol Modem Fiber VPN Router 4x1Gbit/s USB3.0 KN-3611",
+  "guncel_fiyat": 6039.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL Son 29 gün"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
