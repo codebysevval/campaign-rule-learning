@@ -15,7 +15,7 @@ Not: Ekran görüntüleri dosyaların yalnızca ilk bölümünü gösterir; ası
 
 ## Kullanım şartları incelemesi
 
-Bu bölüm henüz doldurulmadı. Ön incelemede engel görülmediği bildirildi; yazılı kayıt aşağıya eklenecek.
+Yazılı inceleme 2 Aralık 2026'da yapıldı, sonuç aşağıdaki "Kullanım şartları incelemesi (2 Aralık 2026)" bölümündedir. Hemen aşağıdaki tablo eski taslaktır.
 
 | Site | Şartlar sayfası (URL) | İnceleyen | Tarih | Otomatik erişim / akademik kullanım hakkında bulgu |
 |---|---|---|---|---|
@@ -43,5 +43,5 @@ Bu bölüm, yukarıdaki yer tutucuların yerine geçer.
 ### Alınan önlemler ve bekleyenler
 - Ham HTML dosyaları Git'e konmuyor (depo özel).
 - Yeni toplu veya otomatik indirme, karar çıkana kadar yapılmıyor.
-- Danışmana bildirim: [yapıldığında tarih yazılacak]
+- Danışmana bildirim: 2 Aralık 2026 (e-posta)
 - Şirkete yazılı izin talebi: [karar verilince yazılacak]
