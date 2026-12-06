@@ -12,8 +12,8 @@
   "properties": {
     "urun_id": {
       "type": "string",
-      "pattern": "^p\\d{3}$",
-      "description": "Ürün kimliği, ör. p001"
+      "pattern": "^[a-z]+_p\\d{3}$",
+      "description": "Site kısaltması + ürün kimliği, ör. idefix_p001"
     },
     "url": { "type": "string", "format": "uri" },
     "urun_adi": { "type": "string", "minLength": 1 },
