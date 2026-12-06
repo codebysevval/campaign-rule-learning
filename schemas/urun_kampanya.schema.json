@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "UrunKampanyaKaydi",
   "description": "Bir ürün sayfasının kampanya/promosyon kaydı. Hem elle etiketler hem sistem çıktısı için ortak şema. Durum ayrımı: 'var': false veya düz alanlarda null = sayfada bu öğe yok (kontrol edildi); nesne alanın kendisi null = belirsiz / etiketlenemedi / kural bulamadı.",
-  "x-sema-surumu": "1.0",
+  "x-sema-surumu": "1.1",
   "type": "object",
   "required": [
     "urun_id", "url", "urun_adi", "guncel_fiyat", "para_birimi",
