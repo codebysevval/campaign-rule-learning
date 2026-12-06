@@ -15,7 +15,8 @@
       "pattern": "^p\\d{3}$",
       "description": "Site içindeki ürün kimliği, ör. p001; siteyle birlikte benzersizdir"
     },
-        "site": {
+       
+    "site": {
       "type": "string",
       "pattern": "^[a-z]+$",
       "description": "Sitenin kısaltması, ör. idefix, dr"
