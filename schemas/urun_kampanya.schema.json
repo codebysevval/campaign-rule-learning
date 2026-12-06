@@ -12,8 +12,13 @@
   "properties": {
     "urun_id": {
       "type": "string",
-      "pattern": "^[a-z]+_p\\d{3}$",
-      "description": "Site kısaltması + ürün kimliği, ör. idefix_p001"
+      "pattern": "^p\\d{3}$",
+      "description": "Site içindeki ürün kimliği, ör. p001; siteyle birlikte benzersizdir"
+    },
+        "site": {
+      "type": "string",
+      "pattern": "^[a-z]+$",
+      "description": "Sitenin kısaltması, ör. idefix, dr"
     },
     "url": { "type": "string", "format": "uri" },
     "urun_adi": { "type": "string", "minLength": 1 },
