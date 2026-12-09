@@ -24,11 +24,11 @@ Kaynak: yalnızca öğrenme sayfaları p001–p006 (data/html/2026-12-01-tarayic
 | kupon.var, kupon.kosul | Sayfadaki her "Alt Limit:" kutusu için tutar (XPath: //div[contains(text(),'Alt Limit')]/preceding-sibling::div[1]/div[1]) + " Alt Limit: " + alt limit metni (kutudaki span); kuponlar " | " ile birleştirilir; kutu yoksa var=false | 6/6 (p003'te 3 kupon) |
 | kupon.kod | null (öğrenme sayfalarında kupon kodu yok) | 6/6, destek 0 |
 | ucretsiz_kargo | //*[contains(text(),'Kargo Bedava')] metni varsa var=true ve kosul=metin, yoksa var=false | 6/6 (kargosuz sayfa: yalnızca p003) |
-
-Not: Öğrenme sayfalarının hepsinde kupon var; kuponsuz sayfa örneği yok, bu yüzden kupon.var=false davranışı bu sayfalarla sınanamadı.
 | urun_adi | h1 öğesinin metni (HTML karakterleri çözülmüş) | 6/6 |
 | sepette_indirim.deger | span.text-left.line-clamp-2.text-label-xs.text-neutral-800 öğelerinden "Sepette" geçen ilki; yoksa "Sepette İndirim" (yalnızca var=true iken) | 4/4 |
 | kampanya_metni | Aynı span öğelerinin metinleri sırayla " \| " ile birleştirilir | 6/6 |
+
+Not: Öğrenme sayfalarının hepsinde kupon var; kuponsuz sayfa örneği yok, bu yüzden kupon.var=false davranışı bu sayfalarla sınanamadı.
 
 ## Kural yazılamayanlar (öğrenme sayfalarında destek yok)
 indirim_yuzdesi ve kampanya_kosullari: p001–p006 etiketlerinde boş (0/6), bu yüzden kural yazılmadı. (50 sayfanın tümünde dolu sayfa sayısı: indirim_yuzdesi 2, kampanya_kosullari 0.)
