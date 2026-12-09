@@ -4,3 +4,8 @@ __pycache__/
 data/html/*
 !data/html/.gitkeep
 config/user_agent.txt
+
+# Tarayicidan kaydedilen sayfalar: yalnizca pNNN.html Git'e girer, *_files klasorleri girmez.
+!data/html/*-tarayici/
+data/html/*-tarayici/*
+!data/html/*-tarayici/p*.html
