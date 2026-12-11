@@ -1,0 +1,31 @@
+{
+  "kural_seti": "idefix_sabit_v1_temiz",
+  "on_isleme": "temizle",
+  "site": "idefix",
+  "kaynak": "elle",
+  "adimlar": [
+    {"ad": "_amount", "tip": "regex_ilk", "ifade": "property=\"og:price:amount\" content=\"([^\"]*)\"", "donusum": "tr_sayi"},
+    {"ad": "_sale", "tip": "regex_ilk", "ifade": "property=\"og:price:sale_price\" content=\"([^\"]*)\"", "donusum": "tr_sayi"},
+    {"ad": "guncel_fiyat", "tip": "kopya", "kaynak": "_amount"},
+    {"ad": "urun_adi", "tip": "regex_ilk", "ifade": "<h1[^>]*>(.*?)</h1>", "flags": "S", "donusum": "etiketsiz_metin"},
+    {"ad": "_sepette_var", "tip": "kucuktur", "a": "_sale", "b": "_amount"},
+    {"ad": "_gri", "tip": "regex_ilk", "ifade": "<span class=\"text-title-md text-neutral-500\">(.*?)</span>", "donusum": "tr_sayi"},
+    {"ad": "eski_fiyat", "tip": "farkli_ise", "a": "_gri", "b": "_amount"},
+    {"ad": "_spans", "tip": "regex_hepsi", "ifade": "<span class=\"text-left line-clamp-2 text-label-xs text-neutral-800\">([^<]*)</span>", "donusum": "metin"},
+    {"ad": "sepette_indirim.var", "tip": "kopya", "kaynak": "_sepette_var"},
+    {"ad": "sepette_indirim.deger", "tip": "ilk_eslesen", "liste": "_spans", "icerir": "Sepette", "varsayilan": "Sepette \u0130ndirim", "eger": "_sepette_var"},
+    {"ad": "sepette_indirim.nihai_fiyat", "tip": "kopya", "kaynak": "_sale", "eger": "_sepette_var"},
+    {"ad": "kupon.kosul", "tip": "regex_cift", "ifade": "text-title-sm font-semibold !text-purple-500\">([^<]*)</div>.*?Alt Limit: <span class=\"text-label-xxs\">([^<]*)</span>", "flags": "S", "bicim": "{0} Alt Limit: {1}", "ayrac": " | "},
+    {"ad": "kupon.var", "tip": "var_mi", "kaynak": "kupon.kosul"},
+    {"ad": "ucretsiz_kargo.kosul", "tip": "regex_ilk", "ifade": ">([^<>]*Kargo Bedava[^<>]*)<", "donusum": "metin"},
+    {"ad": "ucretsiz_kargo.var", "tip": "var_mi", "kaynak": "ucretsiz_kargo.kosul"},
+    {"ad": "kampanya_metni", "tip": "birlestir", "kaynak": "_spans", "ayrac": " | "}
+  ],
+  "cikti": [
+    "guncel_fiyat", "urun_adi", "eski_fiyat",
+    "sepette_indirim.var", "sepette_indirim.deger", "sepette_indirim.nihai_fiyat",
+    "kupon.var", "kupon.kosul",
+    "ucretsiz_kargo.var", "ucretsiz_kargo.kosul",
+    "kampanya_metni"
+  ]
+}

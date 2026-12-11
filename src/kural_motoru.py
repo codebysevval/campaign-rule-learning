@@ -85,6 +85,12 @@ def kural_yukle(yol):
 
 
 def uygula(kural_seti, h):
+    if kural_seti.get('on_isleme') == 'temizle':
+        from html_temizle import temizle
+        h = temizle(h)
+    elif kural_seti.get('on_isleme') == 'pencere':
+        from html_temizle import temizle, urun_penceresi
+        h = urun_penceresi(temizle(h))
     d = {}
     for adim in kural_seti['adimlar']:
         d[adim['ad']] = adim_uygula(adim, h, d)

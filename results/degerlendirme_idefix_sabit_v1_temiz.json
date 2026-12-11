@@ -1,0 +1,128 @@
+{
+  "kural_seti": "idefix_sabit_v1_temiz",
+  "sayfalar": [
+    "p001",
+    "p002",
+    "p003",
+    "p004",
+    "p005",
+    "p006"
+  ],
+  "alanlar": {
+    "guncel_fiyat": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "urun_adi": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "eski_fiyat": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "sepette_indirim.var": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "sepette_indirim.deger": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "sepette_indirim.nihai_fiyat": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "kupon.var": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "kupon.kosul": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "ucretsiz_kargo.var": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "ucretsiz_kargo.kosul": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "kampanya_metni": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    }
+  },
+  "micro": {
+    "P": 1.0,
+    "R": 1.0,
+    "F1": 1.0
+  }
+}
