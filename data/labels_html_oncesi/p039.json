@@ -1,0 +1,30 @@
+{
+  "urun_id": "p039",
+  "url": "https://www.idefix.com/tommy-hilfiger-tjm-light-down-packbl-jacket-ext-erkek-mavi-mont-dm0dm23231-p-28219172",
+  "urun_adi": "Tommy Hilfiger TJM LIGHT DOWN PACKBL JACKET EXT Erkek Mavi Mont - DM0DM23231",
+  "guncel_fiyat": 8049.30,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette %10 İndirim",
+    "nihai_fiyat": 7027.04
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL | 100 TL Alt Limit: 1.500 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Erkek Giyimde Sepet Fırsatı | Sepette %10 İndirim | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

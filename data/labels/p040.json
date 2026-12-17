@@ -2,14 +2,14 @@
   "urun_id": "p040",
   "url": "https://www.idefix.com/pierre-cardin-lacivert-cift-tarafli-kaz-tuyu-mont-50291018-vr033-p-29875330",
   "urun_adi": "Pierre Cardin Lacivert Çift Taraflı Kaz Tüyü Mont 50291018-VR033",
-  "guncel_fiyat": 9999.00,
+  "guncel_fiyat": 9999.0,
   "para_birimi": "TRY",
   "eski_fiyat": null,
   "indirim_yuzdesi": null,
   "sepette_indirim": {
     "var": true,
     "deger": "Sepette %66 İndirim",
-    "nihai_fiyat": 3161.68
+    "nihai_fiyat": 3039.7
   },
   "kupon": {
     "var": true,

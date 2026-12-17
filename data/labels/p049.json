@@ -2,14 +2,14 @@
   "urun_id": "p049",
   "url": "https://www.idefix.com/kiko-mini-pochette-01-p-12678558",
   "urun_adi": "Kiko Mini Pochette 01",
-  "guncel_fiyat": 499.00,
+  "guncel_fiyat": 499.0,
   "para_birimi": "TRY",
   "eski_fiyat": null,
   "indirim_yuzdesi": null,
   "sepette_indirim": {
     "var": true,
     "deger": "Sepette İndirim",
-    "nihai_fiyat": 429.14
+    "nihai_fiyat": 439.12
   },
   "kupon": {
     "var": true,

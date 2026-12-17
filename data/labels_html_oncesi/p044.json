@@ -1,0 +1,30 @@
+{
+  "urun_id": "p044",
+  "url": "https://www.idefix.com/maybelline-new-york-super-stay-ink-crayon-kalem-mat-ruj-10-trust-your-gut-p-1431988",
+  "urun_adi": "Maybelline New York Super Stay Ink Crayon Kalem Mat Ruj - 10 Trust Your Gut",
+  "guncel_fiyat": 459.00,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim",
+    "nihai_fiyat": 394.74
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}
