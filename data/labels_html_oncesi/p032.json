@@ -1,0 +1,30 @@
+{
+  "urun_id": "p032",
+  "url": "https://www.idefix.com/wilson-aggressor-112-tenis-raketi-p-3335628",
+  "urun_adi": "Wilson Aggressor 112 Tenis Raketi",
+  "guncel_fiyat": 2999.00,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Days Doctor Sepette indirim",
+    "nihai_fiyat": 2849.05
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Days Doctor Sepette indirim | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

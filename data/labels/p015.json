@@ -1,4 +1,3 @@
-
 {
   "urun_id": "p015",
   "url": "https://www.idefix.com/lenovo-ideapad-pro-5-14imh9-intel-ultra-5-225h-32gb-1tb-ssd-14-oled-83jk002btr-freedos-tasinabilir-bilgisayar-p-16952270",
@@ -9,13 +8,13 @@
   "indirim_yuzdesi": null,
   "sepette_indirim": {
     "var": true,
-    "deger": "Sepette İndirim",
+    "deger": "Sepette İndirim Fırsatı !",
     "nihai_fiyat": 83643.86
   },
   "kupon": {
     "var": true,
     "kod": null,
-    "kosul": "500 TL Alt Limit: 5.000 TL"
+    "kosul": "500 TL Alt Limit: 5.000 TL Son 29 gün"
   },
   "ucretsiz_kargo": {
     "var": true,

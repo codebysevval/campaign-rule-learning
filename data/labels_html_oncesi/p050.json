@@ -1,0 +1,30 @@
+{
+  "urun_id": "p050",
+  "url": "https://www.idefix.com/kiko-dudak-parlaticisi-glossy-lip-set-besleyici-ve-nemlendirici-p-18123321",
+  "urun_adi": "Kiko KIKO Dudak Parlatıcısı - Glossy Lip Set - Besleyici ve Nemlendirici",
+  "guncel_fiyat": 1499.00,
+  "para_birimi": "TRY",
+  "eski_fiyat": null,
+  "indirim_yuzdesi": null,
+  "sepette_indirim": {
+    "var": true,
+    "deger": "Sepette İndirim",
+    "nihai_fiyat": 1289.14
+  },
+  "kupon": {
+    "var": true,
+    "kod": null,
+    "kosul": "500 TL Alt Limit: 5.000 TL"
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve Üzeri Kargo Bedava"
+  },
+  "kampanya_metni": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

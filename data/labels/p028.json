@@ -1,16 +1,15 @@
-
 {
   "urun_id": "p028",
   "url": "https://www.idefix.com/segway-ninebot-max-g3-elektrikli-scooter-p-16272543",
   "urun_adi": "Segway Ninebot Max G3 Elektrikli Scooter",
-  "guncel_fiyat": 71289.0,
+  "guncel_fiyat": 67799.0,
   "para_birimi": "TRY",
   "eski_fiyat": null,
   "indirim_yuzdesi": null,
   "sepette_indirim": {
-    "var": true,
-    "deger": "İLY TİCARET FAYDA İNŞAAT Satıcısında Sepette Sana Özel İndirim",
-    "nihai_fiyat": 64160.10
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
   },
   "kupon": {
     "var": true,

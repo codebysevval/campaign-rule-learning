@@ -1,0 +1,31 @@
+
+{
+  "urun_id": "p030",
+  "url": "https://www.idefix.com/thermos-sk-3000-celik-yemek-termosu-470ml-light-blue-p-10679538",
+  "urun_adi": "Thermos SK 3000 Çelik Yemek Termosu 470ml. LİGHT BLUE",
+  "guncel_fiyat": 1501.0,
+  "para_birimi": "TRY",
+  "eski_fiyat": 1545.0,
+  "indirim_yuzdesi": 3,
+  "sepette_indirim": {
+    "var": false,
+    "deger": null,
+    "nihai_fiyat": null
+  },
+  "kupon": {
+    "var": false,
+    "kod": null,
+    "kosul": null
+  },
+  "ucretsiz_kargo": {
+    "var": true,
+    "kosul": "350 TL ve üzeri kargo bedava"
+  },
+  "kampanya_metni": "350 TL ve üzeri kargo bedava",
+  "kampanya_kosullari": null,
+  "kaynak": {
+    "yontem": "etiket",
+    "kural_surumu": null,
+    "toplama_zamani": null
+  }
+}

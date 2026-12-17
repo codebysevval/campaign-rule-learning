@@ -1,4 +1,3 @@
-
 {
   "urun_id": "p021",
   "url": "https://www.idefix.com/thermalright-tl-m12qr-argb-120mm-kasa-fani-p-13263473",
@@ -9,19 +8,19 @@
   "indirim_yuzdesi": null,
   "sepette_indirim": {
     "var": true,
-    "deger": "Sepette İndirim",
+    "deger": "Sepette İndirim | Sepette İndirim Fırsatı",
     "nihai_fiyat": 756.65
   },
   "kupon": {
     "var": true,
     "kod": null,
-    "kosul": "500 TL Alt Limit: 5.000 TL"
+    "kosul": "500 TL Alt Limit: 5.000 TL Son 29 gün"
   },
   "ucretsiz_kargo": {
     "var": true,
     "kosul": "350 TL ve Üzeri Kargo Bedava"
   },
-  "kampanya_metni": "Sepette indirim | Sepette indirim fırsatı | 350tl ve üzeri kargo bedava",
+  "kampanya_metni": "Sepette İndirim | Sepette İndirim Fırsatı | 350 TL ve Üzeri Kargo Bedava",
   "kampanya_kosullari": null,
   "kaynak": {
     "yontem": "etiket",
