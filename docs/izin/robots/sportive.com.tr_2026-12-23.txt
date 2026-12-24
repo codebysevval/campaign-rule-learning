@@ -1,0 +1,40 @@
+﻿# kaynak: https://www.sportive.com.tr/robots.txt
+# cekilme zamani: 2026-12-23 13:24:28 (yerel saat)
+# http durum: 200
+User-Agent: *
+Disallow: /?attributes_filterable_renk
+Disallow: /list/*
+Disallow: /baskets/*
+Disallow: /orders/*
+Disallow: /account/*
+Disallow: /users/*
+Disallow: /login/*
+Disallow: /*?renk=
+Disallow: /*?marka=
+Disallow: /*?p=
+Disallow: /*?category_ids=
+Disallow: /*?order=
+Disallow: /columbia-marka/
+Disallow: /sportive-marka/
+Disallow: /arena-marka/
+Disallow: /puma-marka/
+Disallow: /nike-marka/
+Disallow: /special-page/*
+Disallow: /*?gad_source=
+Disallow: /https://0990b9.cdn.akinoncloud.com/special_pages/2023/03/06/99a08bb4-ca14-43c1-a170-429532828c5c.jpg/
+Disallow: /https://0990b9.cdn.akinoncloud.com/special_pages/2023/03/06/b14f80f9-295d-492c-958d-54c5e054553a.jpg/
+Disallow: /https://0990b9.cdn.akinoncloud.com/special_pages/2023/03/06/2fd7b5e7-2a90-4040-b1f1-466b21e1ba8e.jpg/
+Disallow: /https://0990b9.cdn.akinoncloud.com/special_pages/2023/03/06/4ba0391d-b76a-4a09-8671-ea714a132ec8.jpg/
+Disallow: /https://0990b9.cdn.akinoncloud.com/special_pages/2023/03/06/a2930651-da16-4cb6-899a-d1878eb64759.jpg/
+
+User-Agent: AdsBot-Google
+Allow: /
+
+User-Agent: AdsBot-Google-Mobile
+Allow: /
+
+User-Agent: Googlebot-Image
+Allow: /
+
+Sitemap: https://www.sportive.com.tr/sitemap.xml
+

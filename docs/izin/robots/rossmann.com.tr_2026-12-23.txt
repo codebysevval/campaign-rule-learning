@@ -1,0 +1,76 @@
+﻿# kaynak: https://www.rossmann.com.tr/robots.txt
+# cekilme zamani: 2026-12-23 13:24:03 (yerel saat)
+# http durum: 200
+User-agent: *
+Disallow: /index.php/
+Disallow: /catalog/product/
+Disallow: /catalog/product/*
+Disallow: /catalog/
+Disallow: /catalog/product_compare/*
+Disallow: /catalogsearch/result/*
+Disallow: /checkout/*
+Disallow: /customer/*
+Disallow: /customer/account/
+Disallow: /customer/account/login/
+Disallow: /review/product/*
+Disallow: /sales/*
+Disallow: /productalert/*
+Disallow: /cache_warmer/*
+Disallow: /banner/ajax/*
+Disallow: /inventory_catalog/
+Disallow: /review/product/*
+Disallow: *product_list_dir*
+Disallow: /app/
+Disallow: /bin/
+Disallow: /dev/
+Disallow: /lib/
+Disallow: /phpserver/
+Disallow: /pub/
+Disallow: *?SID=*
+Disallow: */wishlist/
+Disallow: /*---*
+Disallow: *?categoryId*
+Disallow: *?dir*
+Disallow: /skin-care-quiz
+Disallow: /cekilis-kampanyasi
+
+User-agent: Googlebot
+Disallow: /index.php/
+Disallow: /catalog/product/
+Disallow: /catalog/product/*
+Disallow: /catalog/
+Disallow: /catalog/product_compare/*
+Disallow: /catalogsearch/result/*
+Disallow: /checkout/*
+Disallow: /customer/*
+Disallow: /customer/account/
+Disallow: /customer/account/login/
+Disallow: /review/product/*
+Disallow: /sales/*
+Disallow: /productalert/*
+Disallow: /cache_warmer/*
+Disallow: /banner/ajax/*
+Disallow: /inventory_catalog/
+Disallow: /review/product/*
+Disallow: *product_list_dir*
+Disallow: /app/
+Disallow: /bin/
+Disallow: /dev/
+Disallow: /lib/
+Disallow: /phpserver/
+Disallow: /pub/
+Disallow: *?SID=*
+Disallow: */wishlist/
+Disallow: /*---*
+Disallow: /skin-care-quiz
+Disallow: *?categoryId*
+Disallow: *?dir*
+Disallow: /cekilis-kampanyasi
+Disallow: /relife-detoks-bandi-1-adet-p-st14010125
+
+User-agent: Googlebot-Image
+Allow: /
+
+Sitemap: https://www.rossmann.com.tr/media/sitemap/sitemap.xml
+
+

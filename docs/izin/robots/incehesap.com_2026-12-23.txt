@@ -1,0 +1,9 @@
+﻿# kaynak: https://www.incehesap.com/robots.txt
+# cekilme zamani: 2026-12-23 13:23:58 (yerel saat)
+# http durum: 200
+User-agent: *
+Disallow: /uye/*
+Disallow: /ajax/*
+
+Sitemap: https://www.incehesap.com/sitemap/
+

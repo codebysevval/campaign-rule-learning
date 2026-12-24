@@ -1,0 +1,78 @@
+﻿# kaynak: https://www.karaca.com/robots.txt
+# cekilme zamani: 2026-12-23 13:23:55 (yerel saat)
+# http durum: 200
+User-agent: *
+
+Disallow: /cgi-bin/
+Disallow: /account/
+Disallow: /checkout
+Disallow: /cart
+Disallow: /login
+Disallow: /track
+Disallow: /tr/
+Disallow: /de/
+Disallow: /delivery-order
+Disallow: /payment-solutions
+Disallow: /havale-bildirimi
+Disallow: /homepage
+Disallow: /plp/*
+Disallow: /urun-yeni/*
+
+Disallow: /blog/author/
+Disallow: /blog/tag/
+Disallow: /blog/*?s
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-trackback.php
+Disallow: /blog/advertising.php
+Disallow: /blog/privacy.php
+Disallow: /blog/xmlrpc.php
+Disallow: /blog/tarif_yazdir/
+Disallow: /blog/cerez-politikasi/
+Disallow: /blog/sonra-oku/
+Disallow: /blog/feed/
+
+Disallow: */ajax/
+Disallow: */metrics/
+Disallow: */product/
+Disallow: */page_action/
+Disallow: */session_trace/
+Disallow: */spa/
+Disallow: */page_view_event/
+Disallow: */search/
+
+Disallow: /*?*tracking
+Disallow: /*?*utm_
+Disallow: /*?*gclid
+Disallow: /*?*sort
+Disallow: /*?*limit
+Disallow: /*?*filter
+Disallow: /*?*keyword
+Disallow: /*?*route
+Disallow: /*?*q
+Disallow: /*?*ref
+Disallow: /*?*order
+Disallow: /*?*m
+Disallow: /*?*k
+Disallow: /*?*special
+Disallow: /*?*setcookie
+Disallow: /*?*manufacturer
+Disallow: /*?*OM
+Disallow: /*?*Siz
+Disallow: /*?*om
+Disallow: /*?*without
+Disallow: /*?*filter_name
+Disallow: /*?*filter_tag
+Disallow: /*?*transaction
+Disallow: /*?*=$
+Disallow: /*?*&keyword=
+Disallow: /*?a_aid=*
+
+Sitemap: https://www.karaca.com/sitemap.xml
+Sitemap: https://www.karaca.com/category-sitemap.xml
+Sitemap: https://www.karaca.com/category-product0.xml
+Sitemap: https://www.karaca.com/category-product1.xml
+Sitemap: https://www.karaca.com/category-product2.xml
+Sitemap: https://www.karaca.com/category-product3.xml
+Sitemap: https://www.karaca.com/category-product4.xml
+Sitemap: https://www.karaca.com/category-product5.xml
+Allow: /llms.txt

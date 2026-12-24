@@ -1,0 +1,75 @@
+﻿# kaynak: https://www.sephora.com.tr/robots.txt
+# cekilme zamani: 2026-12-23 13:24:02 (yerel saat)
+# http durum: 200
+User-agent: *
+
+#Product
+Disallow: /*Product-Variation?pid=
+Disallow: /*Wishlist-Add?pid=
+Disallow: /*?source=quickview
+Disallow: /*bvrrp=
+Disallow: /*bvstate=
+Disallow: /checkout/*
+Disallow: /*productId=
+Disallow: /*randomJsCount=“ 
+
+#Search
+Disallow: */ara?cgid
+
+#Parameters
+Disallow: /*link=
+Disallow: /*redirect=true
+Disallow: /*cid=
+Disallow: /*prefn*=
+Disallow: /*prefv*=
+Disallow: /*pmin
+Disallow: /*pmax
+Disallow: /*srule
+Disallow: /*cart?dwcont
+Disallow: /*crefn*=
+Disallow: /*crefv*=
+Disallow: /*Product-Show
+Disallow: /*Page-Show
+Disallow: /*?sz= 
+Disallow: /*listview=true
+Disallow: /*?listview=true&page=
+Disallow: /*isPrefSite=*
+Disallow: /*?question=
+Disallow: /*city=
+Disallow: /*country=
+Disallow: /*null
+Disallow: /*mc=
+Disallow: /*?awc=
+Disallow: *srsltid*
+Disallow: /*%252525*
+Disallow: */*cgid=*
+
+#Demandware
+Disallow: /on/demandware.store/*
+Allow: /on/demandware.store/*/Home-GetFooter
+
+#Brand
+Disallow: */*?scgid=*
+Allow: */*?scgid=C*
+
+#Store
+Disallow: /*BookingServices-Show?storeid=
+Disallow: /*all-stores?storeID=
+Disallow: /magazalar-bul?storeID=
+
+#Beautyboard
+Disallow: /beautyboard/*
+Allow: /beautyboard/
+
+#tcimage
+Disallow: /catalogs/mastercatalog_sephora/default/images
+
+#LP Search
+Allow: /ara?q=*
+Disallow: */?q=*
+
+#myaccount
+Disallow: /headless/api/v1/user/session
+
+#prd
+sitemap : https://www.sephora.com.tr/sitemap_index.xml

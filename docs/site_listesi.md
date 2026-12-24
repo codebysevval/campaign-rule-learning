@@ -1,30 +1,37 @@
-﻿# Site listesi (20 site)
+# Site listesi (20 site)
 
-Karar tarihi: 23 Aralik 2026. Her siteden 50 urun sayfasi hedeflenir. Etiketleme: hocanin ortak sunucusunda WebRuleBench, site basina layout ve 11 alan icin kural.
+Karar tarihi: 23 Aralık 2026. Her siteden 50 ürün sayfası hedeflenir.
+Etiketleme: WebRuleBench (ADYS), site başına layout ve 11 alan için kural. Ortak 3 sitede ikimiz de bağımsız kural yazarız; Compile ekranı uyumu hesaplar.
 
-| No | Site | Sorumlu | Durum |
-|---|---|---|---|
-| 1 | idefix | Sevval | 50 sayfa ve etiket hazir |
-| 2 | teknosa.com | Ortak (ikisi de kural yazar) | beklemede |
-| 3 | boyner.com.tr | Ortak | beklemede |
-| 4 | gratis.com | Ortak | beklemede |
-| 5 | vatanbilgisayar.com | Sevval | beklemede |
-| 6 | mediamarkt.com.tr | Sevval | beklemede |
-| 7 | koton.com | Sevval | beklemede |
-| 8 | flo.com.tr | Sevval | beklemede |
-| 9 | watsons.com.tr | Sevval | beklemede |
-| 10 | karaca.com | Sevval | beklemede |
-| 11 | kitapyurdu.com | Sevval | beklemede |
-| 12 | decathlon.com.tr | Sevval | beklemede |
-| 13 | incehesap.com | Elif | beklemede |
-| 14 | defacto.com.tr | Elif | beklemede |
-| 15 | lcwaikiki.com | Elif | beklemede |
-| 16 | sephora.com.tr | Elif | beklemede |
-| 17 | rossmann.com.tr | Elif | beklemede |
-| 18 | englishhome.com | Elif | beklemede |
-| 19 | evidea.com | Elif | beklemede |
-| 20 | koctas.com.tr | Elif | beklemede |
+WebRuleBench giriş adresleri:
+- ADYS oturumuyla: https://adys.nku.edu.tr/eu/WebRuleBench/
+- Hocanın verdiği şifreyle: https://adys.nku.edu.tr/eu/WebRuleBench/?token=1 (kullanıcı adı öğrenci numarası, token mailde)
 
-Yedek siteler: dr.com.tr, sportive.com.tr (bir site indirilemezse veya robots.txt engellerse).
+| No | Site | Sorumlu | robots.txt (23 Ara 2026) | Durum |
+|---|---|---|---|---|
+| 1 | idefix.com | Şevval | indirildi | 50 sayfa ve etiket hazır |
+| 2 | teknosa.com | Ortak | elle kaydedilecek (403) | beklemede |
+| 3 | boyner.com.tr | Ortak | indirildi | beklemede |
+| 4 | gratis.com | Ortak | indirildi | beklemede |
+| 5 | vatanbilgisayar.com | Şevval | indirildi | beklemede |
+| 6 | mediamarkt.com.tr | Şevval | indirildi | beklemede |
+| 7 | koton.com | Şevval | indirildi | beklemede |
+| 8 | flo.com.tr | Şevval | indirildi | beklemede |
+| 9 | watsons.com.tr | Şevval | elle kaydedilecek (403) | beklemede |
+| 10 | karaca.com | Şevval | indirildi | beklemede |
+| 11 | kitapyurdu.com | Şevval | indirildi | beklemede |
+| 12 | decathlon.com.tr | Şevval | elle kaydedilecek (403) | beklemede |
+| 13 | incehesap.com | Elif | indirildi | beklemede |
+| 14 | defacto.com.tr | Elif | elle kaydedilecek (403) | beklemede |
+| 15 | lcwaikiki.com | Elif | elle kaydedilecek (403) | beklemede |
+| 16 | sephora.com.tr | Elif | indirildi | beklemede |
+| 17 | rossmann.com.tr | Elif | indirildi | beklemede |
+| 18 | englishhome.com | Elif | indirildi | beklemede |
+| 19 | evidea.com | Elif | indirildi | beklemede |
+| 20 | koctas.com.tr | Elif | elle kaydedilecek (403) | beklemede |
 
-robots.txt kopyalari: docs/izin/robots/ (23 Aralik 2026 tarihinde indirildi).
+Yedek siteler (robots.txt indirildi): dr.com.tr (hoca 6 sayfasını denedi), sportive.com.tr.
+
+Notlar:
+- "403" veren sitelerin robots.txt dosyası komutla inmedi (bot koruması). Tarayıcıdan açılır; dosyayı `siteadi_2026-12-23.txt` adıyla kaydedip adres çubuğu ve saat görünen ekran görüntüsü alın. Bu siteler sayfa indirmede de engelleyebilir: ilk sayfayı erkenden deneyin, engellenirse yedekle değiştirin.
+- Sayfa adreslerinde arama, sıralama ve parametreli (?q=, sort=, text= gibi) adresleri kullanmayın. Kategori sayfasını düz adresiyle verin.

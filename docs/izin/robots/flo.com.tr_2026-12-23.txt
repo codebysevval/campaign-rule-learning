@@ -1,0 +1,190 @@
+﻿# kaynak: https://www.flo.com.tr/robots.txt
+# cekilme zamani: 2026-12-23 13:23:53 (yerel saat)
+# http durum: 200
+User-agent: *
+Allow: /
+
+# Version 1.16 - Updated: 26.03.2026
+
+# Route Disallows
+Disallow: /customer/
+Disallow: /wallet/
+Disallow: /account/
+Disallow: /address/
+
+# Query Disallows
+Disallow: /*kargo-bedava=*
+Disallow: /*kuponlu-urunler=*
+Disallow: /*comment_avg_rate=*
+Disallow: /*?sort=*
+Disallow: /*&sort=*
+Disallow: /*?min=*
+Disallow: /*&min=*
+Disallow: /*?max=*
+Disallow: /*&max=*
+Disallow: /*kategori=*
+Disallow: /*satici=*
+Disallow: /*beden=*
+Disallow: /*product_id=*
+Disallow: /*dis-malzeme=*
+Disallow: /*?campaign=*
+Disallow: /*&campaign=*
+Disallow: /*ref_screen_code=*
+Disallow: /*debug_tpl=*
+Disallow: /*no_aggregation=*
+Disallow: /*partial=*
+Disallow: /*action=*
+Disallow: /*platform=*
+Disallow: /*sorting=*
+Disallow: /*cache_refresh=*
+Disallow: /*redirect=*
+Disallow: /*next_dedug=*
+Disallow: /*next_debug=*
+Disallow: /*rsc=*
+
+# Legacy Query Disallows
+Disallow: /*?q=*
+Disallow: /*&q=*
+Disallow: /*percent_min=*
+Disallow: /*percent_max=*
+Disallow: /*?qt=*
+Disallow: /*&qt=*
+Disallow: /*?st=*
+Disallow: /*&st=*
+Disallow: /*s_type=*
+Disallow: /*materyal=*
+
+# Other Query Disallows
+Disallow: /basket$
+Disallow: /payment*
+Disallow: /wishlist*
+Disallow: /search*
+Disallow: /productComments*
+Disallow: /tum-kategoriler*
+
+# Widget Disallows - EN
+Disallow: /top-rated*
+Disallow: /top-favourites*
+Disallow: /top-basket-products*
+Disallow: /recently-visited*
+Disallow: /suggested-products*
+Disallow: /exclusive-for-you*
+
+# Campaign Budget Fix
+Disallow: /kampanya/*?*=*
+Disallow: /kampanya/*&*=*
+Disallow: /firsat/*?*=*
+Disallow: /firsat/*&*=*
+
+# Comma Separated Values Fix - Budget
+Disallow: /*?*=*,*
+Disallow: /*&*=*,*
+
+# Special Allows
+Allow: /tum-kategoriler$
+Allow: /indirim$
+Allow: /kampanyalar$
+Allow: /firsat$
+
+# Account Allows
+Allow: /customer/login$
+Allow: /customer/register$
+
+# Allowed Ayakkabi Filters
+Allow: /ayakkabi?beden=18$
+Allow: /ayakkabi?beden=19$
+Allow: /ayakkabi?beden=21$
+Allow: /ayakkabi?beden=22$
+Allow: /ayakkabi?beden=23$
+Allow: /ayakkabi?beden=25$
+Allow: /ayakkabi?beden=27$
+Allow: /ayakkabi?beden=32$
+Allow: /ayakkabi?beden=35$
+Allow: /ayakkabi?beden=36$
+Allow: /ayakkabi?beden=37$
+Allow: /ayakkabi?beden=43$
+Allow: /ayakkabi?beden=44$
+Allow: /ayakkabi?beden=45$
+Allow: /ayakkabi?beden=46$
+Allow: /ayakkabi?beden=47$
+Allow: /ayakkabi?beden=48$
+Allow: /ayakkabi?beden=49$
+
+# Allowed Spor Ayakkabi Filters
+Allow: /spor-ayakkabi?beden=33$
+Allow: /spor-ayakkabi?beden=34$
+Allow: /spor-ayakkabi?beden=35$
+Allow: /spor-ayakkabi?beden=36$
+Allow: /spor-ayakkabi?beden=37$
+Allow: /spor-ayakkabi?beden=39$
+Allow: /spor-ayakkabi?beden=45$
+Allow: /spor-ayakkabi?beden=46$
+Allow: /spor-ayakkabi?beden=47$
+Allow: /spor-ayakkabi?beden=48$
+
+# Allowed Topuklu Ayakkabi Filters
+Allow: /topuklu-ayakkabi?beden=33$
+Allow: /topuklu-ayakkabi?beden=34$
+Allow: /topuklu-ayakkabi?beden=35$
+Allow: /topuklu-ayakkabi?beden=36$
+Allow: /topuklu-ayakkabi?beden=37$
+Allow: /topuklu-ayakkabi?beden=38$
+Allow: /topuklu-ayakkabi?beden=39$
+Allow: /topuklu-ayakkabi?beden=40$
+Allow: /topuklu-ayakkabi?beden=41$
+Allow: /topuklu-ayakkabi?beden=42$
+Allow: /topuklu-ayakkabi?beden=45$
+
+# Allowed Abiye Ayakkabi Filters
+Allow: /abiye-ayakkabi?beden=35$
+Allow: /abiye-ayakkabi?beden=41$
+
+# Allowed Outdoor Ayakkabi Filters
+Allow: /outdoor-ayakkabi?beden=46$
+
+# Sitemap
+Sitemap: https://www.flo.com.tr/sitemap.xml
+
+# Other User Agents Blocked
+User-agent: vuhuvBot
+User-agent: DataForSeoBot
+User-agent: SemrushBot
+User-agent: SERankingBot
+User-agent: SERankingBacklinksBot
+User-agent: DotBot
+User-agent: Bytespider
+User-agent: PetalBot
+User-agent: proximic
+User-agent: Google-CloudVertexBot
+User-agent: Google-NotebookLM
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Meta-ExternalAgent
+User-agent: MetaExternalAgent
+User-agent: Meta-WebIndexer
+User-agent: MetaBot
+User-agent: MetaAI
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: Amzn-SearchBot
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: DeepSeekBot
+User-agent: Grok-DeepSearch
+User-agent: GrokBot
+User-agent: xAI-Grok
+User-agent: CCBot
+User-agent: Diffbot
+User-agent: cohere-ai
+User-agent: MistralAI-User
+User-agent: omgili
+User-agent: omgilibot
+User-agent: Webzio-Extended
+User-agent: webzio-extended
+User-agent: ImagesiftBot
+User-agent: AhrefsBot
+User-agent: AhrefsSiteAudit
+Disallow: /

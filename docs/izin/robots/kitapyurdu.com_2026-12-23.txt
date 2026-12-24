@@ -1,0 +1,11 @@
+﻿# kaynak: https://www.kitapyurdu.com/robots.txt
+# cekilme zamani: 2026-12-23 13:23:56 (yerel saat)
+# http durum: 200
+User-agent: *
+Disallow: /admin/
+Disallow: /system/
+Disallow: /image/
+Disallow: /img/
+Disallow: /download/
+Sitemap: https://www.kitapyurdu.com/sitemap-all.xml
+

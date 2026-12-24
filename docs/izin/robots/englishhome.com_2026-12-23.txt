@@ -1,0 +1,42 @@
+﻿# kaynak: https://www.englishhome.com/robots.txt
+# cekilme zamani: 2026-12-23 13:24:04 (yerel saat)
+# http durum: 200
+User-agent: *
+Disallow: *Arama?*
+Disallow: /*?yon=*
+Disallow: /*?sira=*
+Disallow: *?min=*
+Disallow: *?max=*
+Disallow: *?filtre=*
+Disallow: /Sepetim
+Disallow: /Sepetim.aspx
+Disallow: /UyeGiris?*
+Disallow: /UyeOl
+Disallow: /UyeGiris
+Disallow: /login/*
+Disallow: /SifremiUnuttum
+Disallow: *?search_text=*
+Disallow: /*?mrk=
+Disallow: /*?keywords=
+Disallow: /*?category_ids=
+Disallow: /*?opf=
+Disallow: /*?stk=
+Disallow: /*&srt=UP
+Disallow: /*?group=
+Disallow: /*?_gl=
+Disallow: /*?page
+Disallow: *-bandle*
+Disallow: */search-sg?q=*
+Disallow: *.html*
+Disallow: */musteri*
+Disallow: /cdn-cgi/
+Disallow: */retail_store/*
+Disallow: */list/*
+
+Sitemap: https://www.englishhome.com/sitemap.xml
+
+Disallow: /Print/
+Disallow: /Handlers/
+Disallow: /Uploads/languages/
+Disallow: /Templates/
+

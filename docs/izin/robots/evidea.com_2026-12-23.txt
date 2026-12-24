@@ -1,0 +1,61 @@
+﻿# kaynak: https://www.evidea.com/robots.txt
+# cekilme zamani: 2026-12-23 13:24:04 (yerel saat)
+# http durum: 200
+
+  #                                                            
+#                           `-//-`                           
+#                         `://////-`                         
+#                       .://////////:.                       
+#                    `-////////////////-`                    
+#                  `:////////////////////-`                  
+#                .:////////////////////////:.                
+#             `-/////////////////////////////:.`             
+#           `://///////////////////////////////:-`           
+#         .:+////////////////////////////////////::.         
+#      `-/++//////////////////////////////////////:::.       
+#    `:/++////////////////////////////////////////:::::-`    
+#           .-/++++++++++++++++++++++++++++++++++++++++/`    
+#         :++++++++++++++++++++++++++++++++++++++++++/.      
+#         +++++++++++++++++++++++++++++++++++++++++/.        
+#         +++++++++++++++++++++++++++++++++++++++/.          
+#         +++++++++////////++++++++++++++++++++/-            
+#         +++++++++///////////////++++++++++++-              
+#         ++++++++///////////////////////+++:`               
+#         +++++++///////////////////////////:-..`            
+#         +++++++////////////////////////////////::-         
+#         +++++//////////////////////////////////:::         
+#         ++++//////////////////////////////////::::         
+#         +++//////////////////////////////////:::::         
+#         ++///////////////////////////////////:::::         
+#                                                            
+
+User-agent: *
+Disallow: /*?category_ids*
+Disallow: /*?attributes*
+Disallow: /*?page_size*
+Disallow: /*?sorter*
+Disallow: /*?price*
+Disallow: /*?integration*
+Disallow: /list/
+Disallow: /users/
+Disallow: /account/
+Disallow: /baskets/
+Disallow: /orders/ 
+Disallow: /arama
+Disallow: /*?gclid*
+Disallow: /*?ProductSlug*
+Disallow: /*?gclsrc*
+Disallow: /*?orderby*
+Disallow: /*?specs*
+Disallow: /*?isPreview*
+Disallow: /*?ispreview*
+Disallow: /*?ref*
+Disallow: /*?OM*
+Disallow: /*?amp*
+Disallow: /*?orderBy*
+Disallow: /*?pagenumber*
+Disallow: /*?_sgm*
+Disallow: /*?no_redirect*
+Disallow: /*?acVisilabs*
+Disallow: /*?filter*
+
