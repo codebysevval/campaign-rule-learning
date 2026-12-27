@@ -87,7 +87,7 @@ campaign-rule-learning/
 ## Getting started
 
 ```bash
-git clone https://github.com/codebysevval/campaign-rule-learning.git
+git clone https://github.com/<user>/campaign-rule-learning.git
 cd campaign-rule-learning
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -116,14 +116,3 @@ python scripts/check_format.py        # validate labels against the JSON schema
 5. Meng, X., Hu, D., & Li, C. (2003). Schema-guided wrapper maintenance for web-data extraction. *WIDM '03*, 1–8. https://doi.org/10.1145/956699.956701
 6. Ortona, S. et al. (2016). Joint repairs for web wrappers. *ICDE 2016*, 1146–1157. https://doi.org/10.1109/ICDE.2016.7498320
 7. Uzun, E., & Sevinç, B. WebRuleBench. https://github.com/erdincuzun/WebRuleBench · https://doi.org/10.5281/zenodo.23142233
-
-
-## Güncel durum (2 Aralık 2026)
-- 50 ürün sayfası etiketlendi (data/labels). Öğrenme: p001–p006, test: p007–p050 (data/split.json).
-- Çapraz etiketleme: 10 sayfa ikinci kez etiketlendi (data/labels_ikinci), uyum tablosu docs/etiket_uyumu_fark.csv.
-- Modüller M1–M7 tasarlandı, henüz kodlanmadı.
-- Kullanım şartları incelemesi: docs/izin/kayit.md (idefix için belirsiz).
-- Ham HTML dosyaları Git'e konmaz.
-
-### Yöntemsel not
-Bazı etiketler (p001–p010 ve ikinci etiketler p011–p015, p021–p025) yapay zekâ desteğiyle hazırlandı.
