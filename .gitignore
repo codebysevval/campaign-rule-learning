@@ -9,3 +9,6 @@ config/user_agent.txt
 !data/html/*-tarayici/
 data/html/*-tarayici/*
 !data/html/*-tarayici/p*.html
+data/html/
+prompts/
+*.yedek

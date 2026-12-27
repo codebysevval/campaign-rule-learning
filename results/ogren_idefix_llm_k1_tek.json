@@ -1,0 +1,55 @@
+{
+  "yontem": "tek_atis",
+  "k": 1,
+  "kural_seti": "idefix_llm_k1_tek",
+  "ornek_sayfalar": [
+    "p001"
+  ],
+  "ayrilan_ogrenme_sayfalari": [
+    "p002",
+    "p003",
+    "p004",
+    "p005",
+    "p006"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "saglayici": "gemini",
+  "denemeler": [
+    {
+      "deneme": 1,
+      "sure_sn": 3.33,
+      "giris_token": 8526,
+      "cikis_token": 1182,
+      "ornek_fark_sayisi": 1,
+      "supheli": true,
+      "supheli_neden": [
+        "dogrulama_hata_orani:1.00"
+      ],
+      "durum": "sorunlu",
+      "sorun_sayisi": 2,
+      "sorunlar": [
+        "page p001, field eski_fiyat: your rule returned 5524.35, correct value is null",
+        "VALIDATION on other pages of the same site: dogrulama_hata_orani:1.00"
+      ]
+    }
+  ],
+  "llm": {
+    "cagri": 1,
+    "sure_sn": 3.332772731781006,
+    "giris_token": 8526,
+    "cikis_token": 1182,
+    "hata": 0
+  },
+  "uyari": "Bu sayilar ogrenme sayfalaridir (p001-p006); gercek basari test sayfalarinda (p007+) olculur.",
+  "kural_dosyasi": "rules\\idefix_llm_k1_tek.json",
+  "ornek_sayfalarda_micro": {
+    "P": 0.9090909090909091,
+    "R": 1.0,
+    "F1": 0.9523809523809523
+  },
+  "ayrilan_sayfalarda_micro": {
+    "P": 0.8636363636363636,
+    "R": 0.8837209302325582,
+    "F1": 0.8735632183908046
+  }
+}

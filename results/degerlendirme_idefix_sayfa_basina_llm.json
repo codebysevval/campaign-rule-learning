@@ -1,0 +1,290 @@
+{
+  "yontem": "sayfa_basina_llm",
+  "sayfalar": [
+    "p001",
+    "p002",
+    "p003",
+    "p004",
+    "p005",
+    "p006"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "saglayici": "gemini",
+  "alanlar": {
+    "guncel_fiyat": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "destek": 6,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "urun_adi": {
+      "dogru": 5,
+      "n": 6,
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "destek": 6,
+      "P": 0.8333333333333334,
+      "R": 0.8333333333333334,
+      "F1": 0.8333333333333334
+    },
+    "eski_fiyat": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "destek": 1,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "sepette_indirim.var": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "destek": 4,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "sepette_indirim.deger": {
+      "dogru": 2,
+      "n": 6,
+      "tp": 0,
+      "fp": 4,
+      "fn": 4,
+      "destek": 4,
+      "P": 0.0,
+      "R": 0.0,
+      "F1": 0.0
+    },
+    "sepette_indirim.nihai_fiyat": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "destek": 4,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "kupon.var": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "destek": 6,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "kupon.kosul": {
+      "dogru": 0,
+      "n": 6,
+      "tp": 0,
+      "fp": 6,
+      "fn": 6,
+      "destek": 6,
+      "P": 0.0,
+      "R": 0.0,
+      "F1": 0.0
+    },
+    "ucretsiz_kargo.var": {
+      "dogru": 6,
+      "n": 6,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "destek": 5,
+      "P": 1.0,
+      "R": 1.0,
+      "F1": 1.0
+    },
+    "ucretsiz_kargo.kosul": {
+      "dogru": 3,
+      "n": 6,
+      "tp": 2,
+      "fp": 3,
+      "fn": 3,
+      "destek": 5,
+      "P": 0.4,
+      "R": 0.4,
+      "F1": 0.4000000000000001
+    },
+    "kampanya_metni": {
+      "dogru": 3,
+      "n": 6,
+      "tp": 3,
+      "fp": 3,
+      "fn": 3,
+      "destek": 6,
+      "P": 0.5,
+      "R": 0.5,
+      "F1": 0.5
+    }
+  },
+  "micro": {
+    "P": 0.6792452830188679,
+    "R": 0.6792452830188679,
+    "F1": 0.6792452830188679
+  },
+  "llm": {
+    "cagri": 6,
+    "sure_sn": 16.053351402282715,
+    "giris_token": 47694,
+    "cikis_token": 1227,
+    "hata": 0
+  },
+  "sayfa_satirlari": [
+    {
+      "sayfa": "p001",
+      "sure_sn": 1.28,
+      "giris_token": 7965,
+      "cikis_token": 220
+    },
+    {
+      "sayfa": "p002",
+      "sure_sn": 1.44,
+      "giris_token": 8006,
+      "cikis_token": 208
+    },
+    {
+      "sayfa": "p003",
+      "sure_sn": 1.91,
+      "giris_token": 7913,
+      "cikis_token": 194
+    },
+    {
+      "sayfa": "p004",
+      "sure_sn": 1.2,
+      "giris_token": 8014,
+      "cikis_token": 196
+    },
+    {
+      "sayfa": "p005",
+      "sure_sn": 5.79,
+      "giris_token": 7857,
+      "cikis_token": 194
+    },
+    {
+      "sayfa": "p006",
+      "sure_sn": 4.44,
+      "giris_token": 7939,
+      "cikis_token": 215
+    }
+  ],
+  "farklar": [
+    {
+      "sayfa": "p001",
+      "alan": "sepette_indirim.deger",
+      "kural": "%35",
+      "etiket": "Sepette %35 İndirim"
+    },
+    {
+      "sayfa": "p001",
+      "alan": "kupon.kosul",
+      "kural": "Alt Limit: 5.000 TL | Alt Limit: 1.000 TL",
+      "etiket": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
+    },
+    {
+      "sayfa": "p001",
+      "alan": "ucretsiz_kargo.kosul",
+      "kural": "1000 TL ve Üzeri",
+      "etiket": "1000 TL ve Üzeri Kargo Bedava"
+    },
+    {
+      "sayfa": "p001",
+      "alan": "kampanya_metni",
+      "kural": "Sepette %35 İndirim",
+      "etiket": "Sepette %35 İndirim | 1000 TL ve Üzeri Kargo Bedava"
+    },
+    {
+      "sayfa": "p002",
+      "alan": "urun_adi",
+      "kural": "Ds Damat Gri Düz 5,5 Cm Kravat",
+      "etiket": "D's Damat Ds Damat Gri Düz 5,5 Cm Kravat"
+    },
+    {
+      "sayfa": "p002",
+      "alan": "sepette_indirim.deger",
+      "kural": "%35 İndirim",
+      "etiket": "Sepette %35 İndirim"
+    },
+    {
+      "sayfa": "p002",
+      "alan": "kupon.kosul",
+      "kural": "Alt Limit: 5.000 TL | Alt Limit: 1.000 TL",
+      "etiket": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
+    },
+    {
+      "sayfa": "p002",
+      "alan": "kampanya_metni",
+      "kural": "Sepette %35 İndirim",
+      "etiket": "Sepette %35 İndirim | 350 TL ve Üzeri Kargo Bedava"
+    },
+    {
+      "sayfa": "p003",
+      "alan": "sepette_indirim.deger",
+      "kural": "%5",
+      "etiket": "Sepette %5 İndirim"
+    },
+    {
+      "sayfa": "p003",
+      "alan": "kupon.kosul",
+      "kural": "900 TL",
+      "etiket": "300 TL Alt Limit: 900 TL | 500 TL Alt Limit: 5.000 TL | 50 TL Alt Limit: 500 TL"
+    },
+    {
+      "sayfa": "p004",
+      "alan": "kupon.kosul",
+      "kural": "Alt Limit: 5.000 TL",
+      "etiket": "500 TL Alt Limit: 5.000 TL"
+    },
+    {
+      "sayfa": "p005",
+      "alan": "kupon.kosul",
+      "kural": "5.000 TL",
+      "etiket": "500 TL Alt Limit: 5.000 TL"
+    },
+    {
+      "sayfa": "p005",
+      "alan": "ucretsiz_kargo.kosul",
+      "kural": "350 TL ve Üzeri",
+      "etiket": "350 TL ve Üzeri Kargo Bedava"
+    },
+    {
+      "sayfa": "p006",
+      "alan": "sepette_indirim.deger",
+      "kural": "317,52 TL",
+      "etiket": "Sepette İndirim"
+    },
+    {
+      "sayfa": "p006",
+      "alan": "kupon.kosul",
+      "kural": "Alt Limit: 5.000 TL",
+      "etiket": "500 TL Alt Limit: 5.000 TL"
+    },
+    {
+      "sayfa": "p006",
+      "alan": "ucretsiz_kargo.kosul",
+      "kural": "350 TL ve Üzeri",
+      "etiket": "350 TL ve Üzeri Kargo Bedava"
+    },
+    {
+      "sayfa": "p006",
+      "alan": "kampanya_metni",
+      "kural": "Perfume Point Mağazasında İndirim",
+      "etiket": "Perfume Point Mağazasında İndirim | 350 TL ve Üzeri Kargo Bedava"
+    }
+  ]
+}

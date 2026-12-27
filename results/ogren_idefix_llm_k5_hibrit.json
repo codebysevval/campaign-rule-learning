@@ -1,0 +1,95 @@
+{
+  "yontem": "hibrit",
+  "k": 5,
+  "kural_seti": "idefix_llm_k5_hibrit",
+  "ornek_sayfalar": [
+    "p001",
+    "p002",
+    "p003",
+    "p004",
+    "p005"
+  ],
+  "ayrilan_ogrenme_sayfalari": [
+    "p006"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "saglayici": "gemini",
+  "denemeler": [
+    {
+      "deneme": 1,
+      "sure_sn": 6.25,
+      "giris_token": 38309,
+      "cikis_token": 1297,
+      "durum": "bicim_hatasi",
+      "sorun_sayisi": 1,
+      "sorunlar": [
+        "RULE SET ERROR: step \"_sepette_var_mi\": regex needs at least 1 capture group(s) but has 0"
+      ]
+    },
+    {
+      "deneme": 2,
+      "sure_sn": 3.16,
+      "giris_token": 39383,
+      "cikis_token": 1298,
+      "ornek_fark_sayisi": 10,
+      "supheli": false,
+      "supheli_neden": [],
+      "durum": "sorunlu",
+      "sorun_sayisi": 10,
+      "sorunlar": [
+        "page p001, field guncel_fiyat: your rule returned \"8.499,00\", correct value is 8499.0",
+        "page p001, field sepette_indirim.nihai_fiyat: your rule returned \"5.524,35\", correct value is 5524.35",
+        "page p002, field guncel_fiyat: your rule returned \"799,00\", correct value is 799.0",
+        "page p002, field urun_adi: your rule returned \"Ds Damat Gri Düz 5,5 Cm Kravat\", correct value is \"D's Damat Ds Damat Gri Düz 5,5 Cm Kravat\"",
+        "page p002, field sepette_indirim.nihai_fiyat: your rule returned \"519,35\", correct value is 519.35",
+        "page p003, field guncel_fiyat: your rule returned \"257,12\", correct value is 257.12",
+        "page p003, field sepette_indirim.nihai_fiyat: your rule returned \"244,26\", correct value is 244.26",
+        "page p004, field guncel_fiyat: your rule returned \"799,00\", correct value is 799.0",
+        "page p005, field guncel_fiyat: your rule returned \"1.252,00\", correct value is 1252.0",
+        "page p005, field eski_fiyat: your rule returned \"1.600,00\", correct value is 1600.0"
+      ]
+    },
+    {
+      "deneme": 3,
+      "sure_sn": 5.7,
+      "giris_token": 39763,
+      "cikis_token": 1466,
+      "ornek_fark_sayisi": 10,
+      "supheli": false,
+      "supheli_neden": [],
+      "durum": "sorunlu",
+      "sorun_sayisi": 10,
+      "sorunlar": [
+        "page p001, field guncel_fiyat: your rule returned \"8.499,00\", correct value is 8499.0",
+        "page p001, field sepette_indirim.nihai_fiyat: your rule returned \"5.524,35\", correct value is 5524.35",
+        "page p002, field guncel_fiyat: your rule returned \"799,00\", correct value is 799.0",
+        "page p002, field urun_adi: your rule returned \"Ds Damat Gri Düz 5,5 Cm Kravat\", correct value is \"D's Damat Ds Damat Gri Düz 5,5 Cm Kravat\"",
+        "page p002, field sepette_indirim.nihai_fiyat: your rule returned \"519,35\", correct value is 519.35",
+        "page p003, field guncel_fiyat: your rule returned \"257,12\", correct value is 257.12",
+        "page p003, field sepette_indirim.nihai_fiyat: your rule returned \"244,26\", correct value is 244.26",
+        "page p004, field guncel_fiyat: your rule returned \"799,00\", correct value is 799.0",
+        "page p005, field guncel_fiyat: your rule returned \"1.252,00\", correct value is 1252.0",
+        "page p005, field eski_fiyat: your rule returned \"1.600,00\", correct value is 1600.0"
+      ]
+    }
+  ],
+  "llm": {
+    "cagri": 3,
+    "sure_sn": 15.114191770553589,
+    "giris_token": 117455,
+    "cikis_token": 4061,
+    "hata": 0
+  },
+  "uyari": "Bu sayilar ogrenme sayfalaridir (p001-p006); gercek basari test sayfalarinda (p007+) olculur.",
+  "kural_dosyasi": "rules\\idefix_llm_k5_hibrit.json",
+  "ornek_sayfalarda_micro": {
+    "P": 0.7674418604651163,
+    "R": 0.7674418604651163,
+    "F1": 0.7674418604651162
+  },
+  "ayrilan_sayfalarda_micro": {
+    "P": 0.7777777777777778,
+    "R": 0.7,
+    "F1": 0.7368421052631577
+  }
+}

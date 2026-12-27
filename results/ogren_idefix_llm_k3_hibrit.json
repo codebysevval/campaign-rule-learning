@@ -1,0 +1,80 @@
+{
+  "yontem": "hibrit",
+  "k": 3,
+  "kural_seti": "idefix_llm_k3_hibrit",
+  "ornek_sayfalar": [
+    "p001",
+    "p002",
+    "p003"
+  ],
+  "ayrilan_ogrenme_sayfalari": [
+    "p004",
+    "p005",
+    "p006"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "saglayici": "gemini",
+  "denemeler": [
+    {
+      "deneme": 1,
+      "sure_sn": 6.55,
+      "giris_token": 23476,
+      "cikis_token": 1009,
+      "ornek_fark_sayisi": 1,
+      "supheli": false,
+      "supheli_neden": [],
+      "durum": "sorunlu",
+      "sorun_sayisi": 1,
+      "sorunlar": [
+        "page p002, field urun_adi: your rule returned \"Ds Damat Gri Düz 5,5 Cm Kravat\", correct value is \"D's Damat Ds Damat Gri Düz 5,5 Cm Kravat\""
+      ]
+    },
+    {
+      "deneme": 2,
+      "sure_sn": 3.27,
+      "giris_token": 24587,
+      "cikis_token": 1009,
+      "ornek_fark_sayisi": 1,
+      "supheli": false,
+      "supheli_neden": [],
+      "durum": "sorunlu",
+      "sorun_sayisi": 1,
+      "sorunlar": [
+        "page p002, field urun_adi: your rule returned \"Ds Damat Gri Düz 5,5 Cm Kravat\", correct value is \"D's Damat Ds Damat Gri Düz 5,5 Cm Kravat\""
+      ]
+    },
+    {
+      "deneme": 3,
+      "sure_sn": 3.41,
+      "giris_token": 24587,
+      "cikis_token": 1009,
+      "ornek_fark_sayisi": 1,
+      "supheli": false,
+      "supheli_neden": [],
+      "durum": "sorunlu",
+      "sorun_sayisi": 1,
+      "sorunlar": [
+        "page p002, field urun_adi: your rule returned \"Ds Damat Gri Düz 5,5 Cm Kravat\", correct value is \"D's Damat Ds Damat Gri Düz 5,5 Cm Kravat\""
+      ]
+    }
+  ],
+  "llm": {
+    "cagri": 3,
+    "sure_sn": 13.221405267715454,
+    "giris_token": 72650,
+    "cikis_token": 3027,
+    "hata": 0
+  },
+  "uyari": "Bu sayilar ogrenme sayfalaridir (p001-p006); gercek basari test sayfalarinda (p007+) olculur.",
+  "kural_dosyasi": "rules\\idefix_llm_k3_hibrit.json",
+  "ornek_sayfalarda_micro": {
+    "P": 0.9642857142857143,
+    "R": 0.9642857142857143,
+    "F1": 0.9642857142857143
+  },
+  "ayrilan_sayfalarda_micro": {
+    "P": 0.96,
+    "R": 0.96,
+    "F1": 0.96
+  }
+}

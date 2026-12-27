@@ -1,0 +1,39 @@
+{
+  "yontem": "tek_atis",
+  "k": 5,
+  "kural_seti": "idefix_llm_k5_tek",
+  "ornek_sayfalar": [
+    "p001",
+    "p002",
+    "p003",
+    "p004",
+    "p005"
+  ],
+  "ayrilan_ogrenme_sayfalari": [
+    "p006"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "saglayici": "gemini",
+  "denemeler": [
+    {
+      "deneme": 1,
+      "sure_sn": 3.71,
+      "giris_token": 38309,
+      "cikis_token": 1335,
+      "durum": "bicim_hatasi",
+      "sorun_sayisi": 2,
+      "sorunlar": [
+        "RULE SET ERROR: step \"_sepette_var_kontrol\": regex needs at least 1 capture group(s) but has 0",
+        "RULE SET ERROR: step \"kampanya_metni\": \"kaynak\" refers to \"_kampanya_listesi\", which is not an earlier step"
+      ]
+    }
+  ],
+  "llm": {
+    "cagri": 1,
+    "sure_sn": 3.7078018188476562,
+    "giris_token": 38309,
+    "cikis_token": 1335,
+    "hata": 0
+  },
+  "uyari": "Bu sayilar ogrenme sayfalaridir (p001-p006); gercek basari test sayfalarinda (p007+) olculur."
+}

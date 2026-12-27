@@ -1,0 +1,130 @@
+{
+  "kural_seti": "idefix_llm_k5_hibrit",
+  "on_isleme": "pencere",
+  "site": "idefix",
+  "kaynak": "llm",
+  "adimlar": [
+    {
+      "ad": "urun_adi",
+      "tip": "regex_ilk",
+      "ifade": "property=\"og:title\" content=\"(.*?)\"",
+      "donusum": "metin"
+    },
+    {
+      "ad": "_raw_guncel",
+      "tip": "regex_ilk",
+      "ifade": "property=\"og:price:amount\" content=\"(.*?)\""
+    },
+    {
+      "ad": "guncel_fiyat",
+      "tip": "kopya",
+      "kaynak": "_raw_guncel",
+      "donusum": "tr_sayi"
+    },
+    {
+      "ad": "_raw_eski",
+      "tip": "regex_ilk",
+      "ifade": "<span class=\"text-title-md text-neutral-500\">(.*?) TL</span>"
+    },
+    {
+      "ad": "_eski_fiyat_ham",
+      "tip": "kopya",
+      "kaynak": "_raw_eski",
+      "donusum": "tr_sayi"
+    },
+    {
+      "ad": "eski_fiyat",
+      "tip": "farkli_ise",
+      "a": "_eski_fiyat_ham",
+      "b": "guncel_fiyat"
+    },
+    {
+      "ad": "_sepette_var_mi",
+      "tip": "regex_ilk",
+      "ifade": "(<span class=\"text-title-md\">Sepette İndirim</span>)"
+    },
+    {
+      "ad": "sepette_indirim.var",
+      "tip": "var_mi",
+      "kaynak": "_sepette_var_mi"
+    },
+    {
+      "ad": "sepette_indirim.deger",
+      "tip": "regex_ilk",
+      "ifade": "<span class=\"text-left line-clamp-2 text-label-xs text-neutral-800\">(Sepette %.*?)</span>"
+    },
+    {
+      "ad": "_raw_nihai",
+      "tip": "regex_ilk",
+      "ifade": "<span class=\"text-title-xl-semibold\">(.*?) TL</span>"
+    },
+    {
+      "ad": "_nihai_ham",
+      "tip": "kopya",
+      "kaynak": "_raw_nihai",
+      "donusum": "tr_sayi"
+    },
+    {
+      "ad": "sepette_indirim.nihai_fiyat",
+      "tip": "farkli_ise",
+      "a": "_nihai_ham",
+      "b": "guncel_fiyat"
+    },
+    {
+      "ad": "_kupon_listesi",
+      "tip": "regex_cift",
+      "ifade": "<div class=\"text-title-sm font-semibold !text-purple-500\">(.*?)</div>.*?Alt Limit: <span class=\"text-label-xxs\">(.*?)</span>",
+      "bicim": "{0} Alt Limit: {1}",
+      "ayrac": " | "
+    },
+    {
+      "ad": "kupon.var",
+      "tip": "var_mi",
+      "kaynak": "_kupon_listesi"
+    },
+    {
+      "ad": "kupon.kosul",
+      "tip": "kopya",
+      "kaynak": "_kupon_listesi"
+    },
+    {
+      "ad": "_kargo_metni",
+      "tip": "regex_ilk",
+      "ifade": "<span class=\"text-left line-clamp-2 text-label-xs text-neutral-800\">(\\d+ TL ve Üzeri Kargo Bedava)</span>"
+    },
+    {
+      "ad": "ucretsiz_kargo.var",
+      "tip": "var_mi",
+      "kaynak": "_kargo_metni"
+    },
+    {
+      "ad": "ucretsiz_kargo.kosul",
+      "tip": "kopya",
+      "kaynak": "_kargo_metni"
+    },
+    {
+      "ad": "_kampanya_listesi",
+      "tip": "regex_hepsi",
+      "ifade": "<span class=\"text-left line-clamp-2 text-label-xs text-neutral-800\">(.*?)</span>"
+    },
+    {
+      "ad": "kampanya_metni",
+      "tip": "birlestir",
+      "kaynak": "_kampanya_listesi",
+      "ayrac": " | "
+    }
+  ],
+  "cikti": [
+    "guncel_fiyat",
+    "urun_adi",
+    "eski_fiyat",
+    "sepette_indirim.var",
+    "sepette_indirim.deger",
+    "sepette_indirim.nihai_fiyat",
+    "kupon.var",
+    "kupon.kosul",
+    "ucretsiz_kargo.var",
+    "ucretsiz_kargo.kosul",
+    "kampanya_metni"
+  ]
+}

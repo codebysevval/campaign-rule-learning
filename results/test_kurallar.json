@@ -1,0 +1,2441 @@
+{
+  "sayfalar": "p007-p050",
+  "kurallar": {
+    "idefix_sabit_v1_pencere": {
+      "micro": {
+        "P": 0.8328767123287671,
+        "R": 0.8194070080862533,
+        "F1": 0.8260869565217391
+      },
+      "alanlar": {
+        "guncel_fiyat": {
+          "dogru": 44,
+          "n": 44,
+          "tp": 44,
+          "fp": 0,
+          "fn": 0,
+          "destek": 44,
+          "P": 1.0,
+          "R": 1.0,
+          "F1": 1.0
+        },
+        "urun_adi": {
+          "dogru": 42,
+          "n": 44,
+          "tp": 42,
+          "fp": 2,
+          "fn": 2,
+          "destek": 44,
+          "P": 0.9545454545454546,
+          "R": 0.9545454545454546,
+          "F1": 0.9545454545454546
+        },
+        "eski_fiyat": {
+          "dogru": 41,
+          "n": 44,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "destek": 3,
+          "P": 0.0,
+          "R": 0.0,
+          "F1": 0.0
+        },
+        "sepette_indirim.var": {
+          "dogru": 44,
+          "n": 44,
+          "tp": 26,
+          "fp": 0,
+          "fn": 0,
+          "destek": 26,
+          "P": 1.0,
+          "R": 1.0,
+          "F1": 1.0
+        },
+        "sepette_indirim.deger": {
+          "dogru": 25,
+          "n": 44,
+          "tp": 7,
+          "fp": 19,
+          "fn": 19,
+          "destek": 26,
+          "P": 0.2692307692307692,
+          "R": 0.2692307692307692,
+          "F1": 0.2692307692307692
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "dogru": 44,
+          "n": 44,
+          "tp": 26,
+          "fp": 0,
+          "fn": 0,
+          "destek": 26,
+          "P": 1.0,
+          "R": 1.0,
+          "F1": 1.0
+        },
+        "kupon.var": {
+          "dogru": 39,
+          "n": 44,
+          "tp": 39,
+          "fp": 2,
+          "fn": 3,
+          "destek": 42,
+          "P": 0.9512195121951219,
+          "R": 0.9285714285714286,
+          "F1": 0.9397590361445782
+        },
+        "kupon.kosul": {
+          "dogru": 30,
+          "n": 44,
+          "tp": 30,
+          "fp": 11,
+          "fn": 12,
+          "destek": 42,
+          "P": 0.7317073170731707,
+          "R": 0.7142857142857143,
+          "F1": 0.7228915662650603
+        },
+        "ucretsiz_kargo.var": {
+          "dogru": 42,
+          "n": 44,
+          "tp": 37,
+          "fp": 1,
+          "fn": 1,
+          "destek": 38,
+          "P": 0.9736842105263158,
+          "R": 0.9736842105263158,
+          "F1": 0.9736842105263158
+        },
+        "ucretsiz_kargo.kosul": {
+          "dogru": 39,
+          "n": 44,
+          "tp": 34,
+          "fp": 4,
+          "fn": 4,
+          "destek": 38,
+          "P": 0.8947368421052632,
+          "R": 0.8947368421052632,
+          "F1": 0.8947368421052632
+        },
+        "kampanya_metni": {
+          "dogru": 21,
+          "n": 44,
+          "tp": 19,
+          "fp": 22,
+          "fn": 23,
+          "destek": 42,
+          "P": 0.4634146341463415,
+          "R": 0.4523809523809524,
+          "F1": 0.4578313253012048
+        }
+      },
+      "hatalar": [],
+      "farklar": [
+        {
+          "sayfa": "p007",
+          "alan": "urun_adi",
+          "kural": "‎G.Skill GSKILL TZ5 Neo RGB DDR5-6000Mhz CL30 32GB (2X16GB) DUAL (30-38-38-96) 1.35V AMD EXPO Teknoloji",
+          "etiket": "G.Skill GSKILL TZ5 Neo RGB DDR5-6000Mhz CL30 32GB (2X16GB) DUAL (30-38-38-96) 1.35V AMD EXPO Teknoloji"
+        },
+        {
+          "sayfa": "p007",
+          "alan": "kampanya_metni",
+          "kural": "Sepette İndirim | Sepette İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p008",
+          "alan": "sepette_indirim.deger",
+          "kural": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim",
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p009",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | Sepette 100₺ İndirim"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "kupon.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p016",
+          "alan": "kupon.kosul",
+          "kural": null,
+          "etiket": "500 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "ucretsiz_kargo.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p016",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": null,
+          "etiket": "350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "kampanya_metni",
+          "kural": null,
+          "etiket": "Sepette İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p018",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette İndirim Fırsatı !",
+          "etiket": "Sepette İndirim Fırsatı"
+        },
+        {
+          "sayfa": "p018",
+          "alan": "kampanya_metni",
+          "kural": "Sepette İndirim Fırsatı ! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette indirim fırsatı | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p019",
+          "alan": "eski_fiyat",
+          "kural": null,
+          "etiket": 31769.0
+        },
+        {
+          "sayfa": "p019",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette indirim fırsatı | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p020",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette İndirim Fırsatı",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p020",
+          "alan": "kampanya_metni",
+          "kural": "Sepette İndirim Fırsatı | Sepette İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette indirim | Sepette indirim fırsatı | 350tl ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p021",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette İndirim",
+          "etiket": "Sepette İndirim | Sepette İndirim Fırsatı"
+        },
+        {
+          "sayfa": "p022",
+          "alan": "sepette_indirim.deger",
+          "kural": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim",
+          "etiket": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim!"
+        },
+        {
+          "sayfa": "p023",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Spor&Outdoor Ürünlerde Sepette İndirim!",
+          "etiket": "Seçili Spor&Outdoor Ürünlerde Sepette İndirim! | Seçili Spor&Outdoor Ürünlerde Sepette İndirim!"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Ürünlerde Sepette İndirim!",
+          "etiket": "Bigjoy Mağazasında Sepette %13 İndirim | Seçili Ürünlerde Sepette İndirim! | Sepette %15 İndirim"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "kupon.kosul",
+          "kural": "50 TL Alt Limit: 2.000 TL | 500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 200 TL Alt Limit: 2.000 TL"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Ürünlerde Sepette İndirim! | Seçili Spor&Outdoor Ürünlerinde İndirim Fırsatı | Sepette %15 İndirim",
+          "etiket": "Bigjoy Mağazasında Sepette %13 İndirim | Seçili Ürünlerde Sepette İndirim! | Sepette %15 İndirim"
+        },
+        {
+          "sayfa": "p028",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 150 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p028",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "İLY TİCARET FAYDA İNŞAAT Satıcısında Sepette Sana Özel İndirim | Seçili Spor&Outdoor Ürünlerinde İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p029",
+          "alan": "sepette_indirim.deger",
+          "kural": "Spor Ekipman & Aksesuarlarda Sepette indirim",
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Voit Excellence Masaj Koltuğu / N Sepette İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p029",
+          "alan": "kampanya_metni",
+          "kural": "Voit Türkiye 'de Premium'a özel %15 Net Sepet İndirimi! | Spor Ekipman & Aksesuarlarda Sepette indirim | Voit Türkiye Seçili ürünlerde Sepette İndirim",
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Voit Excellence Masaj Koltuğu / N Sepette İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p030",
+          "alan": "eski_fiyat",
+          "kural": null,
+          "etiket": 1545.0
+        },
+        {
+          "sayfa": "p030",
+          "alan": "kupon.var",
+          "kural": true,
+          "etiket": false
+        },
+        {
+          "sayfa": "p030",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": null
+        },
+        {
+          "sayfa": "p030",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p030",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p031",
+          "alan": "eski_fiyat",
+          "kural": null,
+          "etiket": 18999.9
+        },
+        {
+          "sayfa": "p031",
+          "alan": "kupon.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p031",
+          "alan": "kupon.kosul",
+          "kural": null,
+          "etiket": "500 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p031",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p031",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p032",
+          "alan": "sepette_indirim.deger",
+          "kural": "Spor Ekipman & Aksesuarlarda Sepette indirim",
+          "etiket": "Days Doctor Sepette indirim"
+        },
+        {
+          "sayfa": "p032",
+          "alan": "kampanya_metni",
+          "kural": "Spor Ekipman & Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Days Doctor Sepette indirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p033",
+          "alan": "urun_adi",
+          "kural": "Okuma Outrax OR-4000SGA 1+1BB Olta Makinesi",
+          "etiket": "Okuma Outrac OR-4000SGA 1+1BB Olta Makinesi"
+        },
+        {
+          "sayfa": "p033",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Spor&Outdoor Ürünlerinde Sepette İndirim!",
+          "etiket": "Sepette %22 İndirim"
+        },
+        {
+          "sayfa": "p033",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Spor&Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette %22 İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p035",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
+        },
+        {
+          "sayfa": "p036",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 100 TL Alt Limit: 1.000 TL"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "300 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "kampanya_metni",
+          "kural": "300 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette %15 İndirim",
+          "etiket": "Sepette %20 İndirim"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "kupon.kosul",
+          "kural": "75 TL Alt Limit: 750 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 200 TL Alt Limit: 2.000 TL"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "kampanya_metni",
+          "kural": "Sepette %15 İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette %20 İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p039",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 100 TL Alt Limit: 1.500 TL"
+        },
+        {
+          "sayfa": "p039",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Erkek Giyimde Sepet Fırsatı | Sepette %10 İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p040",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette %68 İndirim",
+          "etiket": "Sepette %66 İndirim"
+        },
+        {
+          "sayfa": "p040",
+          "alan": "kupon.kosul",
+          "kural": "100 TL Alt Limit: 1.000 TL | 500 TL Alt Limit: 2.500 TL | 250 TL Alt Limit: 1.250 TL | 500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 500 TL Alt Limit: 2.500 TL | 250 TL Alt Limit: 1.350 TL | 100 TL Alt Limit: 100 TL"
+        },
+        {
+          "sayfa": "p040",
+          "alan": "kampanya_metni",
+          "kural": "Erkek Giyimde Sepet Fırsatı | Pierre Cardin %5 İndirim | Sepette %68 İndirim",
+          "etiket": "Erkek Giyimde Sepet Fırsatı | Pierre Cardin %5 İndirim | Sepette %66 İndirim"
+        },
+        {
+          "sayfa": "p041",
+          "alan": "kupon.kosul",
+          "kural": "200 TL Alt Limit: 3.499 TL | 250 TL Alt Limit: 3.000 TL | 500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 250 TL Alt Limit: 3.000 TL"
+        },
+        {
+          "sayfa": "p042",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p042",
+          "alan": "ucretsiz_kargo.var",
+          "kural": true,
+          "etiket": false
+        },
+        {
+          "sayfa": "p042",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": null
+        },
+        {
+          "sayfa": "p042",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim"
+        },
+        {
+          "sayfa": "p044",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p044",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p045",
+          "alan": "kupon.var",
+          "kural": true,
+          "etiket": false
+        },
+        {
+          "sayfa": "p045",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": null
+        },
+        {
+          "sayfa": "p045",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Ürünlerde İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p046",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p046",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p048",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p048",
+          "alan": "kupon.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p048",
+          "alan": "kupon.kosul",
+          "kural": null,
+          "etiket": "500 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p048",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p049",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p049",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p050",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p050",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        }
+      ],
+      "sayfa_sayisi": 44
+    },
+    "idefix_llm_k3_tek": {
+      "micro": {
+        "P": 0.7023121387283237,
+        "R": 0.6549865229110512,
+        "F1": 0.6778242677824267
+      },
+      "alanlar": {
+        "guncel_fiyat": {
+          "dogru": 44,
+          "n": 44,
+          "tp": 44,
+          "fp": 0,
+          "fn": 0,
+          "destek": 44,
+          "P": 1.0,
+          "R": 1.0,
+          "F1": 1.0
+        },
+        "urun_adi": {
+          "dogru": 31,
+          "n": 44,
+          "tp": 31,
+          "fp": 13,
+          "fn": 13,
+          "destek": 44,
+          "P": 0.7045454545454546,
+          "R": 0.7045454545454546,
+          "F1": 0.7045454545454546
+        },
+        "eski_fiyat": {
+          "dogru": 1,
+          "n": 44,
+          "tp": 1,
+          "fp": 43,
+          "fn": 2,
+          "destek": 3,
+          "P": 0.022727272727272728,
+          "R": 0.3333333333333333,
+          "F1": 0.04255319148936171
+        },
+        "sepette_indirim.var": {
+          "dogru": 23,
+          "n": 44,
+          "tp": 5,
+          "fp": 0,
+          "fn": 21,
+          "destek": 26,
+          "P": 1.0,
+          "R": 0.19230769230769232,
+          "F1": 0.32258064516129037
+        },
+        "sepette_indirim.deger": {
+          "dogru": 20,
+          "n": 44,
+          "tp": 2,
+          "fp": 3,
+          "fn": 24,
+          "destek": 26,
+          "P": 0.4,
+          "R": 0.07692307692307693,
+          "F1": 0.12903225806451613
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "dogru": 23,
+          "n": 44,
+          "tp": 5,
+          "fp": 0,
+          "fn": 21,
+          "destek": 26,
+          "P": 1.0,
+          "R": 0.19230769230769232,
+          "F1": 0.32258064516129037
+        },
+        "kupon.var": {
+          "dogru": 39,
+          "n": 44,
+          "tp": 39,
+          "fp": 2,
+          "fn": 3,
+          "destek": 42,
+          "P": 0.9512195121951219,
+          "R": 0.9285714285714286,
+          "F1": 0.9397590361445782
+        },
+        "kupon.kosul": {
+          "dogru": 30,
+          "n": 44,
+          "tp": 30,
+          "fp": 11,
+          "fn": 12,
+          "destek": 42,
+          "P": 0.7317073170731707,
+          "R": 0.7142857142857143,
+          "F1": 0.7228915662650603
+        },
+        "ucretsiz_kargo.var": {
+          "dogru": 42,
+          "n": 44,
+          "tp": 37,
+          "fp": 1,
+          "fn": 1,
+          "destek": 38,
+          "P": 0.9736842105263158,
+          "R": 0.9736842105263158,
+          "F1": 0.9736842105263158
+        },
+        "ucretsiz_kargo.kosul": {
+          "dogru": 39,
+          "n": 44,
+          "tp": 34,
+          "fp": 4,
+          "fn": 4,
+          "destek": 38,
+          "P": 0.8947368421052632,
+          "R": 0.8947368421052632,
+          "F1": 0.8947368421052632
+        },
+        "kampanya_metni": {
+          "dogru": 17,
+          "n": 44,
+          "tp": 15,
+          "fp": 26,
+          "fn": 27,
+          "destek": 42,
+          "P": 0.36585365853658536,
+          "R": 0.35714285714285715,
+          "F1": 0.3614457831325302
+        }
+      },
+      "hatalar": [],
+      "farklar": [
+        {
+          "sayfa": "p007",
+          "alan": "urun_adi",
+          "kural": "‎G.Skill GSKILL TZ5 Neo RGB DDR5-6000Mhz CL30 32GB (2X16GB) DUAL (30-38-38-96) 1.35V AMD EXPO Teknoloji",
+          "etiket": "G.Skill GSKILL TZ5 Neo RGB DDR5-6000Mhz CL30 32GB (2X16GB) DUAL (30-38-38-96) 1.35V AMD EXPO Teknoloji"
+        },
+        {
+          "sayfa": "p007",
+          "alan": "eski_fiyat",
+          "kural": 41696.88,
+          "etiket": null
+        },
+        {
+          "sayfa": "p007",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p007",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p007",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 40842.52
+        },
+        {
+          "sayfa": "p007",
+          "alan": "kampanya_metni",
+          "kural": "Sepette İndirim | Sepette İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p008",
+          "alan": "eski_fiyat",
+          "kural": 7943.18,
+          "etiket": null
+        },
+        {
+          "sayfa": "p008",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p008",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p008",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 6990.0
+        },
+        {
+          "sayfa": "p008",
+          "alan": "kampanya_metni",
+          "kural": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Spor Ekipman &amp; Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p009",
+          "alan": "eski_fiyat",
+          "kural": 3870.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p009",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p009",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | Sepette 100₺ İndirim"
+        },
+        {
+          "sayfa": "p009",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 3242.2
+        },
+        {
+          "sayfa": "p010",
+          "alan": "urun_adi",
+          "kural": "Asus Vivobook Go 15 E1504FA-BQ4462W Amd Ryzen 5 40 8gb Lpddr5 512GB SSD 15.6\" Full Hd Windows 11 Home Laptop",
+          "etiket": "ASUS Vivobook Go 15 E1504FA-BQ4462W Amd Ryzen 5 40 8gb Lpddr5 512GB SSD 15.6\" Full Hd Windows 11 Home Laptop"
+        },
+        {
+          "sayfa": "p010",
+          "alan": "eski_fiyat",
+          "kural": 27949.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p011",
+          "alan": "eski_fiyat",
+          "kural": 10999.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p012",
+          "alan": "urun_adi",
+          "kural": "LOGITECH MK295 Silent Siyah Kablosuz Klavye Mouse Seti",
+          "etiket": "Logitech LOGITECH MK295 Silent Siyah Kablosuz Klavye Mouse Seti"
+        },
+        {
+          "sayfa": "p012",
+          "alan": "eski_fiyat",
+          "kural": 1631.63,
+          "etiket": null
+        },
+        {
+          "sayfa": "p013",
+          "alan": "eski_fiyat",
+          "kural": 6039.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p014",
+          "alan": "eski_fiyat",
+          "kural": 36968.69,
+          "etiket": null
+        },
+        {
+          "sayfa": "p015",
+          "alan": "eski_fiyat",
+          "kural": 86857.59,
+          "etiket": null
+        },
+        {
+          "sayfa": "p015",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p015",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim Fırsatı !"
+        },
+        {
+          "sayfa": "p015",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 83643.86
+        },
+        {
+          "sayfa": "p016",
+          "alan": "urun_adi",
+          "kural": "Vivobook Go 15 E1504FA-BQ4463 AMD Ryzen 5 40 8GB 512GB SSD Freedos 15.6\" 60Hz Taşınabilir Bilgisayar",
+          "etiket": "ASUS Vivobook Go 15 E1504FA-BQ4463 AMD Ryzen 5 40 8GB 512GB SSD Freedos 15.6\" 60Hz Taşınabilir Bilgisayar"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "eski_fiyat",
+          "kural": 26999.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p016",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p016",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 26459.02
+        },
+        {
+          "sayfa": "p016",
+          "alan": "kupon.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p016",
+          "alan": "kupon.kosul",
+          "kural": null,
+          "etiket": "500 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "ucretsiz_kargo.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p016",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": null,
+          "etiket": "350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "kampanya_metni",
+          "kural": null,
+          "etiket": "Sepette İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p017",
+          "alan": "eski_fiyat",
+          "kural": 11151.3,
+          "etiket": null
+        },
+        {
+          "sayfa": "p018",
+          "alan": "eski_fiyat",
+          "kural": 182999.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p018",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p018",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim Fırsatı"
+        },
+        {
+          "sayfa": "p018",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 177509.03
+        },
+        {
+          "sayfa": "p018",
+          "alan": "kampanya_metni",
+          "kural": "Sepette İndirim Fırsatı ! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette indirim fırsatı | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p019",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette indirim fırsatı | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p020",
+          "alan": "urun_adi",
+          "kural": "Thermalright Assassin Spirit 120 Plus V2 120Mm Intel-Amd Uyumlu Hava Soğutucu",
+          "etiket": "Thermal Right Thermalright Assassin Spirit 120 Plus V2 120Mm Intel-Amd Uyumlu Hava Soğutucu"
+        },
+        {
+          "sayfa": "p020",
+          "alan": "eski_fiyat",
+          "kural": 1470.46,
+          "etiket": null
+        },
+        {
+          "sayfa": "p020",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p020",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p020",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 1463.11
+        },
+        {
+          "sayfa": "p020",
+          "alan": "kampanya_metni",
+          "kural": "Sepette İndirim Fırsatı | Sepette İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette indirim | Sepette indirim fırsatı | 350tl ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p021",
+          "alan": "eski_fiyat",
+          "kural": 764.29,
+          "etiket": null
+        },
+        {
+          "sayfa": "p021",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p021",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim | Sepette İndirim Fırsatı"
+        },
+        {
+          "sayfa": "p021",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 756.65
+        },
+        {
+          "sayfa": "p022",
+          "alan": "eski_fiyat",
+          "kural": 1450.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p022",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p022",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim!"
+        },
+        {
+          "sayfa": "p022",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 1290.5
+        },
+        {
+          "sayfa": "p022",
+          "alan": "kampanya_metni",
+          "kural": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim | Seçili Spor&amp;Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p023",
+          "alan": "urun_adi",
+          "kural": "Electrofold EFB10 Noir 250 W Katlanabilir Elektrikli Bisiklet",
+          "etiket": "OLA Electrofold EFB10 Noir 250 W Katlanabilir Elektrikli Bisiklet"
+        },
+        {
+          "sayfa": "p023",
+          "alan": "eski_fiyat",
+          "kural": 24000.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p023",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p023",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Seçili Spor&Outdoor Ürünlerde Sepette İndirim! | Seçili Spor&Outdoor Ürünlerde Sepette İndirim!"
+        },
+        {
+          "sayfa": "p023",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 23520.0
+        },
+        {
+          "sayfa": "p023",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Spor&amp;Outdoor Ürünlerde Sepette İndirim! | Seçili Spor&amp;Outdoor Ürünlerde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Spor&Outdoor Ürünlerde Sepette İndirim! | Seçili Spor&Outdoor Ürünlerde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p024",
+          "alan": "eski_fiyat",
+          "kural": 1349.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p025",
+          "alan": "eski_fiyat",
+          "kural": 3900.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p026",
+          "alan": "urun_adi",
+          "kural": "Bigjoy BIGWHEY Whey Protein Classic 2520g 72 Servis Çikolata",
+          "etiket": "Bigjoy Sports Bigjoy BIGWHEY Whey Protein Classic 2520g 72 Servis Çikolata"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "eski_fiyat",
+          "kural": 5890.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p026",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette %15 İndirim",
+          "etiket": "Bigjoy Mağazasında Sepette %13 İndirim | Seçili Ürünlerde Sepette İndirim! | Sepette %15 İndirim"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "kupon.kosul",
+          "kural": "50 TL Alt Limit: 2.000 TL | 500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 200 TL Alt Limit: 2.000 TL"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Ürünlerde Sepette İndirim! | Seçili Spor&amp;Outdoor Ürünlerinde İndirim Fırsatı | Sepette %15 İndirim",
+          "etiket": "Bigjoy Mağazasında Sepette %13 İndirim | Seçili Ürünlerde Sepette İndirim! | Sepette %15 İndirim"
+        },
+        {
+          "sayfa": "p027",
+          "alan": "eski_fiyat",
+          "kural": 349.3,
+          "etiket": null
+        },
+        {
+          "sayfa": "p028",
+          "alan": "urun_adi",
+          "kural": "SEGWAY Ninebot Max G3 Elektrikli Scooter",
+          "etiket": "Segway Ninebot Max G3 Elektrikli Scooter"
+        },
+        {
+          "sayfa": "p028",
+          "alan": "eski_fiyat",
+          "kural": 67799.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p028",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 150 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p028",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "İLY TİCARET FAYDA İNŞAAT Satıcısında Sepette Sana Özel İndirim | Seçili Spor&Outdoor Ürünlerinde İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p029",
+          "alan": "eski_fiyat",
+          "kural": 68068.18,
+          "etiket": null
+        },
+        {
+          "sayfa": "p029",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p029",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Voit Excellence Masaj Koltuğu / N Sepette İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p029",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 59899.0
+        },
+        {
+          "sayfa": "p029",
+          "alan": "kampanya_metni",
+          "kural": "Voit Türkiye 'de Premium'a özel %15 Net Sepet İndirimi!  | Spor Ekipman &amp; Aksesuarlarda Sepette indirim | Voit Türkiye Seçili ürünlerde Sepette İndirim",
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Voit Excellence Masaj Koltuğu / N Sepette İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p030",
+          "alan": "eski_fiyat",
+          "kural": 1639.0,
+          "etiket": 1545.0
+        },
+        {
+          "sayfa": "p030",
+          "alan": "kupon.var",
+          "kural": true,
+          "etiket": false
+        },
+        {
+          "sayfa": "p030",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": null
+        },
+        {
+          "sayfa": "p030",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p030",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p031",
+          "alan": "eski_fiyat",
+          "kural": 17999.9,
+          "etiket": 18999.9
+        },
+        {
+          "sayfa": "p031",
+          "alan": "kupon.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p031",
+          "alan": "kupon.kosul",
+          "kural": null,
+          "etiket": "500 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p031",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p031",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p032",
+          "alan": "eski_fiyat",
+          "kural": 3300.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p032",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p032",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Days Doctor Sepette indirim"
+        },
+        {
+          "sayfa": "p032",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 2970.0
+        },
+        {
+          "sayfa": "p032",
+          "alan": "kampanya_metni",
+          "kural": "Spor Ekipman &amp; Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Days Doctor Sepette indirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p033",
+          "alan": "urun_adi",
+          "kural": "Okuma Outrax OR-4000SGA 1+1BB Olta Makinesi",
+          "etiket": "Okuma Outrac OR-4000SGA 1+1BB Olta Makinesi"
+        },
+        {
+          "sayfa": "p033",
+          "alan": "eski_fiyat",
+          "kural": 1489.06,
+          "etiket": null
+        },
+        {
+          "sayfa": "p033",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p033",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette %22 İndirim"
+        },
+        {
+          "sayfa": "p033",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 1340.15
+        },
+        {
+          "sayfa": "p033",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Spor&amp;Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette %22 İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p034",
+          "alan": "eski_fiyat",
+          "kural": 2439.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p034",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p034",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p034",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 2195.1
+        },
+        {
+          "sayfa": "p034",
+          "alan": "kampanya_metni",
+          "kural": "Spor Ekipman &amp; Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Spor Ekipman & Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p035",
+          "alan": "eski_fiyat",
+          "kural": 1299.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p035",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
+        },
+        {
+          "sayfa": "p036",
+          "alan": "urun_adi",
+          "kural": "Ds Damat Siyah Kutulu Hakiki Deri Akıllı Takip Cihazlı Kaybolmayan Cüzdan",
+          "etiket": "D's Damat Ds Damat Siyah Kutulu Hakiki Deri Akıllı Takip Cihazlı Kaybolmayan Cüzdan"
+        },
+        {
+          "sayfa": "p036",
+          "alan": "eski_fiyat",
+          "kural": 3499.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p036",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "urun_adi",
+          "kural": "Lufian Laon Smart Erkek Polo Tişört Haki",
+          "etiket": "LUFIAN Lufian Laon Smart Erkek Polo Tişört Haki"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "eski_fiyat",
+          "kural": 584.99,
+          "etiket": null
+        },
+        {
+          "sayfa": "p037",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 100 TL Alt Limit: 1.000 TL"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "300 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "kampanya_metni",
+          "kural": "300 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "urun_adi",
+          "kural": "Lufian Pablo Erkek Basic Tişört Lacivert",
+          "etiket": "LUFIAN Lufian Pablo Erkek Basic Tişört Lacivert"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "eski_fiyat",
+          "kural": 699.99,
+          "etiket": null
+        },
+        {
+          "sayfa": "p038",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette %15 İndirim",
+          "etiket": "Sepette %20 İndirim"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "kupon.kosul",
+          "kural": "75 TL Alt Limit: 750 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 200 TL Alt Limit: 2.000 TL"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "kampanya_metni",
+          "kural": "Sepette %15 İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette %20 İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p039",
+          "alan": "eski_fiyat",
+          "kural": 11999.99,
+          "etiket": null
+        },
+        {
+          "sayfa": "p039",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 100 TL Alt Limit: 1.500 TL"
+        },
+        {
+          "sayfa": "p039",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Erkek Giyimde Sepet Fırsatı | Sepette %10 İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p040",
+          "alan": "eski_fiyat",
+          "kural": 9999.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p040",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette %68 İndirim",
+          "etiket": "Sepette %66 İndirim"
+        },
+        {
+          "sayfa": "p040",
+          "alan": "kupon.kosul",
+          "kural": "100 TL Alt Limit: 1.000 TL | 500 TL Alt Limit: 2.500 TL | 250 TL Alt Limit: 1.250 TL | 500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 500 TL Alt Limit: 2.500 TL | 250 TL Alt Limit: 1.350 TL | 100 TL Alt Limit: 100 TL"
+        },
+        {
+          "sayfa": "p040",
+          "alan": "kampanya_metni",
+          "kural": "Erkek Giyimde Sepet Fırsatı | Pierre Cardin %5 İndirim | Sepette %68 İndirim",
+          "etiket": "Erkek Giyimde Sepet Fırsatı | Pierre Cardin %5 İndirim | Sepette %66 İndirim"
+        },
+        {
+          "sayfa": "p041",
+          "alan": "eski_fiyat",
+          "kural": 2880.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p041",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p041",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p041",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 2563.2
+        },
+        {
+          "sayfa": "p041",
+          "alan": "kupon.kosul",
+          "kural": "200 TL Alt Limit: 3.499 TL | 250 TL Alt Limit: 3.000 TL | 500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 250 TL Alt Limit: 3.000 TL"
+        },
+        {
+          "sayfa": "p042",
+          "alan": "eski_fiyat",
+          "kural": 450.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p042",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p042",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p042",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 396.0
+        },
+        {
+          "sayfa": "p042",
+          "alan": "ucretsiz_kargo.var",
+          "kural": true,
+          "etiket": false
+        },
+        {
+          "sayfa": "p042",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": null
+        },
+        {
+          "sayfa": "p042",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim"
+        },
+        {
+          "sayfa": "p043",
+          "alan": "eski_fiyat",
+          "kural": 398.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p044",
+          "alan": "eski_fiyat",
+          "kural": 459.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p044",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p044",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p044",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 403.92
+        },
+        {
+          "sayfa": "p044",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p045",
+          "alan": "eski_fiyat",
+          "kural": 1865.47,
+          "etiket": null
+        },
+        {
+          "sayfa": "p045",
+          "alan": "kupon.var",
+          "kural": true,
+          "etiket": false
+        },
+        {
+          "sayfa": "p045",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": null
+        },
+        {
+          "sayfa": "p045",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Ürünlerde İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p046",
+          "alan": "eski_fiyat",
+          "kural": 6099.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p046",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p046",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p046",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 5794.05
+        },
+        {
+          "sayfa": "p046",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p047",
+          "alan": "eski_fiyat",
+          "kural": 253.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p048",
+          "alan": "eski_fiyat",
+          "kural": 749.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p048",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p048",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p048",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 659.12
+        },
+        {
+          "sayfa": "p048",
+          "alan": "kupon.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p048",
+          "alan": "kupon.kosul",
+          "kural": null,
+          "etiket": "500 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p048",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p049",
+          "alan": "eski_fiyat",
+          "kural": 499.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p049",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p049",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p049",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 439.12
+        },
+        {
+          "sayfa": "p049",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p050",
+          "alan": "urun_adi",
+          "kural": "KIKO Dudak Parlatıcısı - Glossy Lip Set - Besleyici ve Nemlendirici",
+          "etiket": "Kiko KIKO Dudak Parlatıcısı - Glossy Lip Set - Besleyici ve Nemlendirici"
+        },
+        {
+          "sayfa": "p050",
+          "alan": "eski_fiyat",
+          "kural": 1499.0,
+          "etiket": null
+        },
+        {
+          "sayfa": "p050",
+          "alan": "sepette_indirim.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p050",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p050",
+          "alan": "sepette_indirim.nihai_fiyat",
+          "kural": null,
+          "etiket": 1319.12
+        },
+        {
+          "sayfa": "p050",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        }
+      ],
+      "sayfa_sayisi": 44
+    },
+    "idefix_llm_k3_hibrit": {
+      "micro": {
+        "P": 0.7857142857142857,
+        "R": 0.77088948787062,
+        "F1": 0.7782312925170068
+      },
+      "alanlar": {
+        "guncel_fiyat": {
+          "dogru": 44,
+          "n": 44,
+          "tp": 44,
+          "fp": 0,
+          "fn": 0,
+          "destek": 44,
+          "P": 1.0,
+          "R": 1.0,
+          "F1": 1.0
+        },
+        "urun_adi": {
+          "dogru": 31,
+          "n": 44,
+          "tp": 31,
+          "fp": 13,
+          "fn": 13,
+          "destek": 44,
+          "P": 0.7045454545454546,
+          "R": 0.7045454545454546,
+          "F1": 0.7045454545454546
+        },
+        "eski_fiyat": {
+          "dogru": 41,
+          "n": 44,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "destek": 3,
+          "P": 0.0,
+          "R": 0.0,
+          "F1": 0.0
+        },
+        "sepette_indirim.var": {
+          "dogru": 44,
+          "n": 44,
+          "tp": 26,
+          "fp": 0,
+          "fn": 0,
+          "destek": 26,
+          "P": 1.0,
+          "R": 1.0,
+          "F1": 1.0
+        },
+        "sepette_indirim.deger": {
+          "dogru": 22,
+          "n": 44,
+          "tp": 4,
+          "fp": 21,
+          "fn": 22,
+          "destek": 26,
+          "P": 0.16,
+          "R": 0.15384615384615385,
+          "F1": 0.1568627450980392
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "dogru": 44,
+          "n": 44,
+          "tp": 26,
+          "fp": 0,
+          "fn": 0,
+          "destek": 26,
+          "P": 1.0,
+          "R": 1.0,
+          "F1": 1.0
+        },
+        "kupon.var": {
+          "dogru": 39,
+          "n": 44,
+          "tp": 39,
+          "fp": 2,
+          "fn": 3,
+          "destek": 42,
+          "P": 0.9512195121951219,
+          "R": 0.9285714285714286,
+          "F1": 0.9397590361445782
+        },
+        "kupon.kosul": {
+          "dogru": 30,
+          "n": 44,
+          "tp": 30,
+          "fp": 11,
+          "fn": 12,
+          "destek": 42,
+          "P": 0.7317073170731707,
+          "R": 0.7142857142857143,
+          "F1": 0.7228915662650603
+        },
+        "ucretsiz_kargo.var": {
+          "dogru": 42,
+          "n": 44,
+          "tp": 37,
+          "fp": 1,
+          "fn": 1,
+          "destek": 38,
+          "P": 0.9736842105263158,
+          "R": 0.9736842105263158,
+          "F1": 0.9736842105263158
+        },
+        "ucretsiz_kargo.kosul": {
+          "dogru": 39,
+          "n": 44,
+          "tp": 34,
+          "fp": 4,
+          "fn": 4,
+          "destek": 38,
+          "P": 0.8947368421052632,
+          "R": 0.8947368421052632,
+          "F1": 0.8947368421052632
+        },
+        "kampanya_metni": {
+          "dogru": 17,
+          "n": 44,
+          "tp": 15,
+          "fp": 26,
+          "fn": 27,
+          "destek": 42,
+          "P": 0.36585365853658536,
+          "R": 0.35714285714285715,
+          "F1": 0.3614457831325302
+        }
+      },
+      "hatalar": [],
+      "farklar": [
+        {
+          "sayfa": "p007",
+          "alan": "urun_adi",
+          "kural": "‎G.Skill GSKILL TZ5 Neo RGB DDR5-6000Mhz CL30 32GB (2X16GB) DUAL (30-38-38-96) 1.35V AMD EXPO Teknoloji",
+          "etiket": "G.Skill GSKILL TZ5 Neo RGB DDR5-6000Mhz CL30 32GB (2X16GB) DUAL (30-38-38-96) 1.35V AMD EXPO Teknoloji"
+        },
+        {
+          "sayfa": "p007",
+          "alan": "kampanya_metni",
+          "kural": "Sepette İndirim | Sepette İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p008",
+          "alan": "sepette_indirim.deger",
+          "kural": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim",
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p008",
+          "alan": "kampanya_metni",
+          "kural": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Spor Ekipman &amp; Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p009",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | Sepette 100₺ İndirim"
+        },
+        {
+          "sayfa": "p010",
+          "alan": "urun_adi",
+          "kural": "Asus Vivobook Go 15 E1504FA-BQ4462W Amd Ryzen 5 40 8gb Lpddr5 512GB SSD 15.6\" Full Hd Windows 11 Home Laptop",
+          "etiket": "ASUS Vivobook Go 15 E1504FA-BQ4462W Amd Ryzen 5 40 8gb Lpddr5 512GB SSD 15.6\" Full Hd Windows 11 Home Laptop"
+        },
+        {
+          "sayfa": "p012",
+          "alan": "urun_adi",
+          "kural": "LOGITECH MK295 Silent Siyah Kablosuz Klavye Mouse Seti",
+          "etiket": "Logitech LOGITECH MK295 Silent Siyah Kablosuz Klavye Mouse Seti"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "urun_adi",
+          "kural": "Vivobook Go 15 E1504FA-BQ4463 AMD Ryzen 5 40 8GB 512GB SSD Freedos 15.6\" 60Hz Taşınabilir Bilgisayar",
+          "etiket": "ASUS Vivobook Go 15 E1504FA-BQ4463 AMD Ryzen 5 40 8GB 512GB SSD Freedos 15.6\" 60Hz Taşınabilir Bilgisayar"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "sepette_indirim.deger",
+          "kural": null,
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "kupon.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p016",
+          "alan": "kupon.kosul",
+          "kural": null,
+          "etiket": "500 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "ucretsiz_kargo.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p016",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": null,
+          "etiket": "350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p016",
+          "alan": "kampanya_metni",
+          "kural": null,
+          "etiket": "Sepette İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p018",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette İndirim Fırsatı !",
+          "etiket": "Sepette İndirim Fırsatı"
+        },
+        {
+          "sayfa": "p018",
+          "alan": "kampanya_metni",
+          "kural": "Sepette İndirim Fırsatı ! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette indirim fırsatı | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p019",
+          "alan": "eski_fiyat",
+          "kural": null,
+          "etiket": 31769.0
+        },
+        {
+          "sayfa": "p019",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette indirim fırsatı | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p020",
+          "alan": "urun_adi",
+          "kural": "Thermalright Assassin Spirit 120 Plus V2 120Mm Intel-Amd Uyumlu Hava Soğutucu",
+          "etiket": "Thermal Right Thermalright Assassin Spirit 120 Plus V2 120Mm Intel-Amd Uyumlu Hava Soğutucu"
+        },
+        {
+          "sayfa": "p020",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette İndirim Fırsatı",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p020",
+          "alan": "kampanya_metni",
+          "kural": "Sepette İndirim Fırsatı | Sepette İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette indirim | Sepette indirim fırsatı | 350tl ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p021",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette İndirim",
+          "etiket": "Sepette İndirim | Sepette İndirim Fırsatı"
+        },
+        {
+          "sayfa": "p022",
+          "alan": "sepette_indirim.deger",
+          "kural": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim",
+          "etiket": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim!"
+        },
+        {
+          "sayfa": "p022",
+          "alan": "kampanya_metni",
+          "kural": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim | Seçili Spor&amp;Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Gül Outdoor Satıcısında Sepette Sana Özel İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p023",
+          "alan": "urun_adi",
+          "kural": "Electrofold EFB10 Noir 250 W Katlanabilir Elektrikli Bisiklet",
+          "etiket": "OLA Electrofold EFB10 Noir 250 W Katlanabilir Elektrikli Bisiklet"
+        },
+        {
+          "sayfa": "p023",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Spor&amp;Outdoor Ürünlerde Sepette İndirim!",
+          "etiket": "Seçili Spor&Outdoor Ürünlerde Sepette İndirim! | Seçili Spor&Outdoor Ürünlerde Sepette İndirim!"
+        },
+        {
+          "sayfa": "p023",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Spor&amp;Outdoor Ürünlerde Sepette İndirim! | Seçili Spor&amp;Outdoor Ürünlerde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Spor&Outdoor Ürünlerde Sepette İndirim! | Seçili Spor&Outdoor Ürünlerde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "urun_adi",
+          "kural": "Bigjoy BIGWHEY Whey Protein Classic 2520g 72 Servis Çikolata",
+          "etiket": "Bigjoy Sports Bigjoy BIGWHEY Whey Protein Classic 2520g 72 Servis Çikolata"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Ürünlerde Sepette İndirim!",
+          "etiket": "Bigjoy Mağazasında Sepette %13 İndirim | Seçili Ürünlerde Sepette İndirim! | Sepette %15 İndirim"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "kupon.kosul",
+          "kural": "50 TL Alt Limit: 2.000 TL | 500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 200 TL Alt Limit: 2.000 TL"
+        },
+        {
+          "sayfa": "p026",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Ürünlerde Sepette İndirim! | Seçili Spor&amp;Outdoor Ürünlerinde İndirim Fırsatı | Sepette %15 İndirim",
+          "etiket": "Bigjoy Mağazasında Sepette %13 İndirim | Seçili Ürünlerde Sepette İndirim! | Sepette %15 İndirim"
+        },
+        {
+          "sayfa": "p028",
+          "alan": "urun_adi",
+          "kural": "SEGWAY Ninebot Max G3 Elektrikli Scooter",
+          "etiket": "Segway Ninebot Max G3 Elektrikli Scooter"
+        },
+        {
+          "sayfa": "p028",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 150 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p028",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "İLY TİCARET FAYDA İNŞAAT Satıcısında Sepette Sana Özel İndirim | Seçili Spor&Outdoor Ürünlerinde İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p029",
+          "alan": "sepette_indirim.deger",
+          "kural": "Voit Türkiye 'de Premium'a özel %15 Net Sepet İndirimi! ",
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Voit Excellence Masaj Koltuğu / N Sepette İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p029",
+          "alan": "kampanya_metni",
+          "kural": "Voit Türkiye 'de Premium'a özel %15 Net Sepet İndirimi!  | Spor Ekipman &amp; Aksesuarlarda Sepette indirim | Voit Türkiye Seçili ürünlerde Sepette İndirim",
+          "etiket": "Voit Türkiye Seçili ürünlerde Sepette %12 İndirim | Voit Excellence Masaj Koltuğu / N Sepette İndirim | Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p030",
+          "alan": "eski_fiyat",
+          "kural": null,
+          "etiket": 1545.0
+        },
+        {
+          "sayfa": "p030",
+          "alan": "kupon.var",
+          "kural": true,
+          "etiket": false
+        },
+        {
+          "sayfa": "p030",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": null
+        },
+        {
+          "sayfa": "p030",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p030",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p031",
+          "alan": "eski_fiyat",
+          "kural": null,
+          "etiket": 18999.9
+        },
+        {
+          "sayfa": "p031",
+          "alan": "kupon.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p031",
+          "alan": "kupon.kosul",
+          "kural": null,
+          "etiket": "500 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p031",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p031",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve üzeri kargo bedava"
+        },
+        {
+          "sayfa": "p032",
+          "alan": "sepette_indirim.deger",
+          "kural": "Spor Ekipman &amp; Aksesuarlarda Sepette indirim",
+          "etiket": "Days Doctor Sepette indirim"
+        },
+        {
+          "sayfa": "p032",
+          "alan": "kampanya_metni",
+          "kural": "Spor Ekipman &amp; Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Days Doctor Sepette indirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p033",
+          "alan": "urun_adi",
+          "kural": "Okuma Outrax OR-4000SGA 1+1BB Olta Makinesi",
+          "etiket": "Okuma Outrac OR-4000SGA 1+1BB Olta Makinesi"
+        },
+        {
+          "sayfa": "p033",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Spor&amp;Outdoor Ürünlerinde Sepette İndirim!",
+          "etiket": "Sepette %22 İndirim"
+        },
+        {
+          "sayfa": "p033",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Spor&amp;Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette %22 İndirim | Seçili Spor&Outdoor Ürünlerinde Sepette İndirim! | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p034",
+          "alan": "sepette_indirim.deger",
+          "kural": "Spor Ekipman &amp; Aksesuarlarda Sepette indirim",
+          "etiket": "Spor Ekipman & Aksesuarlarda Sepette indirim"
+        },
+        {
+          "sayfa": "p034",
+          "alan": "kampanya_metni",
+          "kural": "Spor Ekipman &amp; Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Spor Ekipman & Aksesuarlarda Sepette indirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p035",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
+        },
+        {
+          "sayfa": "p036",
+          "alan": "urun_adi",
+          "kural": "Ds Damat Siyah Kutulu Hakiki Deri Akıllı Takip Cihazlı Kaybolmayan Cüzdan",
+          "etiket": "D's Damat Ds Damat Siyah Kutulu Hakiki Deri Akıllı Takip Cihazlı Kaybolmayan Cüzdan"
+        },
+        {
+          "sayfa": "p036",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 75 TL Alt Limit: 1.000 TL"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "urun_adi",
+          "kural": "Lufian Laon Smart Erkek Polo Tişört Haki",
+          "etiket": "LUFIAN Lufian Laon Smart Erkek Polo Tişört Haki"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 100 TL Alt Limit: 1.000 TL"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "300 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p037",
+          "alan": "kampanya_metni",
+          "kural": "300 TL ve Üzeri Kargo Bedava",
+          "etiket": "350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "urun_adi",
+          "kural": "Lufian Pablo Erkek Basic Tişört Lacivert",
+          "etiket": "LUFIAN Lufian Pablo Erkek Basic Tişört Lacivert"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "sepette_indirim.deger",
+          "kural": "Sepette %15 İndirim",
+          "etiket": "Sepette %20 İndirim"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "kupon.kosul",
+          "kural": "75 TL Alt Limit: 750 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 200 TL Alt Limit: 2.000 TL"
+        },
+        {
+          "sayfa": "p038",
+          "alan": "kampanya_metni",
+          "kural": "Sepette %15 İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Sepette %20 İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p039",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 100 TL Alt Limit: 1.500 TL"
+        },
+        {
+          "sayfa": "p039",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Erkek Giyimde Sepet Fırsatı | Sepette %10 İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p040",
+          "alan": "sepette_indirim.deger",
+          "kural": "Erkek Giyimde Sepet Fırsatı",
+          "etiket": "Sepette %66 İndirim"
+        },
+        {
+          "sayfa": "p040",
+          "alan": "kupon.kosul",
+          "kural": "100 TL Alt Limit: 1.000 TL | 500 TL Alt Limit: 2.500 TL | 250 TL Alt Limit: 1.250 TL | 500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 500 TL Alt Limit: 2.500 TL | 250 TL Alt Limit: 1.350 TL | 100 TL Alt Limit: 100 TL"
+        },
+        {
+          "sayfa": "p040",
+          "alan": "kampanya_metni",
+          "kural": "Erkek Giyimde Sepet Fırsatı | Pierre Cardin %5 İndirim | Sepette %68 İndirim",
+          "etiket": "Erkek Giyimde Sepet Fırsatı | Pierre Cardin %5 İndirim | Sepette %66 İndirim"
+        },
+        {
+          "sayfa": "p041",
+          "alan": "sepette_indirim.deger",
+          "kural": "Erkek Giyimde Sepet Fırsatı",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p041",
+          "alan": "kupon.kosul",
+          "kural": "200 TL Alt Limit: 3.499 TL | 250 TL Alt Limit: 3.000 TL | 500 TL Alt Limit: 5.000 TL",
+          "etiket": "500 TL Alt Limit: 5.000 TL | 250 TL Alt Limit: 3.000 TL"
+        },
+        {
+          "sayfa": "p042",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p042",
+          "alan": "ucretsiz_kargo.var",
+          "kural": true,
+          "etiket": false
+        },
+        {
+          "sayfa": "p042",
+          "alan": "ucretsiz_kargo.kosul",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": null
+        },
+        {
+          "sayfa": "p042",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim"
+        },
+        {
+          "sayfa": "p044",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p044",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p045",
+          "alan": "kupon.var",
+          "kural": true,
+          "etiket": false
+        },
+        {
+          "sayfa": "p045",
+          "alan": "kupon.kosul",
+          "kural": "500 TL Alt Limit: 5.000 TL",
+          "etiket": null
+        },
+        {
+          "sayfa": "p045",
+          "alan": "kampanya_metni",
+          "kural": "350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Ürünlerde İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p046",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p046",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p048",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p048",
+          "alan": "kupon.var",
+          "kural": false,
+          "etiket": true
+        },
+        {
+          "sayfa": "p048",
+          "alan": "kupon.kosul",
+          "kural": null,
+          "etiket": "500 TL Alt Limit: 5.000 TL"
+        },
+        {
+          "sayfa": "p048",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p049",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p049",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        },
+        {
+          "sayfa": "p050",
+          "alan": "urun_adi",
+          "kural": "KIKO Dudak Parlatıcısı - Glossy Lip Set - Besleyici ve Nemlendirici",
+          "etiket": "Kiko KIKO Dudak Parlatıcısı - Glossy Lip Set - Besleyici ve Nemlendirici"
+        },
+        {
+          "sayfa": "p050",
+          "alan": "sepette_indirim.deger",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim",
+          "etiket": "Sepette İndirim"
+        },
+        {
+          "sayfa": "p050",
+          "alan": "kampanya_metni",
+          "kural": "Seçili Kozmetik Ürünlerinde Sepette %15e Varan İndirim | 350 TL ve Üzeri Kargo Bedava",
+          "etiket": "Seçili Kozmetik Ürünlerinde Sepette %20'ye Varan İndirim | 350 TL ve Üzeri Kargo Bedava"
+        }
+      ],
+      "sayfa_sayisi": 44
+    }
+  }
+}

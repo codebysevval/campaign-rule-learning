@@ -1,0 +1,83 @@
+{
+  "yontem": "hibrit",
+  "k": 1,
+  "kural_seti": "idefix_llm_k1_hibrit",
+  "ornek_sayfalar": [
+    "p001"
+  ],
+  "ayrilan_ogrenme_sayfalari": [
+    "p002",
+    "p003",
+    "p004",
+    "p005",
+    "p006"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "saglayici": "gemini",
+  "denemeler": [
+    {
+      "deneme": 1,
+      "sure_sn": 2.91,
+      "giris_token": 8526,
+      "cikis_token": 1277,
+      "durum": "bicim_hatasi",
+      "sorun_sayisi": 1,
+      "sorunlar": [
+        "RULE SET ERROR: step \"_sepette_metin\": regex needs at least 1 capture group(s) but has 0"
+      ]
+    },
+    {
+      "deneme": 2,
+      "sure_sn": 4.83,
+      "giris_token": 9586,
+      "cikis_token": 1269,
+      "ornek_fark_sayisi": 1,
+      "supheli": true,
+      "supheli_neden": [
+        "dogrulama_hata_orani:1.00"
+      ],
+      "durum": "sorunlu",
+      "sorun_sayisi": 2,
+      "sorunlar": [
+        "page p001, field eski_fiyat: your rule returned 5524.35, correct value is null",
+        "VALIDATION on other pages of the same site: dogrulama_hata_orani:1.00"
+      ]
+    },
+    {
+      "deneme": 3,
+      "sure_sn": 2.38,
+      "giris_token": 9614,
+      "cikis_token": 1000,
+      "ornek_fark_sayisi": 1,
+      "supheli": true,
+      "supheli_neden": [
+        "dogrulama_hata_orani:1.00"
+      ],
+      "durum": "sorunlu",
+      "sorun_sayisi": 2,
+      "sorunlar": [
+        "page p001, field eski_fiyat: your rule returned 5524.35, correct value is null",
+        "VALIDATION on other pages of the same site: dogrulama_hata_orani:1.00"
+      ]
+    }
+  ],
+  "llm": {
+    "cagri": 3,
+    "sure_sn": 10.116207838058472,
+    "giris_token": 27726,
+    "cikis_token": 3546,
+    "hata": 0
+  },
+  "uyari": "Bu sayilar ogrenme sayfalaridir (p001-p006); gercek basari test sayfalarinda (p007+) olculur.",
+  "kural_dosyasi": "rules\\idefix_llm_k1_hibrit.json",
+  "ornek_sayfalarda_micro": {
+    "P": 0.9090909090909091,
+    "R": 1.0,
+    "F1": 0.9523809523809523
+  },
+  "ayrilan_sayfalarda_micro": {
+    "P": 0.8333333333333334,
+    "R": 0.9302325581395349,
+    "F1": 0.8791208791208791
+  }
+}

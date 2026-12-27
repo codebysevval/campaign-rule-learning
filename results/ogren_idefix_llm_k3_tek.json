@@ -1,0 +1,58 @@
+{
+  "yontem": "tek_atis",
+  "k": 3,
+  "kural_seti": "idefix_llm_k3_tek",
+  "ornek_sayfalar": [
+    "p001",
+    "p002",
+    "p003"
+  ],
+  "ayrilan_ogrenme_sayfalari": [
+    "p004",
+    "p005",
+    "p006"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "saglayici": "gemini",
+  "denemeler": [
+    {
+      "deneme": 1,
+      "sure_sn": 15.47,
+      "giris_token": 23476,
+      "cikis_token": 1216,
+      "ornek_fark_sayisi": 4,
+      "supheli": true,
+      "supheli_neden": [
+        "dogrulama_hata_orani:0.67"
+      ],
+      "durum": "sorunlu",
+      "sorun_sayisi": 5,
+      "sorunlar": [
+        "page p001, field eski_fiyat: your rule returned 8499.0, correct value is null",
+        "page p002, field urun_adi: your rule returned \"Ds Damat Gri Düz 5,5 Cm Kravat\", correct value is \"D's Damat Ds Damat Gri Düz 5,5 Cm Kravat\"",
+        "page p002, field eski_fiyat: your rule returned 799.0, correct value is null",
+        "page p003, field eski_fiyat: your rule returned 257.12, correct value is null",
+        "VALIDATION on other pages of the same site: dogrulama_hata_orani:0.67"
+      ]
+    }
+  ],
+  "llm": {
+    "cagri": 1,
+    "sure_sn": 15.470167875289917,
+    "giris_token": 23476,
+    "cikis_token": 1216,
+    "hata": 0
+  },
+  "uyari": "Bu sayilar ogrenme sayfalaridir (p001-p006); gercek basari test sayfalarinda (p007+) olculur.",
+  "kural_dosyasi": "rules\\idefix_llm_k3_tek.json",
+  "ornek_sayfalarda_micro": {
+    "P": 0.8709677419354839,
+    "R": 0.9642857142857143,
+    "F1": 0.9152542372881356
+  },
+  "ayrilan_sayfalarda_micro": {
+    "P": 0.9166666666666666,
+    "R": 0.88,
+    "F1": 0.8979591836734694
+  }
+}
