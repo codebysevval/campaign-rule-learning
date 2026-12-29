@@ -1,4 +1,4 @@
-"""LLM istemcisi: Gemini (API anahtari ile) veya Ollama (yerel). Sadece standart kutuphane.
+﻿"""LLM istemcisi: Gemini (API anahtari ile) veya Ollama (yerel). Sadece standart kutuphane.
 
 Anahtar yalnizca ortam degiskeninden okunur (GEMINI_API_KEY), hicbir yere yazilmaz.
 Saglayici secimi: LLM_SAGLAYICI=gemini (varsayilan) veya ollama.
@@ -78,7 +78,7 @@ def _gemini_model_sec():
     if 'gemini' in _MODEL_ONBELLEK:
         return _MODEL_ONBELLEK['gemini']
     adlar = gemini_modelleri()
-    tercih = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash']
+    tercih = ['gemini-2.0-flash', 'gemini-flash-latest', 'gemini-2.0-flash']
     secim = next((t for t in tercih if t in adlar), None)
     if not secim:
         flash = [a for a in adlar if 'flash' in a and 'lite' not in a and 'image' not in a]
