@@ -7,7 +7,10 @@ Kayıt (LLM çağrı sayısı, deneme sayısı) rapordaki ölçütler için kull
 """
 from __future__ import annotations
 import json
-from src.dogrulama import supheli_kural
+try:
+    from dogrulama import supheli_kural
+except ImportError:  # proje kokunden paket olarak
+    from src.dogrulama import supheli_kural
 
 
 def yeniden_ogren(eski_kural, ornek_sayfalar, uygula, llm_cagri, istem_uret,

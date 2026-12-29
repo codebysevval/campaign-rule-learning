@@ -1,0 +1,7 @@
+{"alanlar": {
+  "urun_adi": {"secici": "h1.urun-adi", "oznitelik": null, "hepsi": false},
+  "guncel_fiyat": {"secici": "span.guncel-fiyat", "oznitelik": null, "hepsi": false},
+  "eski_fiyat": {"secici": "span.eski-fiyat", "oznitelik": null, "hepsi": false},
+  "sepette_indirim.nihai_fiyat": {"secici": "div.sepet-fiyati", "oznitelik": null, "hepsi": false},
+  "kampanya_metni": {"secici": "p.kampanya", "oznitelik": null, "hepsi": true}
+}}

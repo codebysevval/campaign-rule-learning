@@ -41,19 +41,37 @@ All methods share the same loader (M1), validator (M5) and evaluation module (M7
 
 Outputs are compared with manually labelled ground truth. Metrics: precision, recall and F1 per field (reported with support counts, price fields and sparse fields in separate tables), correct-price rate, rule operability, processing time per page, number of LLM calls and token / API cost. Rule-change detection is evaluated on before/after HTML snapshots. No accuracy, speed or cost gain is assumed before it is measured.
 
-## Status
+## Results
 
-| Module | Designed | Coded |
+Learned CSS rules (k = 3 example pages per layout) applied locally, with no LLM call, to the remaining pages. Duplicate pages are removed. Sites not used during development:
+
+| Field (F1) | Layouts with a rule (554 pages) | End to end (580 pages) |
 |---|:---:|:---:|
-| M1 Data Loader | ✔ | – |
-| M2 LLM Rule Learner | ✔ | – |
-| M3 Local Rule Engine | ✔ | – |
-| M4 Rule Store | ✔ | – |
-| M5 Validator | ✔ | – |
-| M6 Repair / Re-learning Manager | ✔ | – |
-| M7 Evaluation | ✔ | – |
+| Product name | 0.900 | 0.879 |
+| Current price | 0.983 | 0.978 |
+| Old price | 0.995 | 0.948 |
+| Basket price | 0.991 | 0.828 |
+| Campaign text | 1.000 | 0.972 |
+| **All fields** | **0.954** | **0.928** |
 
-This table is updated as modules are implemented. Planned order: M1 → M3 → M4 + fixed-rule baseline → M7 → M2 → M5 / M6.
+*End to end* counts layouts for which no valid rule was produced as misses. Reproduce with `python scripts/toplu_olcum.py --paket <page package>`; the page package is not redistributed.
+
+**Limitations:** single LLM run; layouts with three or fewer pages have no test pages; one collected site (vestel.com.tr) has no learned rules yet; campaign text is weak on the development sites (F1 0.575).
+
+## Demo
+
+```bash
+pip install -r requirements.txt
+python demo_app.py          # http://localhost:5000
+```
+
+The repository ships one fictional sample page so the demo runs without any site data. Live rule learning needs `GEMINI_API_KEY`.
+
+## Tests
+
+```bash
+python -m unittest discover tests
+```
 
 ## Repository structure
 
@@ -78,7 +96,7 @@ campaign-rule-learning/
 
 ## Data and ethics
 
-- Only publicly accessible product pages of a single e-commerce site are collected; `robots.txt` and the terms of use are checked first, and dated copies are kept in `docs/izin/`.
+- Development started on one site (idefix.com; `robots.txt` and terms copies in `docs/izin/`) and was extended to multiple sites through the WebRuleBench page package.
 - Requests are sequential with at least 3 seconds between them and an identifying User-Agent.
 - Each page is downloaded once per snapshot and all experiments run on the local copy.
 - No personal data is collected. The data is used only for this academic prototype.
@@ -87,7 +105,7 @@ campaign-rule-learning/
 ## Getting started
 
 ```bash
-git clone https://github.com/<user>/campaign-rule-learning.git
+git clone https://github.com/codebysevval/campaign-rule-learning.git
 cd campaign-rule-learning
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate

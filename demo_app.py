@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import sys
 import time
@@ -14,6 +14,11 @@ import html_temizle as HT  # noqa: E402
 import llm_istemci as LLM  # noqa: E402
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # yuklenen sayfa siniri
+
+ORNEK_KLASOR = KOK / "data" / "ornek"
+OGRENME_SINIRI = int(os.environ.get("OGRENME_SINIRI", "20"))  # saatlik LLM cagrisi
+_ogrenme_zamanlari: list[float] = []
 
 HTML_KOK = KOK / "data" / "webrulebench_html" / "pages"
 SONUC_DOSYALARI = [
@@ -89,7 +94,22 @@ def sema_uyumlu_dogrula(sonuc: dict, kural_alanlari: set[str]) -> list[str]:
     return filtreli
 
 
-KURALLAR = kurallari_yukle()
+def ornek_ekle(kurallar):
+    """Depodaki kurgusal ornek sayfa: canli demo, site HTML'leri olmadan da calisir."""
+    yol = ORNEK_KLASOR / "kural.json"
+    if not yol.exists():
+        return kurallar
+    ornek = {"site": "ornek", "layout": "demo", "kume": "Kurgusal örnek", "grup": "ornek",
+             "test_f1": None, "test_precision": None, "test_recall": None, "test_sayfa": 1,
+             "kural": json.loads(yol.read_text(encoding="utf-8"))["alanlar"]}
+    return {"ornek | demo": ornek, **kurallar}
+
+
+def sayfa_klasoru(site):
+    return ORNEK_KLASOR if site == "ornek" else HTML_KOK / site
+
+
+KURALLAR = ornek_ekle(kurallari_yukle())
 
 SAYFA_HTML = """<!doctype html>
 <html lang="tr">
@@ -379,6 +399,10 @@ const btnCikar = document.getElementById('btn');
 const btnOgren = document.getElementById('btn-ogren');
 let sonJson = {};
 
+function esc(x) {
+  return String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function secicileriGoster(kural) {
   const selBox = document.getElementById('sel-box');
   selBox.innerHTML = '';
@@ -387,7 +411,7 @@ function secicileriGoster(kural) {
   entries.forEach(([k, v]) => {
     const d = document.createElement('div');
     d.className = 'sel-item';
-    d.innerHTML = `<span style="color:#16a34a;">✓</span> <span><b>${k}</b>: ${v.secici || ''}</span>`;
+    d.innerHTML = `<span style="color:#16a34a;">✓</span> <span><b>${esc(k)}</b>: ${esc(v?.secici)}</span>`;
     selBox.appendChild(d);
   });
 }
@@ -410,7 +434,7 @@ function sonucGoster(data, ozelBanner) {
     const isEmpty = (v === null || v === undefined || v === '');
     if (isEmpty) bosSayi++;
     const etiket = ALAN_ETIKET[k] || k;
-    row.innerHTML = `<div class="kv-key">${etiket}</div><div class="kv-val ${isEmpty ? 'empty' : ''}">${isEmpty ? 'Bulunamadı / Yok' : String(v)}</div>`;
+    row.innerHTML = `<div class="kv-key">${esc(etiket)}</div><div class="kv-val ${isEmpty ? 'empty' : ''}">${isEmpty ? 'Bulunamadı / Yok' : esc(v)}</div>`;
     kv.appendChild(row);
   }
 
@@ -441,7 +465,7 @@ function sonucGoster(data, ozelBanner) {
     hatalar.forEach(h => {
       const it = document.createElement('div');
       it.className = 'tl-item';
-      it.innerHTML = `<div class="tl-dot warn">!</div><div><div class="tl-title">${h}</div><div class="tl-sub">dogrulama.py</div></div>`;
+      it.innerHTML = `<div class="tl-dot warn">!</div><div><div class="tl-title">${esc(h)}</div><div class="tl-sub">dogrulama.py</div></div>`;
       errList.appendChild(it);
     });
   } else {
@@ -583,7 +607,7 @@ def api_sayfalar():
     info = KURALLAR.get(anahtar)
     if not info:
         return jsonify({"sayfalar": [], "kural": {}})
-    klasor = HTML_KOK / info["site"]
+    klasor = sayfa_klasoru(info["site"])
     sayfalar = sorted(p.name for p in klasor.glob("*.html")) if klasor.exists() else []
     return jsonify({
         "site": info["site"],
@@ -610,8 +634,8 @@ def api_cikar():
         html = yuklenen.read().decode("utf-8", errors="replace")
         kaynak = f"Yüklenen: {yuklenen.filename}"
     else:
-        yol = HTML_KOK / info["site"] / dosya
-        if not yol.exists():
+        yol = sayfa_klasoru(info["site"]) / Path(dosya).name
+        if not yol.is_file():
             return jsonify({"error": "HTML dosyası bulunamadı"}), 404
         html = yol.read_text(encoding="utf-8", errors="replace")
         kaynak = f"{info['site']}/{dosya}"
@@ -636,6 +660,12 @@ def api_ogren():
     yuklenen = request.files.get("html_dosya")
     if not yuklenen or not yuklenen.filename:
         return jsonify({"error": "Lütfen bir .html/.htm dosyası yükleyin."}), 400
+
+    simdi = time.time()
+    _ogrenme_zamanlari[:] = [t for t in _ogrenme_zamanlari if simdi - t < 3600]
+    if len(_ogrenme_zamanlari) >= OGRENME_SINIRI:
+        return jsonify({"error": "Saatlik kural öğrenme sınırı doldu."}), 429
+    _ogrenme_zamanlari.append(simdi)
 
     html = yuklenen.read().decode("utf-8", errors="replace")
     ozet_html = html_llm_icin_hazirla(html)
@@ -715,6 +745,6 @@ def api_ogren():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    debug = os.environ.get("FLASK_DEBUG", "1") == "1"
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
     print(f"Yüklenen layout sayısı: {len(KURALLAR)}")
     app.run(host="0.0.0.0", port=port, debug=debug)
