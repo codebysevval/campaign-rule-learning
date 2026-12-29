@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -16,6 +17,7 @@ import llm_istemci as LLM  # noqa: E402
 import toplu_olcum as TO  # noqa: E402
 
 app = Flask(__name__)
+app.json.sort_keys = False  # alanlar ALAN_ETIKETLERI sirasiyla gorunsun
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # yuklenen sayfa siniri
 
 ORNEK_KLASOR = KOK / "data" / "ornek"
@@ -97,13 +99,24 @@ def sema_uyumlu_dogrula(sonuc: dict, kural_alanlari: set[str]) -> list[str]:
     return filtreli
 
 
+def sirala(sozluk):
+    sira = list(ALAN_ETIKETLERI)
+    return dict(sorted(sozluk.items(), key=lambda kv: sira.index(kv[0]) if kv[0] in sira else len(sira)))
+
+
+def onizleme(html):
+    """Onizleme urune odaklansin ve kayitli sayfadaki hesap bilgileri gorunmesin."""
+    html = re.sub(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", "•••@•••", html)
+    return html + "<style>header,nav,footer,aside,[id*=header i],[class*=header-container i]{display:none!important}body{font-family:system-ui,sans-serif}img{max-width:100%;max-height:260px}</style>"
+
+
 def ornek_ekle(kurallar):
     """Depodaki kurgusal ornek sayfa: canli demo, site HTML'leri olmadan da calisir."""
     yol = ORNEK_KLASOR / "kural.json"
     if not yol.exists():
         return kurallar
     ornek = {"site": "ornek", "layout": "demo", "kume": "Kurgusal örnek", "grup": "ornek",
-             "test_f1": None, "test_precision": None, "test_recall": None, "test_sayfa": 1,
+             "test_f1": None, "test_precision": None, "test_recall": None, "test_sayfa": 3,
              "kural": json.loads(yol.read_text(encoding="utf-8"))["alanlar"]}
     return {"ornek | demo": ornek, **kurallar}
 
@@ -303,7 +316,7 @@ SAYFA_HTML = """<!doctype html>
       <div class="logo">🛒</div>
       <div>
         <h1>E-Ticaret Kampanya Çıkarım Prototipi</h1>
-        <div class="sub">Kayıtlı şablonlarda 0-LLM çıkarım · html_temizle + css_motor + dogrulama + canlı LLM kural öğrenme</div>
+        <div class="sub">Kurallar bir kez öğrenilir, sonraki sayfalarda yapay zekâ çağrısı olmadan çalışır</div>
       </div>
     </div>
     <div class="status-pill" id="sys-status">Beklemede</div>
@@ -391,9 +404,9 @@ SAYFA_HTML = """<!doctype html>
       </div>
       <div class="rule-grid">
         <div class="timeline">
-          <div class="tl-item"><div class="tl-dot">✓</div><div><div class="tl-title">html_temizle.py</div><div class="tl-sub">DOM temizleme ve pencereleme</div></div></div>
-          <div class="tl-item"><div class="tl-dot">✓</div><div><div class="tl-title">CSS kuralları</div><div class="tl-sub">llm_istemci / kayıtlı şablon</div></div></div>
-          <div class="tl-item"><div class="tl-dot">✓</div><div><div class="tl-title">Kural deposu</div><div class="tl-sub">Sonraki sayfalarda 0 LLM</div></div></div>
+          <div class="tl-item"><div class="tl-dot">✓</div><div><div class="tl-title">Sayfa temizlenir</div><div class="tl-sub">Gereksiz kodlar atılır</div></div></div>
+          <div class="tl-item"><div class="tl-dot">✓</div><div><div class="tl-title">Kural çıkarılır</div><div class="tl-sub">Yapay zekâ bir kez yazar</div></div></div>
+          <div class="tl-item"><div class="tl-dot">✓</div><div><div class="tl-title">Tekrar kullanılır</div><div class="tl-sub">Sonraki sayfalarda çağrı yok</div></div></div>
         </div>
         <div class="selector-box" id="sel-box"></div>
       </div>
@@ -414,7 +427,7 @@ SAYFA_HTML = """<!doctype html>
     </div>
 
     <div class="card">
-      <div class="card-head"><div class="card-title">🔄 Hata Yönetimi (dogrulama.py)</div></div>
+      <div class="card-head"><div class="card-title">🔄 Kontrol Sonucu</div></div>
       <div class="err-alert ok" id="err-box">Doğrulama bekleniyor.</div>
       <div class="timeline" id="err-list"></div>
     </div>
@@ -465,7 +478,7 @@ function sonucGoster(data, ozelBanner) {
     const isEmpty = (v === null || v === undefined || v === '');
     if (isEmpty) bosSayi++;
     const etiket = ALAN_ETIKET[k] || k;
-    row.innerHTML = `<div class="kv-key">${esc(etiket)}</div><div class="kv-val ${isEmpty ? 'empty' : ''}">${isEmpty ? 'Bulunamadı / Yok' : esc(v)}</div>`;
+    row.innerHTML = `<div class="kv-key">${esc(etiket)}</div><div class="kv-val ${isEmpty ? 'empty' : ''}">${isEmpty ? 'Bulunamadı / Yok' : (typeof v === 'number' && k.includes('fiyat') ? v.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + ' TL' : esc(v))}</div>`;
     kv.appendChild(row);
   }
 
@@ -509,7 +522,7 @@ function sonucGoster(data, ozelBanner) {
     hatalar.forEach(h => {
       const it = document.createElement('div');
       it.className = 'tl-item';
-      it.innerHTML = `<div class="tl-dot warn">!</div><div><div class="tl-title">${esc(h)}</div><div class="tl-sub">dogrulama.py</div></div>`;
+      it.innerHTML = `<div class="tl-dot warn">!</div><div><div class="tl-title">${esc(h)}</div><div class="tl-sub">Kontrol uyarısı</div></div>`;
       errList.appendChild(it);
     });
   } else {
@@ -554,6 +567,7 @@ async function dosyalariYukle() {
   document.getElementById('m-r').textContent = data.test_recall != null ? '%' + (data.test_recall * 100).toFixed(1) : '—';
 
   dosyaSel.innerHTML = '';
+  if (!data.sayfalar.length) dosyaSel.add(new Option('Kendi HTML dosyanızı yükleyin →', ''));
   data.sayfalar.forEach(s => {
     const o = document.createElement('option');
     o.value = s; o.textContent = s;
@@ -612,8 +626,10 @@ async function yeniKuralOgren() {
     document.getElementById('m-kume').textContent = `Canlı LLM · ${data.giris_token}+${data.cikis_token} token`;
     document.getElementById('m-p').textContent = '—';
     document.getElementById('m-r').textContent = '—';
-    document.getElementById('m-f1').textContent = 'Yeni';
+    document.getElementById('m-f1').textContent = '—';
 
+    dosyaSel.innerHTML = '';
+    dosyaSel.add(new Option('Yüklediğiniz sayfa', ''));
     secicileriGoster(data.kural);
     sonucGoster(data, `✓ Yeni kural ${data.llm_sure_sn} sn'de öğrenildi! Sonraki sayfalarda 0 LLM ile çalışır.`);
   } finally {
@@ -703,7 +719,7 @@ def api_cikar():
         kaynak = f"{info['site']}/{dosya}"
 
     t0 = time.perf_counter()
-    sonuc = C.uygula({"alanlar": info["kural"]}, html)
+    sonuc = sirala(C.uygula({"alanlar": info["kural"]}, html))
     sure_ms = round((time.perf_counter() - t0) * 1000, 1)
     hatalar = sema_uyumlu_dogrula(sonuc, set(info["kural"].keys()))
 
@@ -716,7 +732,7 @@ def api_cikar():
         "hatalar": hatalar,
         "sure_ms": sure_ms,
         "kaynak": kaynak,
-        "preview_html": html,
+        "preview_html": onizleme(html),
         "llm_cagri": 0,
     })
 
@@ -775,7 +791,7 @@ def api_ogren():
     }
 
     t0 = time.perf_counter()
-    sonuc = C.uygula({"alanlar": kural}, html)
+    sonuc = sirala(C.uygula({"alanlar": kural}, html))
     sure_ms = round((time.perf_counter() - t0) * 1000, 1)
     hatalar = sema_uyumlu_dogrula(sonuc, set(kural.keys()))
 
@@ -805,7 +821,7 @@ def api_ogren():
         "cikis_token": yanit.get("cikis_token", 0),
         "model": yanit.get("model", ""),
         "kaynak": f"Canlı öğrenildi: {yuklenen.filename}",
-        "preview_html": html,
+        "preview_html": onizleme(html),
         "llm_cagri": 1,
     })
 
