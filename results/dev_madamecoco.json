@@ -1,0 +1,74 @@
+{
+  "k": 3,
+  "deneme": 3,
+  "layoutlar": [
+    {
+      "site": "madamecoco.com",
+      "layout": "layout-1",
+      "ornek_sayfa": 3,
+      "test_sayfa": 47,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.product-info__title",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "eski_fiyat": {
+          "secici": "div.product-info__price pz-price",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "secici": "pz-price.sales_price",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 47,
+          "dogru": 47,
+          "destek": 47,
+          "tp": 47,
+          "fp": 0,
+          "fn": 0
+        },
+        "eski_fiyat": {
+          "n": 47,
+          "dogru": 47,
+          "destek": 47,
+          "tp": 47,
+          "fp": 0,
+          "fn": 0
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "n": 47,
+          "dogru": 47,
+          "destek": 47,
+          "tp": 47,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    }
+  ],
+  "llm": {
+    "cagri": 1,
+    "sure_sn": 1.6245245933532715,
+    "giris_token": 1301,
+    "cikis_token": 157,
+    "hata": 0
+  },
+  "uyari": "Ornek sayfalar ogrenmede kullanildi; test_f1 yalniz kalan sayfalari olcer. Tek kosu."
+}

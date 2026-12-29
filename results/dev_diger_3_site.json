@@ -1,0 +1,940 @@
+{
+  "k": 3,
+  "deneme": 3,
+  "layoutlar": [
+    {
+      "site": "boyner.com.tr",
+      "layout": "layout-1",
+      "ornek_sayfa": 3,
+      "test_sayfa": 25,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "sorunlu",
+          "ornek_f1": 0.857,
+          "sorun": 3
+        },
+        {
+          "deneme": 2,
+          "durum": "sorunlu",
+          "ornek_f1": 0.857,
+          "sorun": 3
+        },
+        {
+          "deneme": 3,
+          "durum": "sorunlu",
+          "ornek_f1": 0.857,
+          "sorun": 3
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.product-info-section_productInfoSectionHeaderProductName__ZWCf2",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "eski_fiyat": {
+          "secici": "span.price_priceOldPrice__FM_Do",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "secici": "span.price_priceMain__DrVVQ",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "kampanya_metni": null
+      },
+      "test_f1": 0.857,
+      "alanlar": {
+        "urun_adi": {
+          "n": 25,
+          "dogru": 25,
+          "destek": 25,
+          "tp": 25,
+          "fp": 0,
+          "fn": 0
+        },
+        "eski_fiyat": {
+          "n": 25,
+          "dogru": 25,
+          "destek": 25,
+          "tp": 25,
+          "fp": 0,
+          "fn": 0
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "n": 25,
+          "dogru": 25,
+          "destek": 25,
+          "tp": 25,
+          "fp": 0,
+          "fn": 0
+        },
+        "kampanya_metni": {
+          "n": 25,
+          "dogru": 0,
+          "destek": 25,
+          "tp": 0,
+          "fp": 0,
+          "fn": 25
+        }
+      },
+      "farklar": [
+        [
+          "article_008.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_009.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_011.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_012.html",
+          "kampanya_metni",
+          "None",
+          "7500 TL'ye 1000 TL, 15000 TL'ye 2000 TL İndirim | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_013.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_015.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_016.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_018.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_019.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_020.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_021.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_023.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_024.html",
+          "kampanya_metni",
+          "None",
+          "Hopi ile 50 Paracığını İster Birebir İster Katlayarak Kullan | 200 TL indirim Alt Limit: 2.000 TL | 500 TL indirim Alt Limit: 3.000 TL"
+        ],
+        [
+          "article_026.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_027.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_034.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_035.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_036.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_039.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_043.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_045.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_046.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_047.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_048.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ],
+        [
+          "article_049.html",
+          "kampanya_metni",
+          "None",
+          "200 TL indirim Alt Limit: 2.000 TL"
+        ]
+      ]
+    },
+    {
+      "site": "boyner.com.tr",
+      "layout": "layout-2",
+      "ornek_sayfa": 3,
+      "test_sayfa": 1,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.product-info-section_productInfoSectionHeaderProductName__ZWCf2",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "eski_fiyat": {
+          "secici": "span.price_priceOldPrice__FM_Do",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "secici": "span.price_priceMain__DrVVQ",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 1,
+          "dogru": 1,
+          "destek": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "eski_fiyat": {
+          "n": 1,
+          "dogru": 1,
+          "destek": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "n": 1,
+          "dogru": 1,
+          "destek": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    },
+    {
+      "site": "boyner.com.tr",
+      "layout": "layout-3",
+      "ornek_sayfa": 3,
+      "test_sayfa": 3,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "sorunlu",
+          "ornek_f1": 0.917,
+          "sorun": 1
+        },
+        {
+          "deneme": 2,
+          "durum": "sorunlu",
+          "ornek_f1": 0.75,
+          "sorun": 3
+        },
+        {
+          "deneme": 3,
+          "durum": "sorunlu",
+          "ornek_f1": 0.857,
+          "sorun": 3
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.product-info-section_productInfoSectionHeaderProductName__ZWCf2",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "eski_fiyat": {
+          "secici": "span.price_priceOldPrice__FM_Do",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "secici": "span.price_priceMain__DrVVQ",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "kampanya_metni": {
+          "secici": "div.merchant-coupon_merchantCouponContentLeftSection__qWxrE",
+          "oznitelik": null,
+          "hepsi": true
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 3,
+          "dogru": 3,
+          "destek": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "eski_fiyat": {
+          "n": 3,
+          "dogru": 3,
+          "destek": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "n": 3,
+          "dogru": 3,
+          "destek": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "kampanya_metni": {
+          "n": 3,
+          "dogru": 3,
+          "destek": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    },
+    {
+      "site": "boyner.com.tr",
+      "layout": "layout-4",
+      "ornek_sayfa": 2,
+      "test_sayfa": 0,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "sorunlu",
+          "ornek_f1": 0.8,
+          "sorun": 2
+        },
+        {
+          "deneme": 2,
+          "durum": "sorunlu",
+          "ornek_f1": 0.8,
+          "sorun": 2
+        },
+        {
+          "deneme": 3,
+          "durum": "sorunlu",
+          "ornek_f1": 0.8,
+          "sorun": 2
+        }
+      ],
+      "durum": "kural_yok"
+    },
+    {
+      "site": "boyner.com.tr",
+      "layout": "layout-5",
+      "ornek_sayfa": 3,
+      "test_sayfa": 0,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "kural_yok"
+    },
+    {
+      "site": "boyner.com.tr",
+      "layout": "layout-6",
+      "ornek_sayfa": 3,
+      "test_sayfa": 0,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "kural_yok"
+    },
+    {
+      "site": "boyner.com.tr",
+      "layout": "layout-7",
+      "ornek_sayfa": 3,
+      "test_sayfa": 1,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.product-info-section_productInfoSectionHeaderProductName__ZWCf2",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "guncel_fiyat": {
+          "secici": "span.b-typography.b-typography--h2.price_priceMain__DrVVQ",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 1,
+          "dogru": 1,
+          "destek": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "guncel_fiyat": {
+          "n": 1,
+          "dogru": 1,
+          "destek": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    },
+    {
+      "site": "dr.com.tr",
+      "layout": "layout-3",
+      "ornek_sayfa": 2,
+      "test_sayfa": 0,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "sorunlu",
+          "ornek_f1": 0.75,
+          "sorun": 2
+        },
+        {
+          "deneme": 2,
+          "durum": "sorunlu",
+          "ornek_f1": 0.857,
+          "sorun": 2
+        },
+        {
+          "deneme": 3,
+          "durum": "sorunlu",
+          "ornek_f1": 0.75,
+          "sorun": 2
+        }
+      ],
+      "durum": "kural_yok"
+    },
+    {
+      "site": "dr.com.tr",
+      "layout": "layout-4",
+      "ornek_sayfa": 3,
+      "test_sayfa": 25,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.js-text-prd-name",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "guncel_fiyat": {
+          "secici": "span.current-price.js-text-current-price",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 25,
+          "dogru": 25,
+          "destek": 25,
+          "tp": 25,
+          "fp": 0,
+          "fn": 0
+        },
+        "guncel_fiyat": {
+          "n": 25,
+          "dogru": 25,
+          "destek": 25,
+          "tp": 25,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    },
+    {
+      "site": "dr.com.tr",
+      "layout": "layout-5",
+      "ornek_sayfa": 3,
+      "test_sayfa": 1,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.js-text-prd-name",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 1,
+          "dogru": 1,
+          "destek": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    },
+    {
+      "site": "dr.com.tr",
+      "layout": "layout-6",
+      "ornek_sayfa": 3,
+      "test_sayfa": 7,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.js-text-prd-name",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "eski_fiyat": {
+          "secici": "span.current-price.js-text-current-price",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "secici": "div.campaign-price",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 7,
+          "dogru": 7,
+          "destek": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0
+        },
+        "eski_fiyat": {
+          "n": 7,
+          "dogru": 7,
+          "destek": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "n": 7,
+          "dogru": 7,
+          "destek": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    },
+    {
+      "site": "dr.com.tr",
+      "layout": "layout-7",
+      "ornek_sayfa": 3,
+      "test_sayfa": 3,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "sorunlu",
+          "ornek_f1": 0.667,
+          "sorun": 3
+        },
+        {
+          "deneme": 2,
+          "durum": "sorunlu",
+          "ornek_f1": 0.667,
+          "sorun": 3
+        },
+        {
+          "deneme": 3,
+          "durum": "sorunlu",
+          "ornek_f1": 0.667,
+          "sorun": 3
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.js-text-prd-name",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "guncel_fiyat": {
+          "secici": "span.current-price.js-text-current-price",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "kampanya_metni": {
+          "secici": "div.prd-info-badge.dr-flex-start > span",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 0.667,
+      "alanlar": {
+        "urun_adi": {
+          "n": 3,
+          "dogru": 3,
+          "destek": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "guncel_fiyat": {
+          "n": 3,
+          "dogru": 3,
+          "destek": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "kampanya_metni": {
+          "n": 3,
+          "dogru": 0,
+          "destek": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 3
+        }
+      },
+      "farklar": [
+        [
+          "article_043.html",
+          "kampanya_metni",
+          "Tahmini 25 Aralık Cuma kargoda",
+          "1.500 TL ve üzeri siparişlerinizde Kargo Ücretsiz!"
+        ],
+        [
+          "article_044.html",
+          "kampanya_metni",
+          "Tahmini 25 Aralık Cuma kargoda",
+          "1.500 TL ve üzeri siparişlerinizde Kargo Ücretsiz!"
+        ],
+        [
+          "article_048.html",
+          "kampanya_metni",
+          "Tahmini 25 Aralık Cuma kargoda",
+          "1.000 TL ve üzeri alışverişlerde kargo 29,90 TL , 1.500 TL ve üzeri alışverişlerde Kargo Ücretsiz!"
+        ]
+      ]
+    },
+    {
+      "site": "kinetix.com.tr",
+      "layout": "layout-1",
+      "ornek_sayfa": 3,
+      "test_sayfa": 22,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.product__info-name",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "guncel_fiyat": {
+          "secici": "div.product-pricing-one__price",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 22,
+          "dogru": 22,
+          "destek": 22,
+          "tp": 22,
+          "fp": 0,
+          "fn": 0
+        },
+        "guncel_fiyat": {
+          "n": 22,
+          "dogru": 22,
+          "destek": 22,
+          "tp": 22,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    },
+    {
+      "site": "kinetix.com.tr",
+      "layout": "layout-2",
+      "ornek_sayfa": 3,
+      "test_sayfa": 11,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.product__info-name",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "eski_fiyat": {
+          "secici": "span.product-pricing-secondprice",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "secici": "div.product-pricing-one__price",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "kampanya_metni": {
+          "secici": "div.product-pricing-message__item.product-pricing-message__item--green",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 11,
+          "dogru": 11,
+          "destek": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "eski_fiyat": {
+          "n": 11,
+          "dogru": 11,
+          "destek": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "sepette_indirim.nihai_fiyat": {
+          "n": 11,
+          "dogru": 11,
+          "destek": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "kampanya_metni": {
+          "n": 11,
+          "dogru": 11,
+          "destek": 11,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    },
+    {
+      "site": "kinetix.com.tr",
+      "layout": "layout-3",
+      "ornek_sayfa": 3,
+      "test_sayfa": 7,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.product__info-name",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "guncel_fiyat": {
+          "secici": "div.product-pricing-one__price",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "kampanya_metni": {
+          "secici": "div.product-pricing-message__item",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "n": 7,
+          "dogru": 7,
+          "destek": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0
+        },
+        "guncel_fiyat": {
+          "n": 7,
+          "dogru": 7,
+          "destek": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0
+        },
+        "kampanya_metni": {
+          "n": 7,
+          "dogru": 7,
+          "destek": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": []
+    },
+    {
+      "site": "kinetix.com.tr",
+      "layout": "layout-4",
+      "durum": "html_yok",
+      "eksik": 0
+    }
+  ],
+  "llm": {
+    "cagri": 25,
+    "sure_sn": 114.28851008415222,
+    "giris_token": 43625,
+    "cikis_token": 4362,
+    "hata": 0
+  },
+  "uyari": "Ornek sayfalar ogrenmede kullanildi; test_f1 yalniz kalan sayfalari olcer. Tek kosu."
+}
