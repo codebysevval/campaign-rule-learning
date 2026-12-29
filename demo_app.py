@@ -214,6 +214,10 @@ SAYFA_HTML = """<!doctype html>
       margin-bottom:14px; box-shadow: 0 1px 2px rgba(15,23,42,.04);
     }
     .ctrl { flex:1; min-width:190px; }
+    .sekmeler { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .sekme { padding:10px 16px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-weight:700; font-size:13.5px; cursor:pointer; }
+    .sekme.secili { background:var(--blue); border-color:var(--blue); color:#fff; }
+    body[data-mod="cikar"] .yalniz-ogren, body[data-mod="ogren"] .yalniz-cikar { display:none; }
     .ctrl label { display:block; font-size:11.5px; color:var(--muted); font-weight:700; margin-bottom:5px; }
     select, input[type=file] {
       width:100%; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1;
@@ -309,7 +313,7 @@ SAYFA_HTML = """<!doctype html>
     .err-alert.err { background:var(--red-soft); border-color:#fecaca; color:#991b1b; }
   </style>
 </head>
-<body>
+<body data-mod="cikar">
 <div class="wrap">
   <div class="header">
     <div class="brand">
@@ -344,25 +348,37 @@ SAYFA_HTML = """<!doctype html>
     </div>
   </div>
 
+  <div class="sekmeler">
+    <button class="sekme secili" data-mod="cikar">Kayıtlı kuralla veri çıkar</button>
+    <button class="sekme" data-mod="ogren">Yeni siteden kural öğren</button>
+  </div>
+
   <div class="controls">
-    <div class="ctrl" style="flex:1.4;">
+    <div class="ctrl yalniz-cikar" style="flex:1.4;">
       <label for="layout">Öğrenilmiş Site / Şablon (<span id="layout-count">{{ kurallar|length }}</span> şablon)</label>
       <select id="layout" autocomplete="off">
-        {% for anahtar, info in kurallar.items() %}
+        <optgroup label="Hemen denenebilir">
+        {% for anahtar, info in kurallar.items() if anahtar in hazir %}
           <option value="{{ anahtar }}">{{ info.site }} — {{ info.layout }} ({{ info.kume }}{% if info.test_f1 is not none %} · F1: {{ "%.3f"|format(info.test_f1) }}{% endif %})</option>
         {% endfor %}
+        </optgroup>
+        <optgroup label="HTML dosyası yükleyerek denenir">
+        {% for anahtar, info in kurallar.items() if anahtar not in hazir %}
+          <option value="{{ anahtar }}">{{ info.site }} — {{ info.layout }} ({{ info.kume }}{% if info.test_f1 is not none %} · F1: {{ "%.3f"|format(info.test_f1) }}{% endif %})</option>
+        {% endfor %}
+        </optgroup>
       </select>
     </div>
-    <div class="ctrl">
+    <div class="ctrl yalniz-cikar">
       <label for="dosya">Kayıtlı HTML Test Sayfası</label>
       <select id="dosya" autocomplete="off"></select>
     </div>
     <div class="ctrl">
-      <label for="yukle">Yeni HTML/HTM dosyası yükle</label>
+      <label for="yukle"><span class="yalniz-cikar">İsterseniz kendi sayfanızı yükleyin</span><span class="yalniz-ogren">Öğrenilecek ürün sayfasını yükleyin (.html)</span></label>
       <input type="file" id="yukle" accept=".html,.htm">
     </div>
-    <button class="btn" id="btn">Çıkar (0 LLM)</button>
-    <button class="btn purple" id="btn-ogren">Yeni Siteden Kural Öğren (LLM)</button>
+    <button class="btn yalniz-cikar" id="btn">Çıkar (0 LLM)</button>
+    <button class="btn purple yalniz-ogren" id="btn-ogren">Kuralı Öğren (LLM)</button>
   </div>
 
   <div class="row-mid">
@@ -593,7 +609,7 @@ async function cikar(otomatik = false) {
 
 async function yeniKuralOgren() {
   if (yukleInp.files.length === 0) {
-    alert('Önce "Yeni HTML/HTM dosyası yükle" alanından bir e-ticaret ürün sayfası (.html veya .htm) seç.');
+    alert('Önce dosya alanından bir e-ticaret ürün sayfası (.html veya .htm) seç.');
     return;
   }
   btnOgren.disabled = true;
@@ -634,7 +650,7 @@ async function yeniKuralOgren() {
     sonucGoster(data, `✓ Yeni kural ${data.llm_sure_sn} sn'de öğrenildi! Sonraki sayfalarda 0 LLM ile çalışır.`);
   } finally {
     btnOgren.disabled = false;
-    btnOgren.textContent = 'Yeni Siteden Kural Öğren (LLM)';
+    btnOgren.textContent = 'Kuralı Öğren (LLM)';
   }
 }
 
@@ -663,6 +679,19 @@ layoutSel.addEventListener('change', () => { yukleInp.value = ''; dosyalariYukle
 dosyaSel.addEventListener('change', () => { yukleInp.value = ''; cikar(true); });
 btnCikar.addEventListener('click', () => cikar(false));
 btnOgren.addEventListener('click', yeniKuralOgren);
+document.querySelectorAll('.sekme').forEach(b => b.addEventListener('click', () => {
+  document.body.dataset.mod = b.dataset.mod;
+  document.querySelectorAll('.sekme').forEach(x => x.classList.toggle('secili', x === b));
+  yukleInp.value = '';
+  if (b.dataset.mod === 'cikar') { dosyalariYukle(); return; }
+  secicileriGoster({});
+  ['m-p', 'm-r', 'm-f1'].forEach(id => document.getElementById(id).textContent = '—');
+  document.getElementById('m-kume').textContent = 'Canlı öğrenme';
+  document.getElementById('st-site').textContent = '—';
+  document.getElementById('st-pages').textContent = '1 örnek yeterli';
+  document.getElementById('st-rule').textContent = 'Öğrenilecek';
+  bosDurum('Bir ürün sayfası yükleyip "Kuralı Öğren"e basın. Öğrenilen kural ilk sekmedeki listeye eklenir.');
+}));
 dosyalariYukle();
 </script>
 </body>
@@ -677,7 +706,8 @@ def health():
 
 @app.route("/")
 def ana_sayfa():
-    return render_template_string(SAYFA_HTML, kurallar=KURALLAR, etiketler=ALAN_ETIKETLERI)
+    hazir = {k for k, i in KURALLAR.items() if sablon_sayfalari(i)}
+    return render_template_string(SAYFA_HTML, kurallar=KURALLAR, hazir=hazir, etiketler=ALAN_ETIKETLERI)
 
 
 @app.route("/api/sayfalar")
