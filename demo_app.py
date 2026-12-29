@@ -8,10 +8,12 @@ from flask import Flask, jsonify, render_template_string, request
 
 KOK = Path(__file__).resolve().parent
 sys.path.insert(0, str(KOK / "src"))
+sys.path.insert(0, str(KOK / "scripts"))
 import css_motor as C  # noqa: E402
 import dogrulama as D  # noqa: E402
 import html_temizle as HT  # noqa: E402
 import llm_istemci as LLM  # noqa: E402
+import toplu_olcum as TO  # noqa: E402
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # yuklenen sayfa siniri
@@ -53,14 +55,15 @@ def kurallari_yukle():
         for l in veri.get("layoutlar", []):
             if l.get("durum") == "ok" and l.get("kural"):
                 anahtar = f"{l['site']} | {l['layout']}"
+                tp, fp, fn = (sum(a[x] for a in l.get("alanlar", {}).values()) for x in ("tp", "fp", "fn"))
                 kurallar[anahtar] = {
                     "site": l["site"],
                     "layout": l["layout"],
                     "kume": etiket,
                     "grup": grup,
                     "test_f1": float(l["test_f1"]) if l.get("test_f1") is not None else None,
-                    "test_precision": float(l["test_precision"]) if l.get("test_precision") is not None else None,
-                    "test_recall": float(l["test_recall"]) if l.get("test_recall") is not None else None,
+                    "test_precision": tp / (tp + fp) if tp + fp else None,
+                    "test_recall": tp / (tp + fn) if tp + fn else None,
                     "test_sayfa": int(l.get("test_sayfa") or 0),
                     "kural": l["kural"],
                 }
@@ -109,7 +112,35 @@ def sayfa_klasoru(site):
     return ORNEK_KLASOR if site == "ornek" else HTML_KOK / site
 
 
+def etiketleri_yukle():
+    """Sayfa paketi yereldeyse: (site, dosya) -> sablon ve elle onayli degerler."""
+    yol = HTML_KOK.parent / "gt_values.jsonl"
+    if not yol.is_file():
+        return {}
+    satirlar = (json.loads(x) for x in yol.read_text(encoding="utf-8").splitlines() if x.strip())
+    return {(r["domain"], r["filename"]): r for r in satirlar}
+
+
+ETIKETLER = etiketleri_yukle()
 KURALLAR = ornek_ekle(kurallari_yukle())
+
+
+def sablon_sayfalari(info):
+    klasor = sayfa_klasoru(info["site"])
+    hepsi = sorted(p.name for p in klasor.glob("*.html")) if klasor.exists() else []
+    if info["site"] == "ornek" or not ETIKETLER:
+        return hepsi
+    ayni = [f for f in hepsi
+            if ETIKETLER.get((info["site"], f), {}).get("layout_id") == info["layout"]]
+    return ayni[3:]  # ilk 3 sayfa kural ogrenmede kullanildi
+
+
+def karsilastir(site, dosya, sonuc, alanlar):
+    satir = ETIKETLER.get((site, dosya))
+    if not satir:
+        return None
+    gercek = TO.gt(satir)
+    return {a: bool(TO.esit(sonuc.get(a), gercek.get(a))) for a in alanlar}
 
 SAYFA_HTML = """<!doctype html>
 <html lang="tr">
@@ -189,7 +220,7 @@ SAYFA_HTML = """<!doctype html>
     }
     .btn-ghost:hover { background:#f8fafc; }
 
-    .row-mid { display:grid; grid-template-columns: 1.05fr 1.1fr 1fr; gap:14px; margin-bottom:14px; }
+    .row-mid { display:grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1.1fr) minmax(0,1fr); gap:14px; margin-bottom:14px; }
     .row-bot { display:grid; grid-template-columns: 1.05fr 1.15fr 0.9fr; gap:14px; }
     @media (max-width: 1024px) { .row-mid, .row-bot { grid-template-columns: 1fr; } }
 
@@ -213,7 +244,7 @@ SAYFA_HTML = """<!doctype html>
 
     .kv-list { display:flex; flex-direction:column; gap:7px; max-height:310px; overflow:auto; }
     .kv-row {
-      display:grid; grid-template-columns: 185px 1fr; gap:10px; align-items:center;
+      display:grid; grid-template-columns: minmax(0,38%) minmax(0,1fr); gap:10px; align-items:center;
       padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #f1f5f9; font-size:12.5px;
     }
     .kv-key { color:#475569; font-weight:600; }
@@ -222,7 +253,7 @@ SAYFA_HTML = """<!doctype html>
 
     pre.code {
       background:var(--code-bg); color:#e2e8f0; border-radius:10px; padding:12px;
-      font-size:12px; line-height:1.45; overflow:auto; margin:0; height:290px;
+      font-size:12px; line-height:1.45; overflow:auto; white-space:pre-wrap; word-break:break-word; margin:0; height:290px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
@@ -303,7 +334,7 @@ SAYFA_HTML = """<!doctype html>
   <div class="controls">
     <div class="ctrl" style="flex:1.4;">
       <label for="layout">Öğrenilmiş Site / Şablon (<span id="layout-count">{{ kurallar|length }}</span> şablon)</label>
-      <select id="layout">
+      <select id="layout" autocomplete="off">
         {% for anahtar, info in kurallar.items() %}
           <option value="{{ anahtar }}">{{ info.site }} — {{ info.layout }} ({{ info.kume }}{% if info.test_f1 is not none %} · F1: {{ "%.3f"|format(info.test_f1) }}{% endif %})</option>
         {% endfor %}
@@ -311,7 +342,7 @@ SAYFA_HTML = """<!doctype html>
     </div>
     <div class="ctrl">
       <label for="dosya">Kayıtlı HTML Test Sayfası</label>
-      <select id="dosya"></select>
+      <select id="dosya" autocomplete="off"></select>
     </div>
     <div class="ctrl">
       <label for="yukle">Yeni HTML/HTM dosyası yükle</label>
@@ -446,7 +477,20 @@ function sonucGoster(data, ozelBanner) {
   const sysStatus = document.getElementById('sys-status');
 
   errList.innerHTML = '';
-  if (bosSayi > 0) {
+  if (data.uyum) {
+    const alanlar = Object.entries(data.uyum);
+    const yanlis = alanlar.filter(([, ok]) => !ok).map(([k]) => ALAN_ETIKET[k] || k);
+    const tam = yanlis.length === 0;
+    const ozet = `${alanlar.length - yanlis.length}/${alanlar.length} alan etiketle uyumlu`;
+    kv.querySelectorAll('.kv-val.empty').forEach(e => { e.textContent = 'Sayfada bulunamadı'; });
+    badge.className = tam ? 'pill-ok' : 'pill-warn'; badge.textContent = ozet;
+    errBox.className = tam ? 'err-alert ok' : 'err-alert';
+    errBox.textContent = tam ? '✓ Çıktı, elle onaylanan etiketle birebir aynı.' : '⚠ Etiketten farklı alanlar: ' + yanlis.join(', ');
+    banner.className = tam ? 'banner' : 'banner warn';
+    banner.textContent = `${tam ? '✓' : '⚠'} ${ozet} · 0 LLM`;
+    sysStatus.className = tam ? 'status-pill' : 'status-pill warn';
+    sysStatus.textContent = `${tam ? '✓' : '⚠'} ${ozet}`;
+  } else if (bosSayi > 0) {
     badge.className = 'pill-err'; badge.textContent = `${bosSayi} alan eksik`;
     errBox.className = 'err-alert err';
     errBox.textContent = `✕ ${toplam} alandan ${bosSayi} tanesi çıkarılamadı. Şablon uyuşmuyor olabilir.`;
@@ -480,6 +524,23 @@ function sonucGoster(data, ozelBanner) {
   }
 }
 
+function bosDurum(mesaj) {
+  sonJson = {};
+  document.getElementById('prev-name').textContent = '—';
+  document.getElementById('prev-frame').srcdoc = '';
+  document.getElementById('kv-list').innerHTML = '';
+  document.getElementById('json-out').textContent = '{}';
+  document.getElementById('m-t').textContent = '—';
+  document.getElementById('st-run').textContent = 'Sayfa bekleniyor';
+  document.getElementById('err-list').innerHTML = '';
+  [['verify-badge','pill-warn','Sayfa yok'], ['sys-status','status-pill warn','Sayfa bekleniyor'],
+   ['m-banner','banner warn',mesaj], ['err-box','err-alert','Henüz doğrulanacak veri yok.']].forEach(([id, sinif, yazi]) => {
+    const e = document.getElementById(id);
+    e.className = sinif;
+    e.textContent = yazi;
+  });
+}
+
 async function dosyalariYukle() {
   const anahtar = layoutSel.value;
   const r = await fetch('/api/sayfalar?anahtar=' + encodeURIComponent(anahtar));
@@ -500,6 +561,7 @@ async function dosyalariYukle() {
   });
   secicileriGoster(data.kural);
   if (data.sayfalar.length > 0) cikar(true);
+  else bosDurum('Bu sitenin sayfaları telif nedeniyle sunucuda tutulmuyor. HTML dosyası yükleyip "Çıkar"a basın veya listeden "Kurgusal örnek"i seçin.');
 }
 
 async function cikar(otomatik = false) {
@@ -510,6 +572,7 @@ async function cikar(otomatik = false) {
 
   const r = await fetch('/api/cikar', { method: 'POST', body: fd });
   const data = await r.json();
+  if (!r.ok) { bosDurum('Önce bir HTML dosyası yükleyin.'); return; }
   document.getElementById('st-rule').textContent = 'Kayıtlı CSS kuralı';
   sonucGoster(data);
 }
@@ -607,8 +670,7 @@ def api_sayfalar():
     info = KURALLAR.get(anahtar)
     if not info:
         return jsonify({"sayfalar": [], "kural": {}})
-    klasor = sayfa_klasoru(info["site"])
-    sayfalar = sorted(p.name for p in klasor.glob("*.html")) if klasor.exists() else []
+    sayfalar = sablon_sayfalari(info)
     return jsonify({
         "site": info["site"],
         "kume": info["kume"],
@@ -645,7 +707,11 @@ def api_cikar():
     sure_ms = round((time.perf_counter() - t0) * 1000, 1)
     hatalar = sema_uyumlu_dogrula(sonuc, set(info["kural"].keys()))
 
+    yuklendi = bool(yuklenen and yuklenen.filename)
+    uyum = None if yuklendi else karsilastir(info["site"], Path(dosya).name, sonuc, info["kural"])
+
     return jsonify({
+        "uyum": uyum,
         "sonuc": sonuc,
         "hatalar": hatalar,
         "sure_ms": sure_ms,
@@ -679,8 +745,9 @@ def api_ogren():
         "Sadece aşağıdaki JSON formatında yanıt ver:\n"
         "{\n"
         '  "urun_adi": {"secici": "...", "oznitelik": null, "hepsi": false},\n'
+        '  "guncel_fiyat": {"secici": "...", "oznitelik": null, "hepsi": false},\n'
         '  "eski_fiyat": {"secici": "...", "oznitelik": null, "hepsi": false},\n'
-        '  "nihai_fiyat": {"secici": "...", "oznitelik": null, "hepsi": false},\n'
+        '  "sepette_indirim.nihai_fiyat": {"secici": "...", "oznitelik": null, "hepsi": false},\n'
         '  "indirim_orani": {"secici": "...", "oznitelik": null, "hepsi": false},\n'
         '  "kampanya_metni": {"secici": "...", "oznitelik": null, "hepsi": false}\n'
         "}\n"

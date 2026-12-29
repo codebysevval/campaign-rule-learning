@@ -12,3 +12,5 @@ data/html/*-tarayici/*
 data/html/
 prompts/
 *.yedek
+
+data/webrulebench_html/
