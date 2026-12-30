@@ -5,8 +5,8 @@
     {
       "site": "ayakkabidunyasi.com.tr",
       "layout": "layout-2",
-      "ornek_sayfa": 3,
-      "test_sayfa": 30,
+      "ornek_sayfa": 1,
+      "test_sayfa": 32,
       "denemeler": [
         {
           "deneme": 1,
@@ -36,37 +36,25 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 30,
-          "dogru": 30,
-          "destek": 30,
-          "tp": 30,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 30,
-          "dogru": 30,
-          "destek": 30,
-          "tp": 30,
+          "tp": 32,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 30,
-          "dogru": 30,
-          "destek": 30,
-          "tp": 30,
+          "tp": 32,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "ayakkabidunyasi.com.tr",
       "layout": "layout-3",
-      "ornek_sayfa": 3,
-      "test_sayfa": 14,
+      "ornek_sayfa": 1,
+      "test_sayfa": 16,
       "denemeler": [
         {
           "deneme": 1,
@@ -91,29 +79,20 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 14,
-          "dogru": 14,
-          "destek": 14,
-          "tp": 14,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 14,
-          "dogru": 14,
-          "destek": 14,
-          "tp": 14,
+          "tp": 16,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "bellona.com.tr",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 6,
+      "ornek_sayfa": 1,
+      "test_sayfa": 8,
       "denemeler": [
         {
           "deneme": 1,
@@ -140,29 +119,15 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.875,
+      "test_f1": 0.9333,
       "alanlar": {
         "urun_adi": {
-          "n": 6,
-          "dogru": 4,
-          "destek": 6,
-          "tp": 4,
-          "fp": 0,
-          "fn": 2
-        },
-        "guncel_fiyat": {
-          "n": 6,
-          "dogru": 4,
-          "destek": 6,
-          "tp": 4,
+          "tp": 6,
           "fp": 0,
           "fn": 2
         },
         "eski_fiyat": {
-          "n": 6,
-          "dogru": 6,
-          "destek": 6,
-          "tp": 6,
+          "tp": 8,
           "fp": 0,
           "fn": 0
         }
@@ -192,13 +157,15 @@
           "None",
           "20519.0"
         ]
-      ]
+      ],
+      "test_precision": 1.0,
+      "test_recall": 0.875
     },
     {
       "site": "bellona.com.tr",
       "layout": "layout-2",
-      "ornek_sayfa": 3,
-      "test_sayfa": 37,
+      "ornek_sayfa": 1,
+      "test_sayfa": 39,
       "denemeler": [
         {
           "deneme": 1,
@@ -220,21 +187,10 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.746,
+      "test_f1": 0.7619,
       "alanlar": {
         "urun_adi": {
-          "n": 37,
-          "dogru": 22,
-          "destek": 37,
-          "tp": 22,
-          "fp": 0,
-          "fn": 15
-        },
-        "guncel_fiyat": {
-          "n": 37,
-          "dogru": 22,
-          "destek": 37,
-          "tp": 22,
+          "tp": 24,
           "fp": 0,
           "fn": 15
         }
@@ -420,19 +376,27 @@
           "None",
           "25863.0"
         ]
-      ]
+      ],
+      "test_precision": 1.0,
+      "test_recall": 0.6154
     },
     {
       "site": "bellona.com.tr",
       "layout": "layout-3",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "englishhome.com",
       "layout": "layout-2",
-      "ornek_sayfa": 3,
-      "test_sayfa": 23,
+      "ornek_sayfa": 1,
+      "test_sayfa": 25,
       "denemeler": [
         {
           "deneme": 1,
@@ -457,29 +421,20 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 23,
-          "dogru": 23,
-          "destek": 23,
-          "tp": 23,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 23,
-          "dogru": 23,
-          "destek": 23,
-          "tp": 23,
+          "tp": 25,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "englishhome.com",
       "layout": "layout-3",
-      "ornek_sayfa": 3,
-      "test_sayfa": 20,
+      "ornek_sayfa": 1,
+      "test_sayfa": 22,
       "denemeler": [
         {
           "deneme": 1,
@@ -509,49 +464,49 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 20,
-          "dogru": 20,
-          "destek": 20,
-          "tp": 20,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 20,
-          "dogru": 20,
-          "destek": 20,
-          "tp": 20,
+          "tp": 22,
           "fp": 0,
           "fn": 0
         },
         "kampanya_metni": {
-          "n": 20,
-          "dogru": 20,
-          "destek": 20,
-          "tp": 20,
+          "tp": 22,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "evidea.com",
       "layout": "layout-1",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "evidea.com",
       "layout": "layout-2",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "evidea.com",
       "layout": "layout-3",
-      "ornek_sayfa": 3,
-      "test_sayfa": 27,
+      "ornek_sayfa": 1,
+      "test_sayfa": 29,
       "denemeler": [
         {
           "deneme": 1,
@@ -576,29 +531,20 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 27,
-          "dogru": 27,
-          "destek": 27,
-          "tp": 27,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 27,
-          "dogru": 27,
-          "destek": 27,
-          "tp": 27,
+          "tp": 29,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "evidea.com",
       "layout": "layout-4",
-      "ornek_sayfa": 3,
-      "test_sayfa": 15,
+      "ornek_sayfa": 1,
+      "test_sayfa": 17,
       "denemeler": [
         {
           "deneme": 1,
@@ -628,85 +574,121 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 15,
-          "dogru": 15,
-          "destek": 15,
-          "tp": 15,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 15,
-          "dogru": 15,
-          "destek": 15,
-          "tp": 15,
+          "tp": 17,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 15,
-          "dogru": 15,
-          "destek": 15,
-          "tp": 15,
+          "tp": 17,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-10",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-11",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-12",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-13",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-14",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-15",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-16",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-17",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-3",
-      "ornek_sayfa": 3,
-      "test_sayfa": 1,
+      "ornek_sayfa": 1,
+      "test_sayfa": 3,
       "denemeler": [
         {
           "deneme": 1,
@@ -742,37 +724,25 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 1,
-          "dogru": 1,
-          "destek": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 1,
-          "dogru": 1,
-          "destek": 1,
-          "tp": 1,
+          "tp": 3,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 1,
-          "dogru": 1,
-          "destek": 1,
-          "tp": 1,
+          "tp": 3,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-4",
-      "ornek_sayfa": 3,
-      "test_sayfa": 6,
+      "ornek_sayfa": 1,
+      "test_sayfa": 8,
       "denemeler": [
         {
           "deneme": 1,
@@ -802,25 +772,8 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.667,
-      "alanlar": {
-        "urun_adi": {
-          "n": 6,
-          "dogru": 0,
-          "destek": 6,
-          "tp": 0,
-          "fp": 0,
-          "fn": 6
-        },
-        "guncel_fiyat": {
-          "n": 6,
-          "dogru": 6,
-          "destek": 6,
-          "tp": 6,
-          "fp": 0,
-          "fn": 0
-        }
-      },
+      "test_f1": 0.0,
+      "alanlar": {},
       "farklar": [
         [
           "article_005.html",
@@ -858,13 +811,15 @@
           "None",
           "IYO Orawave Diş Fırçası Yedek Başlık"
         ]
-      ]
+      ],
+      "test_precision": 0.0,
+      "test_recall": 0.0
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-5",
-      "ornek_sayfa": 3,
-      "test_sayfa": 9,
+      "ornek_sayfa": 1,
+      "test_sayfa": 11,
       "denemeler": [
         {
           "deneme": 1,
@@ -900,37 +855,25 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 9,
-          "dogru": 9,
-          "destek": 9,
-          "tp": 9,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 9,
-          "dogru": 9,
-          "destek": 9,
-          "tp": 9,
+          "tp": 11,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 9,
-          "dogru": 9,
-          "destek": 9,
-          "tp": 9,
+          "tp": 11,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-6",
-      "ornek_sayfa": 3,
-      "test_sayfa": 3,
+      "ornek_sayfa": 1,
+      "test_sayfa": 5,
       "denemeler": [
         {
           "deneme": 1,
@@ -966,37 +909,25 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 3,
-          "dogru": 3,
-          "destek": 3,
-          "tp": 3,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 3,
-          "dogru": 3,
-          "destek": 3,
-          "tp": 3,
+          "tp": 5,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 3,
-          "dogru": 3,
-          "destek": 3,
-          "tp": 3,
+          "tp": 5,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-7",
-      "ornek_sayfa": 3,
-      "test_sayfa": 2,
+      "ornek_sayfa": 1,
+      "test_sayfa": 4,
       "denemeler": [
         {
           "deneme": 1,
@@ -1026,25 +957,8 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.667,
-      "alanlar": {
-        "urun_adi": {
-          "n": 2,
-          "dogru": 0,
-          "destek": 2,
-          "tp": 0,
-          "fp": 0,
-          "fn": 2
-        },
-        "guncel_fiyat": {
-          "n": 2,
-          "dogru": 2,
-          "destek": 2,
-          "tp": 2,
-          "fp": 0,
-          "fn": 0
-        }
-      },
+      "test_f1": 0.0,
+      "alanlar": {},
       "farklar": [
         [
           "article_033.html",
@@ -1058,13 +972,15 @@
           "None",
           "Fakir Fakir Smart Feel 24000 Btu Split Klima"
         ]
-      ]
+      ],
+      "test_precision": 0.0,
+      "test_recall": 0.0
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-8",
-      "ornek_sayfa": 3,
-      "test_sayfa": 2,
+      "ornek_sayfa": 1,
+      "test_sayfa": 4,
       "denemeler": [
         {
           "deneme": 1,
@@ -1095,35 +1011,32 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 2,
-          "dogru": 2,
-          "destek": 2,
-          "tp": 2,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 2,
-          "dogru": 2,
-          "destek": 2,
-          "tp": 2,
+          "tp": 4,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "fakir.com.tr",
       "layout": "layout-9",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "hotic.com.tr",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 23,
+      "ornek_sayfa": 1,
+      "test_sayfa": 25,
       "denemeler": [
         {
           "deneme": 1,
@@ -1153,37 +1066,25 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 23,
-          "dogru": 23,
-          "destek": 23,
-          "tp": 23,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 23,
-          "dogru": 23,
-          "destek": 23,
-          "tp": 23,
+          "tp": 25,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 23,
-          "dogru": 23,
-          "destek": 23,
-          "tp": 23,
+          "tp": 25,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "hotic.com.tr",
       "layout": "layout-2",
-      "ornek_sayfa": 3,
-      "test_sayfa": 21,
+      "ornek_sayfa": 1,
+      "test_sayfa": 23,
       "denemeler": [
         {
           "deneme": 1,
@@ -1213,37 +1114,25 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 21,
-          "dogru": 21,
-          "destek": 21,
-          "tp": 21,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 21,
-          "dogru": 21,
-          "destek": 21,
-          "tp": 21,
+          "tp": 23,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 21,
-          "dogru": 21,
-          "destek": 21,
-          "tp": 21,
+          "tp": 23,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "hummel.com.tr",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 5,
+      "ornek_sayfa": 1,
+      "test_sayfa": 7,
       "denemeler": [
         {
           "deneme": 1,
@@ -1283,37 +1172,15 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.857,
+      "test_f1": 1.0,
       "alanlar": {
-        "urun_adi": {
-          "n": 5,
-          "dogru": 0,
-          "destek": 5,
-          "tp": 0,
-          "fp": 0,
-          "fn": 5
-        },
-        "guncel_fiyat": {
-          "n": 5,
-          "dogru": 5,
-          "destek": 5,
-          "tp": 5,
-          "fp": 0,
-          "fn": 0
-        },
         "eski_fiyat": {
-          "n": 5,
-          "dogru": 5,
-          "destek": 5,
-          "tp": 5,
+          "tp": 7,
           "fp": 0,
           "fn": 0
         },
         "kampanya_metni": {
-          "n": 5,
-          "dogru": 5,
-          "destek": 5,
-          "tp": 5,
+          "tp": 7,
           "fp": 0,
           "fn": 0
         }
@@ -1349,13 +1216,15 @@
           "None",
           "BROMLEY TAYT Siyah Kadın Tayt"
         ]
-      ]
+      ],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "hummel.com.tr",
       "layout": "layout-2",
-      "ornek_sayfa": 3,
-      "test_sayfa": 32,
+      "ornek_sayfa": 1,
+      "test_sayfa": 34,
       "denemeler": [
         {
           "deneme": 1,
@@ -1394,29 +1263,15 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.667,
+      "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 32,
-          "dogru": 0,
-          "destek": 32,
-          "tp": 0,
-          "fp": 32,
-          "fn": 32
-        },
-        "guncel_fiyat": {
-          "n": 32,
-          "dogru": 32,
-          "destek": 32,
-          "tp": 32,
+          "tp": 34,
           "fp": 0,
           "fn": 0
         },
         "kampanya_metni": {
-          "n": 32,
-          "dogru": 32,
-          "destek": 32,
-          "tp": 32,
+          "tp": 34,
           "fp": 0,
           "fn": 0
         }
@@ -1602,13 +1457,15 @@
           "Unisex POSE ŞAPKA Siyah Unisex Şapka PEŞİN FİYATINA 3 TAKSİT",
           "POSE ŞAPKA Siyah Unisex Şapka"
         ]
-      ]
+      ],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "hummel.com.tr",
       "layout": "layout-3",
-      "ornek_sayfa": 3,
-      "test_sayfa": 4,
+      "ornek_sayfa": 1,
+      "test_sayfa": 6,
       "denemeler": [
         {
           "deneme": 1,
@@ -1642,21 +1499,10 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.5,
+      "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 4,
-          "dogru": 0,
-          "destek": 4,
-          "tp": 0,
-          "fp": 4,
-          "fn": 4
-        },
-        "guncel_fiyat": {
-          "n": 4,
-          "dogru": 4,
-          "destek": 4,
-          "tp": 4,
+          "tp": 6,
           "fp": 0,
           "fn": 0
         }
@@ -1686,13 +1532,15 @@
           "Kadın SÜRDÜRÜLEBİLİR TIF SEAMLESS CYLING KISA TAYT Siyah Kadın Tayt PEŞİN FİYATINA 3 TAKSİT",
           "SÜRDÜRÜLEBİLİR TIF SEAMLESS CYLING KISA TAYT Siyah Kadın Tayt"
         ]
-      ]
+      ],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "istikbal.com.tr",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 44,
+      "ornek_sayfa": 1,
+      "test_sayfa": 46,
       "denemeler": [
         {
           "deneme": 1,
@@ -1722,37 +1570,25 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 44,
-          "dogru": 44,
-          "destek": 44,
-          "tp": 44,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 44,
-          "dogru": 44,
-          "destek": 44,
-          "tp": 44,
+          "tp": 46,
           "fp": 0,
           "fn": 0
         },
         "kampanya_metni": {
-          "n": 44,
-          "dogru": 44,
-          "destek": 44,
-          "tp": 44,
+          "tp": 46,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "istikbal.com.tr",
       "layout": "layout-2",
-      "ornek_sayfa": 3,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 2,
       "denemeler": [
         {
           "deneme": 1,
@@ -1761,13 +1597,17 @@
           "sorun": 0
         }
       ],
-      "durum": "kural_yok"
+      "durum": "kural_yok",
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "alanlar": {}
     },
     {
       "site": "kitapyurdu.com",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 2,
+      "ornek_sayfa": 1,
+      "test_sayfa": 4,
       "denemeler": [
         {
           "deneme": 1,
@@ -1797,37 +1637,25 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 2,
-          "dogru": 2,
-          "destek": 2,
-          "tp": 2,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 2,
-          "dogru": 2,
-          "destek": 2,
-          "tp": 2,
+          "tp": 4,
           "fp": 0,
           "fn": 0
         },
         "kampanya_metni": {
-          "n": 2,
-          "dogru": 2,
-          "destek": 2,
-          "tp": 2,
+          "tp": 4,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "kitapyurdu.com",
       "layout": "layout-2",
-      "ornek_sayfa": 3,
-      "test_sayfa": 5,
+      "ornek_sayfa": 1,
+      "test_sayfa": 7,
       "denemeler": [
         {
           "deneme": 1,
@@ -1852,29 +1680,20 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 5,
-          "dogru": 5,
-          "destek": 5,
-          "tp": 5,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 5,
-          "dogru": 5,
-          "destek": 5,
-          "tp": 5,
+          "tp": 7,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "kitapyurdu.com",
       "layout": "layout-3",
-      "ornek_sayfa": 3,
-      "test_sayfa": 34,
+      "ornek_sayfa": 1,
+      "test_sayfa": 36,
       "denemeler": [
         {
           "deneme": 1,
@@ -1899,29 +1718,20 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 34,
-          "dogru": 34,
-          "destek": 34,
-          "tp": 34,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 34,
-          "dogru": 34,
-          "destek": 34,
-          "tp": 34,
+          "tp": 36,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "mavi.com",
       "layout": "layout-3",
-      "ornek_sayfa": 3,
-      "test_sayfa": 11,
+      "ornek_sayfa": 1,
+      "test_sayfa": 13,
       "denemeler": [
         {
           "deneme": 1,
@@ -1951,37 +1761,30 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 11,
-          "dogru": 11,
-          "destek": 11,
-          "tp": 11,
+          "tp": 13,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 11,
-          "dogru": 11,
-          "destek": 11,
-          "tp": 11,
+          "tp": 13,
           "fp": 0,
           "fn": 0
         },
         "sepette_indirim.nihai_fiyat": {
-          "n": 11,
-          "dogru": 11,
-          "destek": 11,
-          "tp": 11,
+          "tp": 13,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "mavi.com",
       "layout": "layout-4",
-      "ornek_sayfa": 3,
-      "test_sayfa": 9,
+      "ornek_sayfa": 1,
+      "test_sayfa": 11,
       "denemeler": [
         {
           "deneme": 1,
@@ -2006,29 +1809,20 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 9,
-          "dogru": 9,
-          "destek": 9,
-          "tp": 9,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 9,
-          "dogru": 9,
-          "destek": 9,
-          "tp": 9,
+          "tp": 11,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "mavi.com",
       "layout": "layout-5",
-      "ornek_sayfa": 2,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 1,
       "denemeler": [
         {
           "deneme": 1,
@@ -2037,13 +1831,17 @@
           "sorun": 0
         }
       ],
-      "durum": "kural_yok"
+      "durum": "kural_yok",
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "alanlar": {}
     },
     {
       "site": "mavi.com",
       "layout": "layout-6",
-      "ornek_sayfa": 3,
-      "test_sayfa": 12,
+      "ornek_sayfa": 1,
+      "test_sayfa": 14,
       "denemeler": [
         {
           "deneme": 1,
@@ -2065,23 +1863,12 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.909,
+      "test_f1": 0.8333,
       "alanlar": {
         "urun_adi": {
-          "n": 12,
-          "dogru": 8,
-          "destek": 12,
-          "tp": 8,
+          "tp": 10,
           "fp": 0,
           "fn": 4
-        },
-        "guncel_fiyat": {
-          "n": 12,
-          "dogru": 12,
-          "destek": 12,
-          "tp": 12,
-          "fp": 0,
-          "fn": 0
         }
       },
       "farklar": [
@@ -2109,13 +1896,15 @@
           "None",
           "Waylen Classic Denim Vintage Mavi Jean Gömlek"
         ]
-      ]
+      ],
+      "test_precision": 1.0,
+      "test_recall": 0.7143
     },
     {
       "site": "mavi.com",
       "layout": "layout-7",
-      "ornek_sayfa": 3,
-      "test_sayfa": 4,
+      "ornek_sayfa": 1,
+      "test_sayfa": 6,
       "denemeler": [
         {
           "deneme": 1,
@@ -2142,29 +1931,20 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.957,
+      "test_f1": 0.9714,
       "alanlar": {
         "urun_adi": {
-          "n": 4,
-          "dogru": 3,
-          "destek": 4,
-          "tp": 3,
+          "tp": 5,
           "fp": 0,
           "fn": 1
         },
         "eski_fiyat": {
-          "n": 4,
-          "dogru": 4,
-          "destek": 4,
-          "tp": 4,
+          "tp": 6,
           "fp": 0,
           "fn": 0
         },
         "sepette_indirim.nihai_fiyat": {
-          "n": 4,
-          "dogru": 4,
-          "destek": 4,
-          "tp": 4,
+          "tp": 6,
           "fp": 0,
           "fn": 0
         }
@@ -2176,13 +1956,15 @@
           "None",
           "Mavi Edition Vintage Gri Jean Pantolon"
         ]
-      ]
+      ],
+      "test_precision": 1.0,
+      "test_recall": 0.9444
     },
     {
       "site": "mediamarkt.com.tr",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 8,
+      "ornek_sayfa": 1,
+      "test_sayfa": 10,
       "denemeler": [
         {
           "deneme": 1,
@@ -2207,28 +1989,57 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 8,
-          "dogru": 8,
-          "destek": 8,
-          "tp": 8,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 8,
-          "dogru": 8,
-          "destek": 8,
-          "tp": 8,
+          "tp": 10,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "mediamarkt.com.tr",
       "layout": "layout-3",
-      "ornek_sayfa": 3,
+      "ornek_sayfa": 1,
+      "test_sayfa": 5,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "durum": "ok",
+          "ornek_f1": 1.0,
+          "sorun": 0
+        }
+      ],
+      "durum": "ok",
+      "kural": {
+        "urun_adi": {
+          "secici": "h1.mms-ui-kMHEba",
+          "oznitelik": null,
+          "hepsi": false
+        },
+        "guncel_fiyat": {
+          "secici": "span.mms-ui-eZrDh.mms-ui-diFcAJ.mms-ui-dYniYx",
+          "oznitelik": null,
+          "hepsi": false
+        }
+      },
+      "test_f1": 1.0,
+      "alanlar": {
+        "urun_adi": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
+    },
+    {
+      "site": "mediamarkt.com.tr",
+      "layout": "layout-4",
+      "ornek_sayfa": 1,
       "test_sayfa": 3,
       "denemeler": [
         {
@@ -2254,82 +2065,32 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 3,
-          "dogru": 3,
-          "destek": 3,
-          "tp": 3,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 3,
-          "dogru": 3,
-          "destek": 3,
           "tp": 3,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
-    },
-    {
-      "site": "mediamarkt.com.tr",
-      "layout": "layout-4",
-      "ornek_sayfa": 3,
-      "test_sayfa": 1,
-      "denemeler": [
-        {
-          "deneme": 1,
-          "durum": "ok",
-          "ornek_f1": 1.0,
-          "sorun": 0
-        }
-      ],
-      "durum": "ok",
-      "kural": {
-        "urun_adi": {
-          "secici": "h1.mms-ui-kMHEba",
-          "oznitelik": null,
-          "hepsi": false
-        },
-        "guncel_fiyat": {
-          "secici": "span.mms-ui-eZrDh.mms-ui-diFcAJ.mms-ui-dYniYx",
-          "oznitelik": null,
-          "hepsi": false
-        }
-      },
-      "test_f1": 1.0,
-      "alanlar": {
-        "urun_adi": {
-          "n": 1,
-          "dogru": 1,
-          "destek": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 1,
-          "dogru": 1,
-          "destek": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0
-        }
-      },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "mediamarkt.com.tr",
       "layout": "layout-5",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "mediamarkt.com.tr",
       "layout": "layout-6",
-      "ornek_sayfa": 3,
-      "test_sayfa": 22,
+      "ornek_sayfa": 1,
+      "test_sayfa": 24,
       "denemeler": [
         {
           "deneme": 1,
@@ -2354,35 +2115,32 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 22,
-          "dogru": 22,
-          "destek": 22,
-          "tp": 22,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 22,
-          "dogru": 22,
-          "destek": 22,
-          "tp": 22,
+          "tp": 24,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "mediamarkt.com.tr",
       "layout": "layout-7",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "mediamarkt.com.tr",
       "layout": "layout-8",
-      "ornek_sayfa": 2,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 1,
       "denemeler": [
         {
           "deneme": 1,
@@ -2397,13 +2155,17 @@
           "sorun": 0
         }
       ],
-      "durum": "kural_yok"
+      "durum": "kural_yok",
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "alanlar": {}
     },
     {
       "site": "pazarama.com",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 8,
+      "ornek_sayfa": 1,
+      "test_sayfa": 10,
       "denemeler": [
         {
           "deneme": 1,
@@ -2433,37 +2195,30 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 8,
-          "dogru": 8,
-          "destek": 8,
-          "tp": 8,
+          "tp": 10,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 8,
-          "dogru": 8,
-          "destek": 8,
-          "tp": 8,
+          "tp": 10,
           "fp": 0,
           "fn": 0
         },
         "sepette_indirim.nihai_fiyat": {
-          "n": 8,
-          "dogru": 8,
-          "destek": 8,
-          "tp": 8,
+          "tp": 10,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "pazarama.com",
       "layout": "layout-2",
-      "ornek_sayfa": 3,
-      "test_sayfa": 31,
+      "ornek_sayfa": 1,
+      "test_sayfa": 33,
       "denemeler": [
         {
           "deneme": 1,
@@ -2490,31 +2245,22 @@
           "hepsi": false
         }
       },
-      "test_f1": 0.984,
+      "test_f1": 0.9442,
       "alanlar": {
         "urun_adi": {
-          "n": 31,
-          "dogru": 31,
-          "destek": 31,
-          "tp": 31,
+          "tp": 33,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 31,
-          "dogru": 30,
-          "destek": 31,
-          "tp": 30,
-          "fp": 1,
-          "fn": 1
+          "tp": 33,
+          "fp": 0,
+          "fn": 0
         },
         "sepette_indirim.nihai_fiyat": {
-          "n": 31,
-          "dogru": 30,
-          "destek": 31,
-          "tp": 30,
-          "fp": 0,
-          "fn": 1
+          "tp": 27,
+          "fp": 5,
+          "fn": 6
         }
       },
       "farklar": [
@@ -2530,13 +2276,15 @@
           "None",
           "5599.0"
         ]
-      ]
+      ],
+      "test_precision": 0.949,
+      "test_recall": 0.9394
     },
     {
       "site": "pazarama.com",
       "layout": "layout-3",
-      "ornek_sayfa": 2,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 1,
       "denemeler": [
         {
           "deneme": 1,
@@ -2545,25 +2293,41 @@
           "sorun": 0
         }
       ],
-      "durum": "kural_yok"
+      "durum": "kural_yok",
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "alanlar": {}
     },
     {
       "site": "pazarama.com",
       "layout": "layout-4",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "pazarama.com",
       "layout": "layout-5",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "tefal.com.tr",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 7,
+      "ornek_sayfa": 1,
+      "test_sayfa": 9,
       "denemeler": [
         {
           "deneme": 1,
@@ -2588,29 +2352,20 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 7,
-          "dogru": 7,
-          "destek": 7,
-          "tp": 7,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 7,
-          "dogru": 7,
-          "destek": 7,
-          "tp": 7,
+          "tp": 9,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "tefal.com.tr",
       "layout": "layout-3",
-      "ornek_sayfa": 3,
-      "test_sayfa": 19,
+      "ornek_sayfa": 1,
+      "test_sayfa": 21,
       "denemeler": [
         {
           "deneme": 1,
@@ -2635,29 +2390,20 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 19,
-          "dogru": 19,
-          "destek": 19,
-          "tp": 19,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 19,
-          "dogru": 19,
-          "destek": 19,
-          "tp": 19,
+          "tp": 21,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "tefal.com.tr",
       "layout": "layout-4",
-      "ornek_sayfa": 3,
-      "test_sayfa": 8,
+      "ornek_sayfa": 1,
+      "test_sayfa": 10,
       "denemeler": [
         {
           "deneme": 1,
@@ -2682,29 +2428,20 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 8,
-          "dogru": 8,
-          "destek": 8,
-          "tp": 8,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 8,
-          "dogru": 8,
-          "destek": 8,
-          "tp": 8,
+          "tp": 10,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "tefal.com.tr",
       "layout": "layout-5",
-      "ornek_sayfa": 3,
-      "test_sayfa": 3,
+      "ornek_sayfa": 1,
+      "test_sayfa": 5,
       "denemeler": [
         {
           "deneme": 1,
@@ -2729,35 +2466,32 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 3,
-          "dogru": 3,
-          "destek": 3,
-          "tp": 3,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 3,
-          "dogru": 3,
-          "destek": 3,
-          "tp": 3,
+          "tp": 5,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "tefal.com.tr",
       "layout": "layout-6",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     },
     {
       "site": "yargici.com",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 42,
+      "ornek_sayfa": 1,
+      "test_sayfa": 44,
       "denemeler": [
         {
           "deneme": 1,
@@ -2787,37 +2521,25 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 42,
-          "dogru": 42,
-          "destek": 42,
-          "tp": 42,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 42,
-          "dogru": 42,
-          "destek": 42,
-          "tp": 42,
+          "tp": 44,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 42,
-          "dogru": 42,
-          "destek": 42,
-          "tp": 42,
+          "tp": 44,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "yargici.com",
       "layout": "layout-2",
-      "ornek_sayfa": 3,
-      "test_sayfa": 1,
+      "ornek_sayfa": 1,
+      "test_sayfa": 3,
       "denemeler": [
         {
           "deneme": 1,
@@ -2847,37 +2569,31 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 1,
-          "dogru": 1,
-          "destek": 1,
-          "tp": 1,
-          "fp": 0,
-          "fn": 0
-        },
-        "guncel_fiyat": {
-          "n": 1,
-          "dogru": 1,
-          "destek": 1,
-          "tp": 1,
+          "tp": 3,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 1,
-          "dogru": 1,
-          "destek": 1,
-          "tp": 1,
+          "tp": 3,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "yargici.com",
       "layout": "layout-3",
       "durum": "html_yok",
-      "eksik": 0
+      "eksik": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "test_precision": null,
+      "test_recall": null,
+      "test_f1": null,
+      "alanlar": {}
     }
   ],
   "llm": {
@@ -2887,5 +2603,133 @@
     "cikis_token": 7798,
     "hata": 0
   },
-  "uyari": "Ornek sayfalar ogrenmede kullanildi; test_f1 yalniz kalan sayfalari olcer. Tek kosu."
+  "uyari": "Ornek sayfalar ogrenmede kullanildi; test_f1 yalniz kalan sayfalari olcer. Tek kosu.",
+  "ozet_siteler": {
+    "ayakkabidunyasi.com.tr": {
+      "layout_sayisi": 2,
+      "egitim_sayfa": 2,
+      "test_sayfa": 48,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "bellona.com.tr": {
+      "layout_sayisi": 3,
+      "egitim_sayfa": 3,
+      "test_sayfa": 47,
+      "test_precision": 1.0,
+      "test_recall": 0.6596,
+      "test_f1": 0.7911,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "englishhome.com": {
+      "layout_sayisi": 2,
+      "egitim_sayfa": 2,
+      "test_sayfa": 47,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "evidea.com": {
+      "layout_sayisi": 4,
+      "egitim_sayfa": 4,
+      "test_sayfa": 46,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "fakir.com.tr": {
+      "layout_sayisi": 15,
+      "egitim_sayfa": 15,
+      "test_sayfa": 35,
+      "test_precision": 0.6571,
+      "test_recall": 0.6571,
+      "test_f1": 0.6571,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "hotic.com.tr": {
+      "layout_sayisi": 2,
+      "egitim_sayfa": 2,
+      "test_sayfa": 48,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "hummel.com.tr": {
+      "layout_sayisi": 3,
+      "egitim_sayfa": 3,
+      "test_sayfa": 47,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "istikbal.com.tr": {
+      "layout_sayisi": 2,
+      "egitim_sayfa": 2,
+      "test_sayfa": 48,
+      "test_precision": 0.9583,
+      "test_recall": 0.9583,
+      "test_f1": 0.9583,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "kitapyurdu.com": {
+      "layout_sayisi": 3,
+      "egitim_sayfa": 3,
+      "test_sayfa": 47,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "mavi.com": {
+      "layout_sayisi": 5,
+      "egitim_sayfa": 5,
+      "test_sayfa": 45,
+      "test_precision": 0.9778,
+      "test_recall": 0.8815,
+      "test_f1": 0.9221,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "mediamarkt.com.tr": {
+      "layout_sayisi": 7,
+      "egitim_sayfa": 7,
+      "test_sayfa": 43,
+      "test_precision": 0.9767,
+      "test_recall": 0.9767,
+      "test_f1": 0.9767,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "pazarama.com": {
+      "layout_sayisi": 5,
+      "egitim_sayfa": 5,
+      "test_sayfa": 44,
+      "test_precision": 0.939,
+      "test_recall": 0.9318,
+      "test_f1": 0.9354,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "tefal.com.tr": {
+      "layout_sayisi": 5,
+      "egitim_sayfa": 5,
+      "test_sayfa": 45,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    },
+    "yargici.com": {
+      "layout_sayisi": 3,
+      "egitim_sayfa": 3,
+      "test_sayfa": 47,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    }
+  }
 }

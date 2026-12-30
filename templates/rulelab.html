@@ -1,0 +1,841 @@
+
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromoLens — E-Ticaret Kampanya & Kural Öğrenme Platformu</title>
+  <style>
+    :root {
+      --sidebar-bg: #0f172a;
+      --sidebar-hover: #1e293b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --bad: #dc2626;
+      --bad-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sabit Sol Menü */
+    .sidebar {
+      width: 248px;
+      min-width: 248px;
+      background: var(--sidebar-bg);
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+    }
+    .brand {
+      padding: 22px 18px 18px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .brand h1 { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .brand p { font-size: 11.5px; color: #94a3b8; margin-top: 4px; line-height: 1.35; }
+    .nav { padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .nav button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .nav button:hover { background: var(--sidebar-hover); color: #fff; }
+    .nav button.active { background: var(--primary); color: #fff; }
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid #1e293b;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Sağ Ana Alan */
+    .main {
+      margin-left: 248px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .breadcrumb { font-size: 13px; color: var(--muted); }
+    .breadcrumb strong { color: var(--text); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .content { padding: 24px; max-width: 1280px; width: 100%; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .page-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .page-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .stat-val { font-size: 26px; font-weight: 700; color: var(--text); }
+    .stat-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Hızlı Aksiyon Hero Kartı */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+    }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* 4 Adımlı Akış */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .flow-step {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .flow-num {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flow-step strong { display: block; font-size: 13px; }
+    .flow-step span { font-size: 11.5px; color: var(--muted); }
+
+    /* Tablolar */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f8fafc; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-bad { background: var(--bad-bg); color: var(--bad); }
+    .pill-blue { background: #dbeafe; color: #1d4ed8; }
+
+    /* Formlar */
+    .form-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 220px; }
+    .field label { font-size: 12.5px; font-weight: 600; color: #334155; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: #fff;
+      font-family: inherit;
+    }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; min-height: 150px; }
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+      max-height: 360px;
+    }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .alert-ok { background: var(--ok-bg); color: #166534; border-color: #bbf7d0; }
+    .alert-warn { background: var(--warn-bg); color: #92400e; border-color: #fde68a; }
+    .alert-bad { background: var(--bad-bg); color: #991b1b; border-color: #fecaca; }
+
+    @media (max-width: 1024px) {
+      .grid-4, .flow { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>PromoLens</h1>
+      <p>LLM Destekli E-Ticaret Kampanya &amp; Kural Öğrenme</p>
+    </div>
+    <nav class="nav">
+      <button class="active" data-tab="ana" data-label="Ana Sayfa">Ana Sayfa</button>
+      <button data-tab="otomatik" data-label="Otomatik Çıkarım">Otomatik Çıkarım (0 LLM)</button>
+      <button data-tab="ogren" data-label="Yeni Siteden Kural Öğren">Yeni Siteden Kural Öğren</button>
+      <button data-tab="karsilastir" data-label="Geliştirme vs. Test">Geliştirme vs. Test</button>
+    </nav>
+    <div class="sidebar-footer">
+      PromoLens • Sabit menü aktif
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">PromoLens &gt; <strong id="crumbTitle">Ana Sayfa</strong></div>
+      <div class="badge">Sistem çalışıyor • 0 LLM çıkarım hazır</div>
+    </header>
+
+    <div class="content">
+      <!-- 1. ANA SAYFA (İLK AÇILIŞ) -->
+      <section id="tab-ana" class="tab-pane active">
+        <div class="card hero">
+          <div>
+            <h2 class="page-title" style="margin-bottom:4px;">PromoLens</h2>
+            <p style="font-size:13.5px; color:#475569; max-width:560px;">
+              Kurallar bir kez öğrenilir, sonraki ürün sayfalarından yapay zekâ çağrısı olmadan (0 LLM) kampanya ve fiyat verisi çıkarılır.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn" onclick="switchTab('otomatik', 'Otomatik Çıkarım')">Otomatik Çıkarım Yap (0 LLM)</button>
+            <button class="btn btn-secondary" onclick="switchTab('ogren', 'Yeni Siteden Kural Öğren')">Yeni Siteden Kural Öğren</button>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-step"><div class="flow-num">1</div><div><strong>HTML Al</strong><span>Ürün sayfası yüklenir</span></div></div>
+          <div class="flow-step"><div class="flow-num">2</div><div><strong>Siteyi Tanı</strong><span>Domain otomatik tespit</span></div></div>
+          <div class="flow-step"><div class="flow-num">3</div><div><strong>Kuralı Uygula</strong><span>En iyi kural (0 LLM)</span></div></div>
+          <div class="flow-step"><div class="flow-num">4</div><div><strong>Doğrula &amp; Çıkar</strong><span>Tablo &amp; JSON çıktı</span></div></div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="stat-label">Aktif Kural</div>
+            <div class="stat-val" id="statKural">-</div>
+            <div class="stat-sub">Öğrenilenler dahil</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Benzersiz Site</div>
+            <div class="stat-val" id="statSite">-</div>
+            <div class="stat-sub">Otomatik eşleşmeye hazır</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Ortalama Test F1</div>
+            <div class="stat-val" id="statTestF1">-</div>
+            <div class="stat-sub">Görülmemiş siteler</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Öğrenilen Yeni Site</div>
+            <div class="stat-val" id="statOgrenilen">0</div>
+            <div class="stat-sub">Panelden eklenenler</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong>Son Çıkarım Sonuçları</strong>
+            <button class="btn btn-secondary btn-sm" onclick="switchTab('karsilastir', 'Geliştirme vs. Test')">Geliştirme vs. Test Başarımı →</button>
+          </div>
+          <div style="max-height:360px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr><th>Site</th><th>Küme</th><th>Test Sayfa</th><th>F1</th><th>Durum</th></tr>
+              </thead>
+              <tbody id="genelTablo"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. OTOMATİK ÇIKARIM (0 LLM, LAYOUT SEÇİMİ YOK) -->
+      <section id="tab-otomatik" class="tab-pane">
+        <h2 class="page-title">Site Bazlı Sayfa Ayrımı (Eğitim / Test)</h2>
+        <p class="page-sub">19 sitenin tamamında aynı site içinde sayfa bazlı ayrım: her layout için 1 eğitim, kalan sayfalar test (0 LLM).</p>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="form-row">
+            <div class="field">
+              <label>Kayıtlı Site</label>
+              <select id="siteSelect">
+                <option value="">Otomatik tespit et (HTML'den oku)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Ürün Sayfası HTML Dosyası</label>
+              <input type="file" id="htmlFileInput" accept=".html,.htm" />
+            </div>
+            <button class="btn" onclick="runOtomatikCikar()">Çıkarım Yap (0 LLM)</button>
+          </div>
+          <div id="otomatikDurum"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <strong style="display:block; margin-bottom:10px;">Çıkarılan Alanlar</strong>
+            <table>
+              <thead><tr><th>Alan</th><th>Değer</th></tr></thead>
+              <tbody id="otomatikTablo"><tr><td colspan="2" style="color:#64748b;">Henüz çıkarım yapılmadı.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong>JSON Çıktısı</strong>
+              <button class="btn btn-secondary btn-sm" onclick="copyText('otomatikSonuc')">Kopyala</button>
+            </div>
+            <pre id="otomatikSonuc">Henüz dosya yüklenmedi.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. YENİ SİTEDEN KURAL ÖĞREN & KAYDET -->
+      <section id="tab-ogren" class="tab-pane">
+        <h2 class="page-title">Yeni Siteden Kural Öğren</h2>
+        <p class="page-sub">HTML dosyasını yüklediğinizde site adı otomatik tespit edilir. Kaydedilen kural bir sonraki sefer 0 LLM ile doğrudan kullanılır ve Ana Sayfa tablosuna eklenir.</p>
+
+        <div class="card">
+          <div class="form-row">
+            <div class="field">
+              <label>Site Adı (boş bırakırsanız HTML'den otomatik bulunur)</label>
+              <input type="text" id="yeniSiteInput" placeholder="ör. ornek-magaza.com" />
+            </div>
+            <div class="field">
+              <label>Örnek HTML Dosyası (opsiyonel)</label>
+              <input type="file" id="yeniHtmlInput" accept=".html,.htm" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label>Kural JSON</label>
+            <textarea id="yeniKuralJson">{
+  "urun_adi": { "secici": "h1", "oznitelik": null, "hepsi": false },
+  "guncel_fiyat": { "secici": ".price", "oznitelik": null, "hepsi": false }
+}</textarea>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" onclick="learnFromHtml()">1) HTML'den Kural Öğren (LLM)</button>
+            <button class="btn btn-secondary" onclick="saveYeniKural()">2) Siteyi Tespit Et ve Kuralı Kaydet</button>
+          </div>
+          <div id="ogrenDurum" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- 4. GELİŞTİRME VS. TEST BAŞARIMI -->
+            <!-- 4. SITE BAZLI SAYFA AYRIMI (AYNI SITE ICI EGITIM / TEST) -->
+      <section id="tab-karsilastir" class="tab-pane">
+        <h2 class="page-title">Site Bazlı Sayfa Ayrımı (Eğitim / Test)</h2>
+        <p class="page-sub">19 sitenin tamamında aynı site içinde sayfa bazlı ayrım: her layout için 1 eğitim, kalan sayfalar test (0 LLM).</p>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="card">
+            <div class="stat-label">Toplam Site</div>
+            <div class="stat-val" id="splitSiteCount">19</div>
+            <div class="stat-sub">WebRuleBench kapsamı</div>
+          </div>
+          <div class="card" style="border-color:#93c5fd; background:#eff6ff;">
+            <div class="stat-label" style="color:#1e40af; font-weight:600;">Ağırlıklı Test F1 (0 LLM)</div>
+            <div class="stat-val" style="color:#1d4ed8;" id="splitWeightedF1">-</div>
+            <div class="stat-sub" id="splitPageMeta" style="color:#1e3a8a;">-</div>
+          </div>
+        </div>
+
+        <div class="card" id="site-bazli-split-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <strong>Tüm Siteler — Sayfa Bazlı Eğitim / Test Kırılımı</strong>
+            <input id="siteSplitFilter" type="search" placeholder="Site ara..." style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;min-width:210px;">
+          </div>
+          <div style="overflow:auto; max-height:520px;">
+            <table class="tbl" id="siteSplitTable">
+              <thead>
+                <tr>
+                  <th>Site</th>
+                  <th>Layout</th>
+                  <th>Eğitim</th>
+                  <th>Test</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      
+<!-- OOF_INLINE_SECTION -->
+<div class="card" id="oof-inline-card" style="margin-top:16px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+    <div>
+      <strong>Overfitting-Siz Doğrulama (LOLO / LOSO)</strong>
+      <div class="muted" style="font-size:12px;">0 LLM ile şablon-dışı (Leave-One-Layout-Out) ve site-dışı (Leave-One-Site-Out) ölçüm sonuçları</div>
+    </div>
+    <span id="oofSureBadge" class="pill" style="font-size:12px;">Yükleniyor...</span>
+  </div>
+  <div id="oofCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;"></div>
+  <details style="margin-top:12px;">
+    <summary style="cursor:pointer;font-size:13px;color:#1d4ed8;">Site Bazlı LOLO Tablosunu Aç</summary>
+    <div style="overflow-x:auto;margin-top:8px;">
+      <table class="tbl" id="oofLoloTable">
+        <thead>
+          <tr>
+            <th>Site</th>
+            <th>Layout</th>
+            <th>Test Sayfa</th>
+            <th>P</th>
+            <th>R</th>
+            <th>F1</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+</div>
+
+<script>
+(async function loadOofInline() {
+  const grid = document.getElementById("oofCardsGrid");
+  const badge = document.getElementById("oofSureBadge");
+  const tbody = document.querySelector("#oofLoloTable tbody");
+  if (!grid || !tbody) return;
+  try {
+    const res = await fetch("/api/overfitting-olcum");
+    const data = await res.json();
+    if (!data.ok || !data.veri) {
+      if (badge) badge.textContent = "Veri yok";
+      return;
+    }
+    const v = data.veri;
+    if (badge) badge.textContent = v.sure_sn ? `Süre: ${v.sure_sn} sn` : "Hazır";
+
+    const items = [
+      { baslik: "Leave-One-Layout-Out (LOLO)", alt: "Site içi, görülmemiş şablon", g: v.leave_one_layout_out?.genel },
+      { baslik: "Leave-One-Site-Out (LOSO)", alt: "Hiç görülmemiş site", g: v.leave_one_site_out?.genel },
+    ];
+    grid.innerHTML = items.map(it => {
+      const g = it.g || {};
+      return `
+        <div style="border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#f8fafc;">
+          <div style="font-weight:600;font-size:14px;color:#0f172a;">${it.baslik}</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:8px;">${it.alt}</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:#1e293b;">
+            <span><b>F1:</b> ${g.f1 ?? "-"}</span>
+            <span><b>P:</b> ${g.precision ?? "-"}</span>
+            <span><b>R:</b> ${g.recall ?? "-"}</span>
+            <span><b>TP/FP/FN:</b> ${g.tp ?? 0}/${g.fp ?? 0}/${g.fn ?? 0}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const siteler = v.leave_one_layout_out?.siteler || {};
+    const rows = Object.entries(siteler)
+      .sort((a, b) => (a[1].f1 ?? 0) - (b[1].f1 ?? 0))
+      .map(([site, s]) => `
+        <tr>
+          <td>${site}</td>
+          <td>${s.layout_sayisi ?? "-"}</td>
+          <td>${s.test_sayfa ?? "-"}</td>
+          <td>${s.precision ?? "-"}</td>
+          <td>${s.recall ?? "-"}</td>
+          <td><b>${s.f1 ?? "-"}</b></td>
+        </tr>
+      `).join("");
+    tbody.innerHTML = rows || `<tr><td colspan="6" class="muted">Kayıt yok</td></tr>`;
+  } catch (e) {
+    if (badge) badge.textContent = "Hata";
+    console.error("OOF inline yukleme hatasi:", e);
+  }
+})();
+</script>
+
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let allRules = [];
+
+    function switchTab(tabId, label) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      const activeBtn = document.querySelector(`.nav button[data-tab="${tabId}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+      document.getElementById('crumbTitle').textContent = label || tabId;
+    }
+
+    document.querySelectorAll('.nav button').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab, btn.dataset.label));
+    });
+
+    function fmtPct(v) {
+      if (v === null || v === undefined || isNaN(v)) return '—';
+      const num = Number(v);
+      return (num <= 1 ? (num * 100) : num).toFixed(1) + '%';
+    }
+
+    function avgF1(list) {
+      const vals = list.map(x => x.test_f1).filter(v => v !== null && v !== undefined && !isNaN(v)).map(Number);
+      if (!vals.length) return null;
+      return vals.reduce((a, b) => a + b, 0) / vals.length;
+    }
+
+    async function loadData() {
+      const [ozetRes, siteRes] = await Promise.all([
+        fetch('/api/rulelab/ozet'),
+        fetch('/api/rulelab/siteler')
+      ]);
+      allRules = await ozetRes.json();
+      const siteler = await siteRes.json();
+
+      // Geliştirme vs. Test ayrımı
+      const devList = allRules.filter(r => {
+        const k = (r.kume || '').toLowerCase();
+        return k.includes('geliş') || k.includes('dev') || k.includes('kurgusal');
+      });
+      const testList = allRules.filter(r => {
+        const k = (r.kume || '').toLowerCase();
+        return k.includes('test') || k.includes('görülm') || r.grup === 'test';
+      });
+      const finalTest = testList.length ? testList : allRules.filter(r => !devList.includes(r) && r.grup !== 'ogrenilen');
+      const ogrenilen = allRules.filter(x => x.grup === 'ogrenilen');
+
+      // Ana Sayfa KPI'ları
+      document.getElementById('statKural').textContent = allRules.length;
+      document.getElementById('statSite').textContent = siteler.length;
+      document.getElementById('statTestF1').textContent = fmtPct(avgF1(finalTest));
+      document.getElementById('statOgrenilen').textContent = ogrenilen.length;
+
+      // Ana Sayfa tablosu
+      document.getElementById('genelTablo').innerHTML = allRules.map(r => {
+        const f1Val = r.test_f1;
+        let pill = '<span class="pill pill-blue">Öğrenildi</span>';
+        if (f1Val !== null && f1Val !== undefined) {
+          const pct = Number(f1Val) <= 1 ? Number(f1Val) * 100 : Number(f1Val);
+          if (pct >= 85) pill = '<span class="pill pill-ok">Başarılı</span>';
+          else if (pct >= 60) pill = '<span class="pill pill-warn">Şüpheli</span>';
+          else pill = '<span class="pill pill-bad">Onarım</span>';
+        }
+        return `<tr>
+          <td><strong>${r.site}</strong></td>
+          <td>${r.kume || '-'}</td>
+          <td>${r.test_sayfa ?? '-'}</td>
+          <td>${fmtPct(r.test_f1)}</td>
+          <td>${pill}</td>
+        </tr>`;
+      }).join('');
+
+      // Site seçici (layout seçimi YOK)
+      const sel = document.getElementById('siteSelect');
+      sel.innerHTML = '<option value="">Otomatik tespit et (HTML\'den oku)</option>' +
+        siteler.map(s => `<option value="${s.site}">${s.site}</option>`).join('');
+
+      // Geliştirme vs. Test KPI ve tabloları
+      ({textContent:'',innerHTML:''}).textContent = fmtPct(avgF1(devList));
+      ({textContent:'',innerHTML:''}).textContent = `${devList.length} kural • ${devList.reduce((a, b) => a + (Number(b.test_sayfa) || 0), 0)} sayfa`;
+      ({textContent:'',innerHTML:''}).textContent = fmtPct(avgF1(finalTest));
+      ({textContent:'',innerHTML:''}).textContent = `${finalTest.length} kural • ${finalTest.reduce((a, b) => a + (Number(b.test_sayfa) || 0), 0)} sayfa`;
+
+      const rowFn = r => `<tr>
+        <td><strong>${r.site}</strong></td>
+        <td>${r.test_sayfa ?? '-'}</td>
+        <td>${fmtPct(r.test_precision)}</td>
+        <td>${fmtPct(r.test_recall)}</td>
+        <td><strong>${fmtPct(r.test_f1)}</strong></td>
+      </tr>`;
+      ({textContent:'',innerHTML:''}).innerHTML = devList.map(rowFn).join('') || '<tr><td colspan="5">Kayıt yok</td></tr>';
+      ({textContent:'',innerHTML:''}).innerHTML = finalTest.map(rowFn).join('') || '<tr><td colspan="5">Kayıt yok</td></tr>';
+    }
+
+    async function runOtomatikCikar() {
+      const fileInput = document.getElementById('htmlFileInput');
+      const durumEl = document.getElementById('otomatikDurum');
+      const sonucEl = document.getElementById('otomatikSonuc');
+      const tabloEl = document.getElementById('otomatikTablo');
+
+      if (!fileInput.files.length) {
+        durumEl.innerHTML = '<div class="alert alert-warn">Lütfen önce bir HTML dosyası seçin.</div>';
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append('html_dosya', fileInput.files[0]);
+      fd.append('site', '');
+
+      durumEl.innerHTML = '<div class="alert alert-info">Site tespit ediliyor ve en uygun kural seçiliyor...</div>';
+      const res = await fetch('/api/rulelab/otomatik-cikar', { method: 'POST', body: fd });
+      const data = await res.json();
+
+      if (data.durum === 'basarili') {
+        document.getElementById('siteSelect').value = data.tespit_edilen_site || '';
+        durumEl.innerHTML = `<div class="alert alert-ok">Otomatik seçildi: <strong>${data.tespit_edilen_site}</strong> • <code>${data.otomatik_layout}</code> • ${data.kaynak}</div>`;
+        sonucEl.textContent = JSON.stringify(data.veri, null, 2);
+        const rows = Object.entries(data.veri || {}).map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${typeof v === 'object' ? JSON.stringify(v) : (v ?? '—')}</td></tr>`).join('');
+        tabloEl.innerHTML = rows || '<tr><td colspan="2">Alan bulunamadı.</td></tr>';
+      } else if (data.durum === 'yeni_site') {
+        durumEl.innerHTML = `<div class="alert alert-warn">${data.mesaj}</div>`;
+        sonucEl.textContent = JSON.stringify(data, null, 2);
+        tabloEl.innerHTML = '<tr><td colspan="2">Kayıtlı kural bulunamadı.</td></tr>';
+      } else {
+        durumEl.innerHTML = `<div class="alert alert-bad">${data.hata || 'Bir hata oluştu.'}</div>`;
+      }
+    }
+
+    async function saveYeniKural() {
+      const durumEl = document.getElementById('ogrenDurum');
+      const fd = new FormData();
+      fd.append('site', document.getElementById('yeniSiteInput').value.trim());
+      fd.append('kural_json', document.getElementById('yeniKuralJson').value);
+      const fi = document.getElementById('yeniHtmlInput');
+      if (fi.files.length) fd.append('html_dosya', fi.files[0]);
+
+      const res = await fetch('/api/rulelab/kural-kaydet', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (data.durum === 'kaydedildi') {
+        durumEl.innerHTML = `<div class="alert alert-ok"><strong>${data.site}</strong> için kural kaydedildi (${data.dosya}). Ana Sayfa ve Otomatik Çıkarım listesine eklendi!</div>`;
+        await loadData();
+      } else {
+        durumEl.innerHTML = `<div class="alert alert-bad">${data.hata || 'Kaydedilemedi.'}</div>`;
+      }
+    }
+
+    async function learnFromHtml() {
+      const durumEl = document.getElementById('ogrenDurum');
+      const fi = document.getElementById('yeniHtmlInput');
+      if (!fi.files.length) {
+        durumEl.innerHTML = '<div class="alert alert-warn">Lütfen önce bir .html/.htm dosyası seçin.</div>';
+        return;
+      }
+      const fd = new FormData();
+      fd.append('html_dosya', fi.files[0]);
+      durumEl.innerHTML = '<div class="alert alert-info">LLM ile HTML analiz ediliyor ve kural çıkarılıyor...</div>';
+      try {
+        const res = await fetch('/api/ogren', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          durumEl.innerHTML = `<div class="alert alert-bad">${data.error || 'Kural öğrenilemedi.'}</div>`;
+          return;
+        }
+        const kuralObj = data.kural || data;
+        document.getElementById('yeniKuralJson').value = JSON.stringify(kuralObj, null, 2);
+        durumEl.innerHTML = `<div class="alert alert-ok">Gerçek kural başarıyla öğrenildi! Şimdi <strong>2) Siteyi Tespit Et ve Kuralı Kaydet</strong> butonuna basabilirsiniz.</div>`;
+      } catch (e) {
+        durumEl.innerHTML = `<div class="alert alert-bad">Hata: ${e.message}</div>`;
+      }
+    }
+
+    function copyText(id) {
+      navigator.clipboard.writeText(document.getElementById(id).textContent);
+    }
+
+    loadData();
+  </script>
+
+<script>
+(async function loadUnifiedSiteSplit() {
+  const tbody = document.querySelector("#siteSplitTable tbody");
+  const filterEl = document.querySelector("#siteSplitFilter");
+  const f1El = document.querySelector("#splitWeightedF1");
+  const metaEl = document.querySelector("#splitPageMeta");
+  const countEl = document.querySelector("#splitSiteCount");
+  if (!tbody) return;
+
+  const fmtPct = (v) => {
+    const n = Number(v);
+    return (v === null || v === undefined || Number.isNaN(n)) ? "-" : `${(n * 100).toFixed(1)}%`;
+  };
+
+  let rows = [];
+  try {
+    const res = await fetch("/api/site-bazli-split", { cache: "no-store" });
+    const data = await res.json();
+    rows = Array.isArray(data.siteler) ? data.siteler : [];
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="7">API verisi alınamadı: ${err}</td></tr>`;
+    return;
+  }
+
+  const tot = rows.reduce((a, r) => {
+    a.tp += Number(r.tp || 0);
+    a.fp += Number(r.fp || 0);
+    a.fn += Number(r.fn || 0);
+    a.egitim += Number(r.egitim_sayfa || 0);
+    a.test += Number(r.test_sayfa || 0);
+    return a;
+  }, { tp: 0, fp: 0, fn: 0, egitim: 0, test: 0 });
+
+  const pSum = (tot.tp + tot.fp) > 0 ? tot.tp / (tot.tp + tot.fp) : null;
+  const rSum = (tot.tp + tot.fn) > 0 ? tot.tp / (tot.tp + tot.fn) : null;
+  const f1Sum = (pSum !== null && rSum !== null && (pSum + rSum) > 0)
+    ? (2 * pSum * rSum) / (pSum + rSum) : null;
+
+  if (countEl) countEl.textContent = String(rows.length);
+  if (f1El) f1El.textContent = fmtPct(f1Sum);
+  if (metaEl) metaEl.textContent = `${tot.test} test • ${tot.egitim} eğitim (0 LLM)`;
+
+  const renderRows = (q = "") => {
+    const needle = q.trim().toLowerCase();
+    const filtered = needle
+      ? rows.filter(r => String(r.site || "").toLowerCase().includes(needle))
+      : rows;
+
+    tbody.innerHTML = filtered.map(r => `
+      <tr>
+        <td><strong>${r.site || "-"}</strong></td>
+        <td>${r.layout_sayisi ?? "-"}</td>
+        <td>${r.egitim_sayfa ?? "-"}</td>
+        <td>${r.test_sayfa ?? "-"}</td>
+        <td>${fmtPct(r.precision)}</td>
+        <td>${fmtPct(r.recall)}</td>
+        <td>${fmtPct(r.f1)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="7">Eşleşen site bulunamadı.</td></tr>`;
+  };
+
+  renderRows("");
+  if (filterEl) {
+    filterEl.addEventListener("input", (e) => renderRows(e.target.value));
+  }
+})();
+
+// OOF_TABLE_SYNC_V1
+async function syncSiteTableWithOof() {
+  try {
+    const res = await fetch("/api/overfitting-olcum", { cache: "no-store" });
+    const data = await res.json();
+    if (!data || !data.ok || !data.veri) return;
+    const loloMap = (data.veri.leave_one_layout_out && data.veri.leave_one_layout_out.siteler) || {};
+    const losoMap = (data.veri.leave_one_site_out && data.veri.leave_one_site_out.siteler) || {};
+
+    const tables = document.querySelectorAll("table");
+    tables.forEach((tbl) => {
+      const rows = tbl.querySelectorAll("tbody tr");
+      rows.forEach((tr) => {
+        const cells = tr.querySelectorAll("td");
+        if (cells.length < 4) return;
+        const site = (cells[0].textContent || "").trim();
+        if (!site) return;
+        const lolo = loloMap[site];
+        const loso = losoMap[site];
+        if (!lolo && !loso) return;
+
+        const fmt = (obj) => (obj && typeof obj.f1 === "number")
+          ? (obj.f1 * 100).toFixed(1) + "%"
+          : "-";
+
+        // Son 3 sutunu (P / R / F1 veya eski split oranlari) LOLO / LOSO ile guncelle
+        const n = cells.length;
+        if (n >= 6) {
+          cells[n - 3].textContent = fmt(lolo);
+          cells[n - 2].textContent = fmt(loso);
+          const avg = ((lolo && typeof lolo.f1 === "number" ? lolo.f1 : 0) +
+                       (loso && typeof loso.f1 === "number" ? loso.f1 : 0)) /
+                      ((lolo && typeof lolo.f1 === "number" ? 1 : 0) +
+                       (loso && typeof loso.f1 === "number" ? 1 : 0) || 1);
+          cells[n - 1].textContent = (avg * 100).toFixed(1) + "%";
+        }
+      });
+    });
+
+    // Tablo basligini netlestir
+    document.querySelectorAll("h2, h3, .card-title, div").forEach((el) => {
+      if (el.children.length === 0 && el.textContent && el.textContent.includes("Sayfa Bazlı Eğitim / Test Kırılımı")) {
+        el.textContent = "Tüm Siteler — Overfitting-Siz Kırılımı (LOLO F1 / LOSO F1 / Ort.)";
+      }
+    });
+  } catch (e) {
+    console.warn("OOF tablo senkron hatasi:", e);
+  }
+}
+window.addEventListener("DOMContentLoaded", () => {
+  setTimeout(syncSiteTableWithOof, 400);
+  setTimeout(syncSiteTableWithOof, 1500);
+});
+
+</script>

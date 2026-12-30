@@ -20,13 +20,15 @@
       },
       "test_f1": null,
       "alanlar": {},
-      "farklar": []
+      "farklar": [],
+      "test_precision": null,
+      "test_recall": null
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-5",
-      "ornek_sayfa": 9,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 8,
       "denemeler": 1,
       "durum": "ok",
       "kural": {
@@ -39,15 +41,58 @@
         "images": "img.product-media__main-img",
         "rating": "a.product-rating__meta"
       },
-      "test_f1": null,
-      "alanlar": {},
-      "farklar": []
+      "test_f1": 1.0,
+      "alanlar": {
+        "title": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "breadcrumb": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "original_price": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "cart_price": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "campaigns": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "description": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "images": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "rating": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-7",
-      "ornek_sayfa": 6,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 5,
       "denemeler": 1,
       "durum": "ok",
       "kural": {
@@ -59,15 +104,53 @@
         "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
         "rating": "a.product-rating__meta"
       },
-      "test_f1": null,
-      "alanlar": {},
-      "farklar": []
+      "test_f1": 1.0,
+      "alanlar": {
+        "title": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "breadcrumb": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "price": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "description": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "images": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "availability": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "rating": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-8",
-      "ornek_sayfa": 12,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 11,
       "denemeler": 1,
       "durum": "ok",
       "kural": {
@@ -80,15 +163,58 @@
         "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
         "rating": "a.product-rating__meta"
       },
-      "test_f1": null,
-      "alanlar": {},
-      "farklar": []
+      "test_f1": 1.0,
+      "alanlar": {
+        "title": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "breadcrumb": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "original_price": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "cart_price": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "description": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "images": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "availability": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "rating": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-9",
-      "ornek_sayfa": 4,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 3,
       "denemeler": 1,
       "durum": "ok",
       "kural": {
@@ -100,15 +226,53 @@
         "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
         "rating": "a.product-rating__meta"
       },
-      "test_f1": null,
-      "alanlar": {},
-      "farklar": []
+      "test_f1": 1.0,
+      "alanlar": {
+        "title": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "breadcrumb": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "price": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "description": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "images": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "availability": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "rating": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-11",
-      "ornek_sayfa": 7,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 6,
       "denemeler": 1,
       "durum": "ok",
       "kural": {
@@ -119,15 +283,48 @@
         "images": "img.product-media__main-img",
         "rating": "a.product-rating__meta"
       },
-      "test_f1": null,
-      "alanlar": {},
-      "farklar": []
+      "test_f1": 1.0,
+      "alanlar": {
+        "title": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0
+        },
+        "breadcrumb": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0
+        },
+        "price": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0
+        },
+        "description": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0
+        },
+        "images": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "rating": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-12",
-      "ornek_sayfa": 11,
-      "test_sayfa": 0,
+      "ornek_sayfa": 1,
+      "test_sayfa": 10,
       "denemeler": 1,
       "durum": "ok",
       "kural": {
@@ -139,9 +336,68 @@
         "images": "img.product-media__main-img",
         "rating": "a.product-rating__meta"
       },
-      "test_f1": null,
-      "alanlar": {},
-      "farklar": []
+      "test_f1": 1.0,
+      "alanlar": {
+        "title": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "breadcrumb": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "original_price": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "cart_price": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "description": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "images": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "rating": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     }
-  ]
+  ],
+  "ozet_split": {
+    "site": "vestel.com.tr",
+    "layout_sayisi": 7,
+    "egitim_sayfa": 7,
+    "test_sayfa": 43,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0,
+    "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+  },
+  "ozet_siteler": {
+    "vestel.com.tr": {
+      "layout_sayisi": 7,
+      "egitim_sayfa": 7,
+      "test_sayfa": 43,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    }
+  }
 }

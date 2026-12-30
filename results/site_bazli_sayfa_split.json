@@ -1,0 +1,929 @@
+{
+  "ayakkabidunyasi.com.tr": {
+    "layout_sayisi": 2,
+    "egitim_sayfa": 2,
+    "test_sayfa": 48,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 32,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "bellona.com.tr": {
+    "layout_sayisi": 3,
+    "egitim_sayfa": 3,
+    "test_sayfa": 47,
+    "precision": 1.0,
+    "recall": 0.6909,
+    "f1": 0.8172,
+    "tp": 38,
+    "fp": 0,
+    "fn": 17,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 8,
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 39,
+        "precision": 1.0,
+        "recall": 0.6154,
+        "f1": 0.7619
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    ]
+  },
+  "boyner.com.tr": {
+    "layout_sayisi": 7,
+    "egitim_sayfa": 7,
+    "test_sayfa": 43,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 113,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 27,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "layout": "layout-5",
+        "egitim_sayfa": 1,
+        "test_sayfa": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "layout": "layout-6",
+        "egitim_sayfa": 1,
+        "test_sayfa": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "layout": "layout-7",
+        "egitim_sayfa": 1,
+        "test_sayfa": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "dr.com.tr": {
+    "layout_sayisi": 5,
+    "egitim_sayfa": 5,
+    "test_sayfa": 45,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 67,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 27,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-5",
+        "egitim_sayfa": 1,
+        "test_sayfa": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-6",
+        "egitim_sayfa": 1,
+        "test_sayfa": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-7",
+        "egitim_sayfa": 1,
+        "test_sayfa": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "englishhome.com": {
+    "layout_sayisi": 2,
+    "egitim_sayfa": 2,
+    "test_sayfa": 47,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 69,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 25,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 22,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "evidea.com": {
+    "layout_sayisi": 4,
+    "egitim_sayfa": 4,
+    "test_sayfa": 46,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 63,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 29,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 17,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "fakir.com.tr": {
+    "layout_sayisi": 15,
+    "egitim_sayfa": 15,
+    "test_sayfa": 35,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 42,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-10",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-11",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-12",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-13",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-14",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-15",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-16",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-17",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "layout": "layout-5",
+        "egitim_sayfa": 1,
+        "test_sayfa": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-6",
+        "egitim_sayfa": 1,
+        "test_sayfa": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-7",
+        "egitim_sayfa": 1,
+        "test_sayfa": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "layout": "layout-8",
+        "egitim_sayfa": 1,
+        "test_sayfa": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-9",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    ]
+  },
+  "hotic.com.tr": {
+    "layout_sayisi": 2,
+    "egitim_sayfa": 2,
+    "test_sayfa": 48,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 96,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 25,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 23,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "hummel.com.tr": {
+    "layout_sayisi": 3,
+    "egitim_sayfa": 3,
+    "test_sayfa": 47,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 88,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 34,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "istikbal.com.tr": {
+    "layout_sayisi": 2,
+    "egitim_sayfa": 2,
+    "test_sayfa": 48,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 92,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 46,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "kinetix.com.tr": {
+    "layout_sayisi": 4,
+    "egitim_sayfa": 4,
+    "test_sayfa": 46,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 94,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 24,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    ]
+  },
+  "kitapyurdu.com": {
+    "layout_sayisi": 3,
+    "egitim_sayfa": 3,
+    "test_sayfa": 47,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 51,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "madamecoco.com": {
+    "layout_sayisi": 1,
+    "egitim_sayfa": 1,
+    "test_sayfa": 49,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 147,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 49,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "mavi.com": {
+    "layout_sayisi": 5,
+    "egitim_sayfa": 5,
+    "test_sayfa": 45,
+    "precision": 1.0,
+    "recall": 0.939,
+    "f1": 0.9686,
+    "tp": 77,
+    "fp": 0,
+    "fn": 5,
+    "layoutlar": [
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-5",
+        "egitim_sayfa": 1,
+        "test_sayfa": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "layout": "layout-6",
+        "egitim_sayfa": 1,
+        "test_sayfa": 14,
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333
+      },
+      {
+        "layout": "layout-7",
+        "egitim_sayfa": 1,
+        "test_sayfa": 6,
+        "precision": 1.0,
+        "recall": 0.9444,
+        "f1": 0.9714
+      }
+    ]
+  },
+  "mediamarkt.com.tr": {
+    "layout_sayisi": 7,
+    "egitim_sayfa": 7,
+    "test_sayfa": 43,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 42,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-5",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-6",
+        "egitim_sayfa": 1,
+        "test_sayfa": 24,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-7",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-8",
+        "egitim_sayfa": 1,
+        "test_sayfa": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "pazarama.com": {
+    "layout_sayisi": 5,
+    "egitim_sayfa": 5,
+    "test_sayfa": 44,
+    "precision": 0.9609,
+    "recall": 0.9535,
+    "f1": 0.9572,
+    "tp": 123,
+    "fp": 5,
+    "fn": 6,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 33,
+        "precision": 0.949,
+        "recall": 0.9394,
+        "f1": 0.9442
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-5",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    ]
+  },
+  "tefal.com.tr": {
+    "layout_sayisi": 5,
+    "egitim_sayfa": 5,
+    "test_sayfa": 45,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 45,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-5",
+        "egitim_sayfa": 1,
+        "test_sayfa": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-6",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    ]
+  },
+  "vestel.com.tr": {
+    "layout_sayisi": 7,
+    "egitim_sayfa": 7,
+    "test_sayfa": 43,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 271,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-4",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "layout": "layout-5",
+        "egitim_sayfa": 1,
+        "test_sayfa": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-7",
+        "egitim_sayfa": 1,
+        "test_sayfa": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-8",
+        "egitim_sayfa": 1,
+        "test_sayfa": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-9",
+        "egitim_sayfa": 1,
+        "test_sayfa": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-11",
+        "egitim_sayfa": 1,
+        "test_sayfa": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-12",
+        "egitim_sayfa": 1,
+        "test_sayfa": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "yargici.com": {
+    "layout_sayisi": 3,
+    "egitim_sayfa": 3,
+    "test_sayfa": 47,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 94,
+    "fp": 0,
+    "fn": 0,
+    "layoutlar": [
+      {
+        "layout": "layout-1",
+        "egitim_sayfa": 1,
+        "test_sayfa": 44,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-2",
+        "egitim_sayfa": 1,
+        "test_sayfa": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "layout": "layout-3",
+        "egitim_sayfa": 1,
+        "test_sayfa": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    ]
+  }
+}

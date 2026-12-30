@@ -1,0 +1,51 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kampanya Tarayıcı</title><style>
+body{margin:0 auto;max-width:1100px;padding:24px;font:15px system-ui,sans-serif;background:#f6f7fb;color:#152033}
+h1{margin:0 0 4px}p{color:#5b677a;margin:0 0 16px}
+#alan{display:block;border:2px dashed #7b8fd6;border-radius:14px;background:#fff;padding:32px;text-align:center;cursor:pointer}
+#alan.ustte{background:#eaf0ff}.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:14px 0}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #c9d2e3;background:#fff;cursor:pointer}
+.tablo{overflow-x:auto;background:#fff;border-radius:12px}table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid #edf0f5;text-align:left;vertical-align:top}
+.tamam{color:#12803c}.kontrol{color:#b45f06}.yok{color:#c62828}
+</style></head><body>
+<h1>Kampanya Tarayıcı</h1>
+<p>Ürün sayfalarını bırakın; kural otomatik seçilir, gerçek indirimler sıralanır. <a href="/detay">Tek sayfa / teknik görünüm</a></p>
+<label id="alan">📂 HTML sayfalarını veya ZIP'i sürükleyin ya da tıklayın (en fazla 200 sayfa)
+<input id="girdi" type="file" multiple accept=".html,.htm,.zip" hidden></label>
+<div class="bar">
+<label><input type="checkbox" id="ogren"> Tanınmayan sayfalar için kural öğren (en fazla 3 yapay zekâ çağrısı)</label>
+<select id="filtre"><option value="">Tüm sayfalar</option><option value="indirim">Yalnız indirimli</option><option value="sorun">Kontrol gerektiren</option></select>
+<button id="indir" disabled>Excel için CSV indir</button></div>
+<p id="ozet"></p>
+<div class="tablo"><table><thead><tr><th>Ürün</th><th>Eski</th><th>Güncel</th><th>Sepette</th><th>İndirim</th><th>Kampanya</th><th>Durum</th></tr></thead><tbody id="govde"></tbody></table></div>
+<script>
+const $=id=>document.getElementById(id);let satirlar=[];
+const tl=v=>v==null?'—':v.toLocaleString('tr-TR',{minimumFractionDigits:2})+' TL';
+const gorunen=()=>satirlar.filter(s=>$('filtre').value==='indirim'?s.indirim>0:$('filtre').value==='sorun'?s.durum!=='tamam':true);
+function ciz(){
+  $('govde').replaceChildren(...gorunen().map(s=>{const tr=document.createElement('tr');
+    [s.urun||s.dosya,tl(s.eski),tl(s.guncel),tl(s.sepet),s.indirim?'%'+s.indirim:'—',s.kampanya||'—',
+     {tamam:'✓ Tamam',kontrol:'⚠ Kontrol et',yok:'✕ Okunamadı'}[s.durum]].forEach((v,i)=>{
+      const td=tr.insertCell();td.textContent=v;if(i===6){td.className=s.durum;td.title=s.kural+' '+s.uyari;}});return tr;}));
+}
+async function tara(dosyalar){
+  if(!dosyalar.length)return;const fd=new FormData();[...dosyalar].forEach(d=>fd.append('dosyalar',d));
+  fd.append('ogren',$('ogren').checked?'1':'0');$('ozet').textContent='Taranıyor…';
+  try{const r=await fetch('/api/toplu',{method:'POST',body:fd});const d=await r.json();
+    if(!r.ok)throw new Error(d.error);
+    satirlar=d.satirlar.sort((a,b)=>b.indirim-a.indirim);$('indir').disabled=false;
+    const say=f=>satirlar.filter(f).length;
+    $('ozet').textContent=`${satirlar.length} sayfa · ${say(s=>s.indirim>0)} indirimli · ${say(s=>s.durum!=='tamam')} kontrol gerekiyor · ${d.llm} yapay zekâ çağrısı · ${d.sure_ms} ms ${d.notlar.join(' ')}`;
+    ciz();
+  }catch(e){$('ozet').textContent='Hata: '+e.message;}
+}
+$('girdi').onchange=e=>{tara(e.target.files);};
+['dragover','dragleave','drop'].forEach(t=>$('alan').addEventListener(t,e=>{e.preventDefault();$('alan').classList.toggle('ustte',t==='dragover');if(t==='drop')tara(e.dataTransfer.files);}));
+$('filtre').onchange=ciz;
+$('indir').onclick=()=>{const k=['dosya','urun','eski','guncel','sepet','son','indirim','kampanya','durum','kural','uyari'];
+  const h=v=>{let s=typeof v==='number'?String(v).replace('.',','):String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+[k.join(';'),...gorunen().map(s=>k.map(x=>h(s[x])).join(';'))].join('\r\n')],{type:'text/csv'}));
+  a.download='kampanya_raporu.csv';a.click();};
+</script></body></html>

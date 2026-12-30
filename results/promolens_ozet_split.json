@@ -1,0 +1,154 @@
+{
+  "ayakkabidunyasi.com.tr": {
+    "layout_sayisi": 2,
+    "egitim_sayfa": 2,
+    "test_sayfa": 48,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "bellona.com.tr": {
+    "layout_sayisi": 3,
+    "egitim_sayfa": 3,
+    "test_sayfa": 47,
+    "test_precision": 1.0,
+    "test_recall": 0.6596,
+    "test_f1": 0.7911
+  },
+  "boyner.com.tr": {
+    "layout_sayisi": 7,
+    "egitim_sayfa": 7,
+    "test_sayfa": 43,
+    "test_precision": 0.8837,
+    "test_recall": 0.8837,
+    "test_f1": 0.8837
+  },
+  "dr.com.tr": {
+    "layout_sayisi": 5,
+    "egitim_sayfa": 5,
+    "test_sayfa": 45,
+    "test_precision": 0.9778,
+    "test_recall": 0.9778,
+    "test_f1": 0.9778
+  },
+  "englishhome.com": {
+    "layout_sayisi": 2,
+    "egitim_sayfa": 2,
+    "test_sayfa": 47,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "evidea.com": {
+    "layout_sayisi": 4,
+    "egitim_sayfa": 4,
+    "test_sayfa": 46,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "fakir.com.tr": {
+    "layout_sayisi": 15,
+    "egitim_sayfa": 15,
+    "test_sayfa": 35,
+    "test_precision": 0.6571,
+    "test_recall": 0.6571,
+    "test_f1": 0.6571
+  },
+  "hotic.com.tr": {
+    "layout_sayisi": 2,
+    "egitim_sayfa": 2,
+    "test_sayfa": 48,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "hummel.com.tr": {
+    "layout_sayisi": 3,
+    "egitim_sayfa": 3,
+    "test_sayfa": 47,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "istikbal.com.tr": {
+    "layout_sayisi": 2,
+    "egitim_sayfa": 2,
+    "test_sayfa": 48,
+    "test_precision": 0.9583,
+    "test_recall": 0.9583,
+    "test_f1": 0.9583
+  },
+  "kinetix.com.tr": {
+    "layout_sayisi": 4,
+    "egitim_sayfa": 4,
+    "test_sayfa": 46,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "kitapyurdu.com": {
+    "layout_sayisi": 3,
+    "egitim_sayfa": 3,
+    "test_sayfa": 47,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "madamecoco.com": {
+    "layout_sayisi": 1,
+    "egitim_sayfa": 1,
+    "test_sayfa": 49,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "mavi.com": {
+    "layout_sayisi": 5,
+    "egitim_sayfa": 5,
+    "test_sayfa": 45,
+    "test_precision": 0.9778,
+    "test_recall": 0.8815,
+    "test_f1": 0.9221
+  },
+  "mediamarkt.com.tr": {
+    "layout_sayisi": 7,
+    "egitim_sayfa": 7,
+    "test_sayfa": 43,
+    "test_precision": 0.9767,
+    "test_recall": 0.9767,
+    "test_f1": 0.9767
+  },
+  "pazarama.com": {
+    "layout_sayisi": 5,
+    "egitim_sayfa": 5,
+    "test_sayfa": 44,
+    "test_precision": 0.939,
+    "test_recall": 0.9318,
+    "test_f1": 0.9354
+  },
+  "tefal.com.tr": {
+    "layout_sayisi": 5,
+    "egitim_sayfa": 5,
+    "test_sayfa": 45,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "vestel.com.tr": {
+    "layout_sayisi": 7,
+    "egitim_sayfa": 7,
+    "test_sayfa": 43,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  },
+  "yargici.com": {
+    "layout_sayisi": 3,
+    "egitim_sayfa": 3,
+    "test_sayfa": 47,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1": 1.0
+  }
+}

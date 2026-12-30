@@ -29,7 +29,7 @@ def istatistik():
     return dict(_SAYAC)
 
 
-def _istek(url, govde=None, baslik=None, deneme=4):
+def _istek(url, govde=None, baslik=None, deneme=2):
     veri = json.dumps(govde).encode('utf-8') if govde is not None else None
     h = {'Content-Type': 'application/json'}
     h.update(baslik or {})
@@ -38,7 +38,7 @@ def _istek(url, govde=None, baslik=None, deneme=4):
         req = urllib.request.Request(url, data=veri, headers=h,
                                      method='POST' if veri is not None else 'GET')
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read().decode('utf-8'))
         except urllib.error.HTTPError as e:
             govde_metni = e.read().decode('utf-8', 'replace')[:300]
@@ -78,7 +78,7 @@ def _gemini_model_sec():
     if 'gemini' in _MODEL_ONBELLEK:
         return _MODEL_ONBELLEK['gemini']
     adlar = gemini_modelleri()
-    tercih = ['gemini-2.0-flash', 'gemini-flash-latest', 'gemini-2.0-flash']
+    tercih = ['gemini-3.5-flash-lite', 'gemini-2.0-flash', 'gemini-flash-latest']
     secim = next((t for t in tercih if t in adlar), None)
     if not secim:
         flash = [a for a in adlar if 'flash' in a and 'lite' not in a and 'image' not in a]

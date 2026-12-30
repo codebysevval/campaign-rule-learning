@@ -5,8 +5,8 @@
     {
       "site": "madamecoco.com",
       "layout": "layout-1",
-      "ornek_sayfa": 3,
-      "test_sayfa": 47,
+      "ornek_sayfa": 1,
+      "test_sayfa": 49,
       "denemeler": [
         {
           "deneme": 1,
@@ -36,31 +36,24 @@
       "test_f1": 1.0,
       "alanlar": {
         "urun_adi": {
-          "n": 47,
-          "dogru": 47,
-          "destek": 47,
-          "tp": 47,
+          "tp": 49,
           "fp": 0,
           "fn": 0
         },
         "eski_fiyat": {
-          "n": 47,
-          "dogru": 47,
-          "destek": 47,
-          "tp": 47,
+          "tp": 49,
           "fp": 0,
           "fn": 0
         },
         "sepette_indirim.nihai_fiyat": {
-          "n": 47,
-          "dogru": 47,
-          "destek": 47,
-          "tp": 47,
+          "tp": 49,
           "fp": 0,
           "fn": 0
         }
       },
-      "farklar": []
+      "farklar": [],
+      "test_precision": 1.0,
+      "test_recall": 1.0
     }
   ],
   "llm": {
@@ -70,5 +63,16 @@
     "cikis_token": 157,
     "hata": 0
   },
-  "uyari": "Ornek sayfalar ogrenmede kullanildi; test_f1 yalniz kalan sayfalari olcer. Tek kosu."
+  "uyari": "Ornek sayfalar ogrenmede kullanildi; test_f1 yalniz kalan sayfalari olcer. Tek kosu.",
+  "ozet_siteler": {
+    "madamecoco.com": {
+      "layout_sayisi": 1,
+      "egitim_sayfa": 1,
+      "test_sayfa": 49,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1": 1.0,
+      "olcum_tipi": "secici_tabanli_eslesme_0_llm"
+    }
+  }
 }
