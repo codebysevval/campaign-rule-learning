@@ -3,7 +3,11 @@
     {
       "site": "vestel.com.tr",
       "layout": "layout-4",
-      "kurallar": {
+      "ornek_sayfa": 1,
+      "test_sayfa": 0,
+      "denemeler": 1,
+      "durum": "ok",
+      "kural": {
         "title": "h1.product-title__text",
         "breadcrumb": "nav.product-breadcrumb",
         "original_price": "span.product-price__current",
@@ -14,23 +18,18 @@
         "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
         "rating": "a.product-rating__meta"
       },
-      "seciciler": {
-        "title": "h1.product-title__text",
-        "breadcrumb": "nav.product-breadcrumb",
-        "original_price": "span.product-price__current",
-        "cart_price": "div.product-price__row",
-        "campaigns": "span.product-campaigns__card-title",
-        "description": "ul.product-highlights",
-        "images": "img.product-media__main-img",
-        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
-        "rating": "a.product-rating__meta"
-      },
-      "test_f1": null
+      "test_f1": null,
+      "alanlar": {},
+      "farklar": []
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-5",
-      "kurallar": {
+      "ornek_sayfa": 9,
+      "test_sayfa": 0,
+      "denemeler": 1,
+      "durum": "ok",
+      "kural": {
         "title": "h1.product-title__text",
         "breadcrumb": "nav.product-breadcrumb",
         "original_price": "span.product-price__current",
@@ -40,22 +39,18 @@
         "images": "img.product-media__main-img",
         "rating": "a.product-rating__meta"
       },
-      "seciciler": {
-        "title": "h1.product-title__text",
-        "breadcrumb": "nav.product-breadcrumb",
-        "original_price": "span.product-price__current",
-        "cart_price": "div.product-price__row",
-        "campaigns": "span.product-campaigns__card-title",
-        "description": "ul.product-highlights",
-        "images": "img.product-media__main-img",
-        "rating": "a.product-rating__meta"
-      },
-      "test_f1": null
+      "test_f1": null,
+      "alanlar": {},
+      "farklar": []
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-7",
-      "kurallar": {
+      "ornek_sayfa": 6,
+      "test_sayfa": 0,
+      "denemeler": 1,
+      "durum": "ok",
+      "kural": {
         "title": "h1.product-title__text",
         "breadcrumb": "nav.product-breadcrumb",
         "price": "span.product-price__current",
@@ -64,21 +59,18 @@
         "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
         "rating": "a.product-rating__meta"
       },
-      "seciciler": {
-        "title": "h1.product-title__text",
-        "breadcrumb": "nav.product-breadcrumb",
-        "price": "span.product-price__current",
-        "description": "ul.product-highlights",
-        "images": "img.product-media__main-img",
-        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
-        "rating": "a.product-rating__meta"
-      },
-      "test_f1": null
+      "test_f1": null,
+      "alanlar": {},
+      "farklar": []
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-8",
-      "kurallar": {
+      "ornek_sayfa": 12,
+      "test_sayfa": 0,
+      "denemeler": 1,
+      "durum": "ok",
+      "kural": {
         "title": "h1.product-title__text",
         "breadcrumb": "nav.product-breadcrumb",
         "original_price": "span.product-price__current",
@@ -88,22 +80,18 @@
         "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
         "rating": "a.product-rating__meta"
       },
-      "seciciler": {
-        "title": "h1.product-title__text",
-        "breadcrumb": "nav.product-breadcrumb",
-        "original_price": "span.product-price__current",
-        "cart_price": "div.product-price__row",
-        "description": "ul.product-highlights",
-        "images": "img.product-media__main-img",
-        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
-        "rating": "a.product-rating__meta"
-      },
-      "test_f1": null
+      "test_f1": null,
+      "alanlar": {},
+      "farklar": []
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-9",
-      "kurallar": {
+      "ornek_sayfa": 4,
+      "test_sayfa": 0,
+      "denemeler": 1,
+      "durum": "ok",
+      "kural": {
         "title": "h1.product-title__text",
         "breadcrumb": "nav.product-breadcrumb",
         "price": "span.product-price__current",
@@ -112,21 +100,18 @@
         "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
         "rating": "a.product-rating__meta"
       },
-      "seciciler": {
-        "title": "h1.product-title__text",
-        "breadcrumb": "nav.product-breadcrumb",
-        "price": "span.product-price__current",
-        "description": "ul.product-highlights",
-        "images": "img.product-media__main-img",
-        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
-        "rating": "a.product-rating__meta"
-      },
-      "test_f1": null
+      "test_f1": null,
+      "alanlar": {},
+      "farklar": []
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-11",
-      "kurallar": {
+      "ornek_sayfa": 7,
+      "test_sayfa": 0,
+      "denemeler": 1,
+      "durum": "ok",
+      "kural": {
         "title": "h1.product-title__text",
         "breadcrumb": "nav.product-breadcrumb",
         "price": "span.product-price__current",
@@ -134,20 +119,18 @@
         "images": "img.product-media__main-img",
         "rating": "a.product-rating__meta"
       },
-      "seciciler": {
-        "title": "h1.product-title__text",
-        "breadcrumb": "nav.product-breadcrumb",
-        "price": "span.product-price__current",
-        "description": "ul.product-highlights",
-        "images": "img.product-media__main-img",
-        "rating": "a.product-rating__meta"
-      },
-      "test_f1": null
+      "test_f1": null,
+      "alanlar": {},
+      "farklar": []
     },
     {
       "site": "vestel.com.tr",
       "layout": "layout-12",
-      "kurallar": {
+      "ornek_sayfa": 11,
+      "test_sayfa": 0,
+      "denemeler": 1,
+      "durum": "ok",
+      "kural": {
         "title": "h1.product-title__text",
         "breadcrumb": "nav.product-breadcrumb",
         "original_price": "span.product-price__current",
@@ -156,16 +139,9 @@
         "images": "img.product-media__main-img",
         "rating": "a.product-rating__meta"
       },
-      "seciciler": {
-        "title": "h1.product-title__text",
-        "breadcrumb": "nav.product-breadcrumb",
-        "original_price": "span.product-price__current",
-        "cart_price": "div.product-price__row",
-        "description": "ul.product-highlights",
-        "images": "img.product-media__main-img",
-        "rating": "a.product-rating__meta"
-      },
-      "test_f1": null
+      "test_f1": null,
+      "alanlar": {},
+      "farklar": []
     }
   ]
 }
