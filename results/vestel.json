@@ -1,0 +1,171 @@
+{
+  "layoutlar": [
+    {
+      "site": "vestel.com.tr",
+      "layout": "layout-4",
+      "kurallar": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "original_price": "span.product-price__current",
+        "cart_price": "div.product-price__row",
+        "campaigns": "span.product-campaigns__card-title",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
+        "rating": "a.product-rating__meta"
+      },
+      "seciciler": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "original_price": "span.product-price__current",
+        "cart_price": "div.product-price__row",
+        "campaigns": "span.product-campaigns__card-title",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
+        "rating": "a.product-rating__meta"
+      },
+      "test_f1": null
+    },
+    {
+      "site": "vestel.com.tr",
+      "layout": "layout-5",
+      "kurallar": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "original_price": "span.product-price__current",
+        "cart_price": "div.product-price__row",
+        "campaigns": "span.product-campaigns__card-title",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "rating": "a.product-rating__meta"
+      },
+      "seciciler": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "original_price": "span.product-price__current",
+        "cart_price": "div.product-price__row",
+        "campaigns": "span.product-campaigns__card-title",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "rating": "a.product-rating__meta"
+      },
+      "test_f1": null
+    },
+    {
+      "site": "vestel.com.tr",
+      "layout": "layout-7",
+      "kurallar": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "price": "span.product-price__current",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
+        "rating": "a.product-rating__meta"
+      },
+      "seciciler": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "price": "span.product-price__current",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
+        "rating": "a.product-rating__meta"
+      },
+      "test_f1": null
+    },
+    {
+      "site": "vestel.com.tr",
+      "layout": "layout-8",
+      "kurallar": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "original_price": "span.product-price__current",
+        "cart_price": "div.product-price__row",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
+        "rating": "a.product-rating__meta"
+      },
+      "seciciler": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "original_price": "span.product-price__current",
+        "cart_price": "div.product-price__row",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
+        "rating": "a.product-rating__meta"
+      },
+      "test_f1": null
+    },
+    {
+      "site": "vestel.com.tr",
+      "layout": "layout-9",
+      "kurallar": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "price": "span.product-price__current",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
+        "rating": "a.product-rating__meta"
+      },
+      "seciciler": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "price": "span.product-price__current",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "availability": "a.pdp-cta.pdp-cta--stock.js-stock-reminder",
+        "rating": "a.product-rating__meta"
+      },
+      "test_f1": null
+    },
+    {
+      "site": "vestel.com.tr",
+      "layout": "layout-11",
+      "kurallar": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "price": "span.product-price__current",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "rating": "a.product-rating__meta"
+      },
+      "seciciler": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "price": "span.product-price__current",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "rating": "a.product-rating__meta"
+      },
+      "test_f1": null
+    },
+    {
+      "site": "vestel.com.tr",
+      "layout": "layout-12",
+      "kurallar": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "original_price": "span.product-price__current",
+        "cart_price": "div.product-price__row",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "rating": "a.product-rating__meta"
+      },
+      "seciciler": {
+        "title": "h1.product-title__text",
+        "breadcrumb": "nav.product-breadcrumb",
+        "original_price": "span.product-price__current",
+        "cart_price": "div.product-price__row",
+        "description": "ul.product-highlights",
+        "images": "img.product-media__main-img",
+        "rating": "a.product-rating__meta"
+      },
+      "test_f1": null
+    }
+  ]
+}

@@ -29,6 +29,7 @@ SONUC_DOSYALARI = [
     ("Geliştirme (1 site)", "dev", KOK / "results" / "dev_madamecoco.json"),
     ("Geliştirme (3 site)", "dev", KOK / "results" / "dev_diger_3_site.json"),
     ("Test (14 site)", "test", KOK / "results" / "test_14_site.json"),
+    ("Vestel (1 site)", "test", KOK / "results" / "vestel.json"),
 ]
 
 ALAN_ETIKETLERI = {
