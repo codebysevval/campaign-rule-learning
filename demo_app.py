@@ -19,6 +19,19 @@ import secim as S  # noqa: E402
 import toplu_olcum as TO  # noqa: E402
 
 app = Flask(__name__)
+
+import os
+from db_auth import (
+    init_auth_db, create_user, verify_user,
+    upsert_user_rule, list_user_rules, login_required_api
+)
+if not getattr(app, "secret_key", None):
+    app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret-degistirin")
+try:
+    init_auth_db()
+except Exception as _db_err:
+    print("DB init uyarisi:", _db_err)
+
 app.json.sort_keys = False  # alanlar ALAN_ETIKETLERI sirasiyla gorunsun
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024  # toplu yukleme siniri
 SAYFA_SINIRI, DOSYA_SINIRI = 200, 5 * 1024 * 1024
@@ -1121,7 +1134,15 @@ def api_rulelab_otomatik_cikar():
 
 
 @app.route("/api/rulelab/kural-kaydet", methods=["POST"])
+@login_required_api
 def api_rulelab_kural_kaydet():
+    _uid = session["user_id"]
+    _body = request.get_json(silent=True) or request.form
+    _site = (_body.get("site") or _body.get("site_id") or "").strip().lower()
+    _rule = _body.get("kural") or _body.get("kural_json") or {}
+    if _site:
+        upsert_user_rule(_uid, _site, _rule if isinstance(_rule, dict) else {"raw": _rule})
+
     yuklenen = request.files.get("html_dosya")
     site = request.form.get("site", "").strip()
     kural_json = request.form.get("kural_json", "").strip()
@@ -1361,3 +1382,39 @@ def api_rulelab_otomatik_cikar_toplu():
         "hatali": len(items) - ok_count,
         "sonuclar": results,
     })
+
+
+@app.route("/api/auth/register", methods=["POST"])
+def api_auth_register():
+    body = request.get_json(silent=True) or request.form
+    username = (body.get("username") or "").strip()
+    password = body.get("password") or ""
+    if len(username) < 3 or len(password) < 4:
+        return jsonify({"ok": False, "error": "Kullanici adi en az 3, sifre en az 4 karakter olmali."}), 400
+    try:
+        create_user(username, password)
+    except Exception:
+        return jsonify({"ok": False, "error": "Bu kullanici adi zaten kayitli."}), 409
+    return jsonify({"ok": True, "username": username.lower()})
+
+@app.route("/api/auth/login", methods=["POST"])
+def api_auth_login():
+    body = request.get_json(silent=True) or request.form
+    user = verify_user(body.get("username") or "", body.get("password") or "")
+    if not user:
+        return jsonify({"ok": False, "error": "Kullanici adi veya sifre hatali."}), 401
+    session["user_id"] = user["id"]
+    session["username"] = user["username"]
+    return jsonify({"ok": True, "user": user})
+
+@app.route("/api/auth/logout", methods=["POST"])
+def api_auth_logout():
+    session.clear()
+    return jsonify({"ok": True})
+
+@app.route("/api/auth/me", methods=["GET"])
+def api_auth_me():
+    uid = session.get("user_id")
+    if not uid:
+        return jsonify({"authenticated": False, "user": None})
+    return jsonify({"authenticated": True, "user": {"id": uid, "username": session.get("username")}})

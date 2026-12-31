@@ -15,3 +15,7 @@ prompts/
 
 data/webrulebench_html/
 data/ogrenilen_kurallar.json
+promolens.db
+*.bak
+*.bak_*
+demo_app_yedek.py
