@@ -256,7 +256,7 @@
       .brand p { display: none; }
       .nav { flex-direction: row; flex: none; overflow-x: auto; padding: 8px 10px; gap: 6px; -webkit-overflow-scrolling: touch; }
       .nav button { width: auto; white-space: nowrap; flex-shrink: 0; padding: 9px 12px; }
-      .sidebar-footer { display: none; }
+      .sidebar-footer { display:flex;}
       .main { margin-left: 0; width: 100%; }
       .topbar { padding: 10px 14px; flex-wrap: wrap; gap: 8px; position: static; }
       .badge { font-size: 11px; }
@@ -289,22 +289,14 @@
 
   <main class="main">
     <header class="topbar">
+  <div id="topbarProfileArea" style="margin-left:auto;display:flex;align-items:center;gap:8px;"></div>
       <div class="breadcrumb">PromoLens &gt; <strong id="crumbTitle">Ana Sayfa</strong></div>
       <div class="badge">Sistem çalışıyor • 0 LLM çıkarım hazır</div>
     </header>
 
     <div class="content">
 
-<div id="authBar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 12px 0;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
-  <span id="authStatus" style="font-weight:600;color:#0f172a;">Misafir (Sadece kayitli siteler)</span>
-  <input id="authUsername" type="text" placeholder="Kullanici adi" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;" />
-  <input id="authPassword" type="password" placeholder="Sifre" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;" />
-  <button type="button" class="btn" id="btnAuthLogin">Giris Yap</button>
-  <button type="button" class="btn" id="btnAuthRegister">Kayit Ol</button>
-  <button type="button" class="btn" id="btnAuthLogout" style="display:none;">Cikis</button>
-</div>
-
-      <!-- 1. ANA SAYFA (İLK AÇILIŞ) -->
+<!-- 1. ANA SAYFA (İLK AÇILIŞ) -->
       <section id="tab-ana" class="tab-pane active">
         <div class="card hero">
           <div>
