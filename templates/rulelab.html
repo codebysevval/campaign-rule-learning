@@ -1,4 +1,4 @@
-
+﻿
 ﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -247,7 +247,27 @@
       .grid-4, .flow { grid-template-columns: repeat(2, 1fr); }
       .grid-2 { grid-template-columns: 1fr; }
     }
-  </style>
+  
+    /* Mobil: sabit sol menü yerine üstte yatay kaydırılabilir menü */
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { position: static; width: 100%; min-width: 0; flex-direction: column; }
+      .brand { padding: 14px 16px 10px; }
+      .brand p { display: none; }
+      .nav { flex-direction: row; flex: none; overflow-x: auto; padding: 8px 10px; gap: 6px; -webkit-overflow-scrolling: touch; }
+      .nav button { width: auto; white-space: nowrap; flex-shrink: 0; padding: 9px 12px; }
+      .sidebar-footer { display: none; }
+      .main { margin-left: 0; width: 100%; }
+      .topbar { padding: 10px 14px; flex-wrap: wrap; gap: 8px; position: static; }
+      .badge { font-size: 11px; }
+      .content { padding: 14px; }
+      .grid-4, .flow { grid-template-columns: 1fr; }
+      .hero-actions, .hero-actions .btn { width: 100%; }
+      .field { min-width: 0; flex-basis: 100%; }
+      input[type="search"] { min-width: 0 !important; width: 100%; }
+      .card { overflow-x: auto; }
+      table { min-width: 520px; }
+    }  </style>
 </head>
 <body>
   <aside class="sidebar">
