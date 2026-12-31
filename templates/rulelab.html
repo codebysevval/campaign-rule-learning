@@ -267,7 +267,13 @@
       input[type="search"] { min-width: 0 !important; width: 100%; }
       .card { overflow-x: auto; }
       table { min-width: 520px; }
-    }  </style>
+    }
+    .sidebar-footer { padding: 12px 8px; border-top: 1px solid #1e293b; }
+    .modal { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+    .modal[hidden] { display: none; }
+    .modal .card { width: 100%; max-width: 360px; }
+    .modal input { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font: inherit; }
+  </style>
 </head>
 <body>
   <aside class="sidebar">
@@ -282,16 +288,17 @@
       <button data-tab="karsilastir" data-label="Geliştirme vs. Test">Geliştirme vs. Test</button>
     </nav>
     <div class="sidebar-footer">
-  <button type="button" class="btn" id="sidebarAuthBtn" style="width:100%;">Giri? / Kay?t</button>
-      PromoLens • Sabit menü aktif
+      <button type="button" class="btn" id="sidebarAuthBtn" style="width:100%;" onclick="openAuth()">Giriş / Kayıt</button>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-  <div id="topbarProfileArea" style="margin-left:auto;display:flex;align-items:center;gap:8px;"></div>
-      <div class="breadcrumb">PromoLens &gt; <strong id="crumbTitle">Ana Sayfa</strong></div>
-      <div class="badge">Sistem çalışıyor • 0 LLM çıkarım hazır</div>
+  <div class="breadcrumb">PromoLens &gt; <strong id="crumbTitle">Ana Sayfa</strong></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="badge">Sistem çalışıyor • 0 LLM çıkarım hazır</div>
+        <div id="topbarProfileArea" style="display:flex;align-items:center;gap:8px;"></div>
+      </div>
     </header>
 
     <div class="content">
@@ -359,8 +366,7 @@
 
       <!-- 2. OTOMATİK ÇIKARIM (0 LLM, LAYOUT SEÇİMİ YOK) -->
       <section id="tab-otomatik" class="tab-pane">
-        <h2 class="page-title">Site Bazlı Sayfa Ayrımı (Eğitim / Test)</h2>
-        <p class="page-sub">19 sitenin tamamında aynı site içinde sayfa bazlı ayrım: her layout için 1 eğitim, kalan sayfalar test (0 LLM).</p>
+        <h2 class="page-title" style="margin-bottom:16px;">Otomatik Çıkarım (0 LLM)</h2>
 
         <div class="card" style="margin-bottom:16px;">
           <div class="form-row">
@@ -373,11 +379,18 @@
             <div class="field">
               <label>Ürün Sayfası HTML Dosyası</label>
               <input type="file" id="htmlFileInput" accept=".html,.htm,.zip" multiple />
-            <small id="htmlFileInfo" style="display:block;margin-top:4px;color:#64748b;">Birden fazla .html veya tek .zip secebilirsiniz.</small>
+            <small id="htmlFileInfo" style="display:block;margin-top:4px;color:#64748b;">Birden fazla .html veya tek .zip seçebilirsiniz (aynı siteden).</small>
             </div>
             <button class="btn" onclick="runOtomatikCikar()">Çıkarım Yap (0 LLM)</button>
           </div>
           <div id="otomatikDurum"></div>
+        </div>
+
+        <div class="card" id="dosyaKarti" style="margin-bottom:16px;" hidden>
+          <strong style="display:block; margin-bottom:10px;">Dosya Sonuçları (ayrıntı için satırdaki Göster'e basın)</strong>
+          <div style="max-height:320px; overflow:auto;">
+            <table><thead><tr><th>Dosya</th><th>Site</th><th>Durum</th><th></th></tr></thead><tbody id="dosyaTablo"></tbody></table>
+          </div>
         </div>
 
         <div class="grid-2">
@@ -401,7 +414,7 @@
       <!-- 3. YENİ SİTEDEN KURAL ÖĞREN & KAYDET -->
       <section id="tab-ogren" class="tab-pane">
         <h2 class="page-title">Yeni Siteden Kural Öğren</h2>
-        <p class="page-sub">HTML dosyasını yüklediğinizde site adı otomatik tespit edilir. Kaydedilen kural bir sonraki sefer 0 LLM ile doğrudan kullanılır ve Ana Sayfa tablosuna eklenir.</p>
+        <p class="page-sub">HTML dosyasını yüklediğinizde site adı otomatik tespit edilir. Kaydettiğiniz kural yalnızca size görünür ve sonraki çıkarımlarda 0 LLM ile kullanılır (giriş gerekir).</p>
 
         <div class="card">
           <div class="form-row">
@@ -432,8 +445,7 @@
       <!-- 4. GELİŞTİRME VS. TEST BAŞARIMI -->
             <!-- 4. SITE BAZLI SAYFA AYRIMI (AYNI SITE ICI EGITIM / TEST) -->
       <section id="tab-karsilastir" class="tab-pane">
-        <h2 class="page-title">Site Bazlı Sayfa Ayrımı (Eğitim / Test)</h2>
-        <p class="page-sub">19 sitenin tamamında aynı site içinde sayfa bazlı ayrım: her layout için 1 eğitim, kalan sayfalar test (0 LLM).</p>
+        <h2 class="page-title" style="margin-bottom:16px;">Site Bazlı Sayfa Ayrımı (Eğitim / Test)</h2>
 
         <div class="grid-2" style="margin-bottom:14px;">
           <div class="card">
@@ -562,8 +574,78 @@
     </div>
   </main>
 
+  <div class="modal" id="authModal" hidden onclick="if(event.target===this)closeAuth()">
+    <form class="card" onsubmit="event.preventDefault(); submitAuth('login')">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+        <strong>Giriş / Kayıt</strong>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeAuth()">Kapat</button>
+      </div>
+      <input id="authUser" placeholder="Kullanıcı adı (en az 3 karakter)" autocomplete="username" required />
+      <input id="authPass" type="password" placeholder="Şifre (en az 4 karakter)" autocomplete="current-password" required />
+      <div id="authDurum"></div>
+      <div style="display:flex;gap:10px;">
+        <button type="submit" class="btn">Giriş Yap</button>
+        <button type="button" class="btn btn-secondary" onclick="submitAuth('register')">Kayıt Ol</button>
+      </div>
+    </form>
+  </div>
+
   <script>
     let allRules = [];
+    let dosyaSonuclari = [];
+
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    // Sunucu JSON yerine hata sayfasi donse de arayuz takili kalmaz
+    async function api(url, opts) {
+      const res = await fetch(url, opts);
+      let data;
+      try { data = await res.json(); }
+      catch { throw new Error(`Sunucu hatası (HTTP ${res.status})`); }
+      return { res, data };
+    }
+
+    function openAuth() {
+      document.getElementById('authDurum').innerHTML = '';
+      document.getElementById('authModal').hidden = false;
+      document.getElementById('authUser').focus();
+    }
+    function closeAuth() { document.getElementById('authModal').hidden = true; }
+
+    async function submitAuth(mode) {
+      const durum = document.getElementById('authDurum');
+      const body = JSON.stringify({
+        username: document.getElementById('authUser').value,
+        password: document.getElementById('authPass').value
+      });
+      const opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body };
+      try {
+        let { data } = await api(`/api/auth/${mode}`, opts);
+        if (data.ok && mode === 'register') ({ data } = await api('/api/auth/login', opts));
+        if (!data.ok) throw new Error(data.error || 'İşlem başarısız.');
+        document.getElementById('authPass').value = '';
+        closeAuth();
+        await refreshUser();
+      } catch (e) {
+        durum.innerHTML = `<div class="alert alert-bad">${esc(e.message)}</div>`;
+      }
+    }
+
+    async function logout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      location.reload();
+    }
+
+    async function refreshUser() {
+      const { data } = await api('/api/auth/me');
+      const area = document.getElementById('topbarProfileArea');
+      const user = data.authenticated ? data.user : null;
+      document.getElementById('sidebarAuthBtn').parentElement.style.display = user ? 'none' : '';
+      area.innerHTML = user
+        ? `<span class="pill pill-blue" style="font-size:12.5px;">👤 ${esc(user.username)}</span><button class="btn btn-secondary btn-sm" onclick="logout()">Çıkış</button>`
+        : '';
+      await loadData();
+    }
 
     function switchTab(tabId, label) {
       document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
@@ -596,7 +678,7 @@
         fetch('/api/rulelab/siteler')
       ]);
       allRules = await ozetRes.json();
-      const siteler = await siteRes.json();
+      const siteler = (await siteRes.json()).items || [];
 
       // Geliştirme vs. Test ayrımı
       const devList = allRules.filter(r => {
@@ -627,8 +709,8 @@
           else pill = '<span class="pill pill-bad">Onarım</span>';
         }
         return `<tr>
-          <td><strong>${r.site}</strong></td>
-          <td>${r.kume || '-'}</td>
+          <td><strong>${esc(r.site)}</strong></td>
+          <td>${esc(r.kume || '-')}</td>
           <td>${r.test_sayfa ?? '-'}</td>
           <td>${fmtPct(r.test_f1)}</td>
           <td>${pill}</td>
@@ -638,7 +720,7 @@
       // Site seçici (layout seçimi YOK)
       const sel = document.getElementById('siteSelect');
       sel.innerHTML = '<option value="">Otomatik tespit et (HTML\'den oku)</option>' +
-        siteler.map(s => `<option value="${s.site}">${s.site}</option>`).join('');
+        siteler.map(s => `<option value="${esc(s.site)}">${esc(s.label)}</option>`).join('');
 
       // Geliştirme vs. Test KPI ve tabloları
       ({textContent:'',innerHTML:''}).textContent = fmtPct(avgF1(devList));
@@ -647,7 +729,7 @@
       ({textContent:'',innerHTML:''}).textContent = `${finalTest.length} kural • ${finalTest.reduce((a, b) => a + (Number(b.test_sayfa) || 0), 0)} sayfa`;
 
       const rowFn = r => `<tr>
-        <td><strong>${r.site}</strong></td>
+        <td><strong>${esc(r.site)}</strong></td>
         <td>${r.test_sayfa ?? '-'}</td>
         <td>${fmtPct(r.test_precision)}</td>
         <td>${fmtPct(r.test_recall)}</td>
@@ -657,37 +739,51 @@
       ({textContent:'',innerHTML:''}).innerHTML = finalTest.map(rowFn).join('') || '<tr><td colspan="5">Kayıt yok</td></tr>';
     }
 
+    function gosterSonuc(i) {
+      const s = dosyaSonuclari[i];
+      document.getElementById('otomatikSonuc').textContent = JSON.stringify(s.veri ?? { hata: s.hata }, null, 2);
+      document.getElementById('otomatikTablo').innerHTML = Object.entries(s.veri || {}).map(([k, v]) =>
+        `<tr><td><strong>${esc(k)}</strong></td><td>${esc(v !== null && typeof v === 'object' ? JSON.stringify(v) : (v ?? '—'))}</td></tr>`
+      ).join('') || `<tr><td colspan="2">${esc(s.hata || 'Alan bulunamadı.')}</td></tr>`;
+    }
+
     async function runOtomatikCikar() {
       const fileInput = document.getElementById('htmlFileInput');
       const durumEl = document.getElementById('otomatikDurum');
-      const sonucEl = document.getElementById('otomatikSonuc');
-      const tabloEl = document.getElementById('otomatikTablo');
-
       if (!fileInput.files.length) {
         durumEl.innerHTML = '<div class="alert alert-warn">Lütfen önce bir HTML dosyası seçin.</div>';
         return;
       }
 
       const fd = new FormData();
-      fd.append('html_dosya', fileInput.files[0]);
-      fd.append('site', '');
+      for (const f of fileInput.files) fd.append('files', f);
+      fd.append('site', document.getElementById('siteSelect').value);
 
+      // Onceki calistirmanin sonucu ekranda kalmasin
+      dosyaSonuclari = [];
+      document.getElementById('dosyaKarti').hidden = true;
+      document.getElementById('otomatikSonuc').textContent = '';
+      document.getElementById('otomatikTablo').innerHTML = '';
       durumEl.innerHTML = '<div class="alert alert-info">Site tespit ediliyor ve en uygun kural seçiliyor...</div>';
-      const res = await fetch('/api/rulelab/otomatik-cikar', { method: 'POST', body: fd });
-      const data = await res.json();
 
-      if (data.durum === 'basarili') {
-        document.getElementById('siteSelect').value = data.tespit_edilen_site || '';
-        durumEl.innerHTML = `<div class="alert alert-ok">Otomatik seçildi: <strong>${data.tespit_edilen_site}</strong> • <code>${data.otomatik_layout}</code> • ${data.kaynak}</div>`;
-        sonucEl.textContent = JSON.stringify(data.veri, null, 2);
-        const rows = Object.entries(data.veri || {}).map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${typeof v === 'object' ? JSON.stringify(v) : (v ?? '—')}</td></tr>`).join('');
-        tabloEl.innerHTML = rows || '<tr><td colspan="2">Alan bulunamadı.</td></tr>';
-      } else if (data.durum === 'yeni_site') {
-        durumEl.innerHTML = `<div class="alert alert-warn">${data.mesaj}</div>`;
-        sonucEl.textContent = JSON.stringify(data, null, 2);
-        tabloEl.innerHTML = '<tr><td colspan="2">Kayıtlı kural bulunamadı.</td></tr>';
-      } else {
-        durumEl.innerHTML = `<div class="alert alert-bad">${data.hata || 'Bir hata oluştu.'}</div>`;
+      try {
+        const { data } = await api('/api/rulelab/otomatik-cikar-toplu', { method: 'POST', body: fd });
+        if (!data.ok) throw new Error(data.error || 'Bir hata oluştu.');
+        dosyaSonuclari = data.sonuclar;
+        const tur = data.basarili === data.toplam ? 'ok' : 'warn';
+        durumEl.innerHTML = `<div class="alert alert-${tur}">${data.toplam} dosyanın ${data.basarili} tanesi işlendi (0 LLM).</div>`;
+        document.getElementById('dosyaTablo').innerHTML = dosyaSonuclari.map((s, i) =>
+          `<tr><td>${esc(s.dosya)}</td><td>${esc(s.site || '-')}</td>
+           <td>${s.durum === 'ok' ? `<span class="pill pill-ok">${esc(s.kaynak)}</span>` : `<span class="pill pill-bad">${esc(s.hata)}</span>`}</td>
+           <td><button class="btn btn-secondary btn-sm" onclick="gosterSonuc(${i})">Göster</button></td></tr>`
+        ).join('');
+        document.getElementById('dosyaKarti').hidden = false;
+        gosterSonuc(0);
+        if (data.toplam > 1) {
+          document.getElementById('otomatikSonuc').textContent = JSON.stringify(dosyaSonuclari, null, 2);
+        }
+      } catch (e) {
+        durumEl.innerHTML = `<div class="alert alert-bad">${esc(e.message)}</div>`;
       }
     }
 
@@ -699,13 +795,15 @@
       const fi = document.getElementById('yeniHtmlInput');
       if (fi.files.length) fd.append('html_dosya', fi.files[0]);
 
-      const res = await fetch('/api/rulelab/kural-kaydet', { method: 'POST', body: fd });
-      const data = await res.json();
+      let res, data;
+      try { ({ res, data } = await api('/api/rulelab/kural-kaydet', { method: 'POST', body: fd })); }
+      catch (e) { durumEl.innerHTML = `<div class="alert alert-bad">${esc(e.message)}</div>`; return; }
+      if (res.status === 401) openAuth();
       if (data.durum === 'kaydedildi') {
-        durumEl.innerHTML = `<div class="alert alert-ok"><strong>${data.site}</strong> için kural kaydedildi (${data.dosya}). Ana Sayfa ve Otomatik Çıkarım listesine eklendi!</div>`;
+        durumEl.innerHTML = `<div class="alert alert-ok"><strong>${esc(data.site)}</strong> için kural kaydedildi. Yalnızca sizin listenize eklendi.</div>`;
         await loadData();
       } else {
-        durumEl.innerHTML = `<div class="alert alert-bad">${data.hata || 'Kaydedilemedi.'}</div>`;
+        durumEl.innerHTML = `<div class="alert alert-bad">${esc(data.hata || data.error || 'Kaydedilemedi.')}</div>`;
       }
     }
 
@@ -718,6 +816,7 @@
       }
       const fd = new FormData();
       fd.append('html_dosya', fi.files[0]);
+      fd.append('gecici', '1');
       durumEl.innerHTML = '<div class="alert alert-info">LLM ile HTML analiz ediliyor ve kural çıkarılıyor...</div>';
       try {
         const res = await fetch('/api/ogren', { method: 'POST', body: fd });
@@ -738,7 +837,7 @@
       navigator.clipboard.writeText(document.getElementById(id).textContent);
     }
 
-    loadData();
+    refreshUser();
   </script>
 
 <script>

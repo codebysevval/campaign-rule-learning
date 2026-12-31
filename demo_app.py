@@ -6,7 +6,7 @@ import time
 import zipfile
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, render_template_string, request
+from flask import Flask, jsonify, render_template, render_template_string, request, session
 
 KOK = Path(__file__).resolve().parent
 sys.path.insert(0, str(KOK / "src"))
@@ -962,7 +962,9 @@ def api_ogren():
 
     site_adi = Path(yuklenen.filename).stem[:24]
     anahtar = f"{site_adi} | canli-{int(time.time())}"
-    if all(sonuc.get(a) for a in S.ZORUNLU):
+    if request.form.get("gecici"):
+        pass  # RuleLab: kural yalnizca "Kaydet" ile, kullaniciya ozel saklanir
+    elif all(sonuc.get(a) for a in S.ZORUNLU):
         kural_kaydet(anahtar, S.site_bul(C.corba(html)) or site_adi, kural)
     else:
         KURALLAR[anahtar] = {"site": site_adi, "layout": "canli", "kume": "Canlı (kaydedilmedi)",
@@ -994,211 +996,161 @@ def rulelab_sayfa():
 
 
 
-import urllib.parse
+def _global_kurallar():
+    """Herkesin gordugu kayitli kurallar (canli/ogrenilen olanlar haric)."""
+    return {a: b for a, b in KURALLAR.items() if b.get("grup") in ("dev", "test", "ornek")}
 
-def _html_site_adi_bul(html: str, varsayilan: str = "yeni-site") -> str:
-    """HTML içindeki canonical, og:url veya linklerden site domainini otomatik bulur."""
-    desenler = [
-        r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)["\']',
-        r'<meta[^>]+property=["\']og:url["\'][^>]+content=["\']([^"\']+)["\']',
-        r'https?://(?:www\.)?([a-zA-Z0-9-]+\.[a-zA-Z.]{2,})',
-    ]
-    for d in desenler:
-        m = re.search(d, html, re.IGNORECASE)
-        if m:
-            deger = m.group(1).strip()
-            if deger.startswith("http"):
-                host = urllib.parse.urlparse(deger).netloc.lower()
-                if host.startswith("www."):
-                    host = host[4:]
-                if host:
-                    return host
-            else:
-                return deger.lower()
-    return varsayilan
+
+def _alanlar(kural):
+    """Kurali {alan: {secici, ...}} bicimine getirir; gecersizse bos sozluk."""
+    if isinstance(kural, dict) and "raw" in kural:  # eski kayit bicimi
+        kural = kural["raw"]
+    if isinstance(kural, str):
+        try:
+            kural = json.loads(kural)
+        except ValueError:
+            return {}
+    if isinstance(kural, dict) and "alanlar" in kural:
+        kural = kural["alanlar"]
+    if not isinstance(kural, dict):
+        return {}
+    out = {}
+    for alan, spec in kural.items():
+        if isinstance(spec, str):  # WebRuleBench bicimi (ornek: vestel.json): {"price": "secici"}
+            alan, spec = C.ALAN_ESLE.get(alan, alan if alan in ALAN_ETIKETLERI else None), {"secici": spec}
+        if alan and isinstance(spec, dict) and spec.get("secici"):
+            out[alan] = spec
+    return out
+
+
+def _kullanici_kurallari():
+    """Yalnizca giris yapan kullanicinin kendi kurallari."""
+    uid = session.get("user_id")
+    if not uid:
+        return {}
+    try:
+        kayitlar = list_user_rules(uid)
+    except Exception as exc:
+        print("Ozel kurallar okunamadi:", exc)
+        return {}
+    return {site: alanlar for site, k in kayitlar.items() if (alanlar := _alanlar(k))}
+
+
+def _site_tespit(html: str) -> str:
+    """Once canonical/og:url; yoksa sayfada en cok gecen kayitli alan adi."""
+    try:
+        site = S.site_bul(C.corba(html))
+    except Exception:
+        site = None
+    if site:
+        return site.lower()
+    kucuk = html.lower()
+    bilinen = {b["site"].lower() for b in _global_kurallar().values()} | set(_kullanici_kurallari())
+    sayilar = {s: kucuk.count(s) for s in bilinen if "." in s}
+    en_cok = max(sayilar, key=sayilar.get, default="")
+    return en_cok if sayilar.get(en_cok) else ""
+
+
+def _cikar(site, html, ozel):
+    """(veri, layout, kaynak) veya None. Kullanicinin kendi kurali onceliklidir.
+
+    Sitenin birden cok layout kurali varsa bu sayfada en cok alan bulan secilir
+    (esitlikte test F1'i yuksek olan).
+    """
+    if site in ozel:
+        adaylar, kaynak = [(ozel[site], "ozel", 0)], "size özel kural (0 LLM)"
+    else:
+        adaylar = [(_alanlar(b["kural"]), b.get("layout", "-"), b.get("test_f1") or 0)
+                   for b in _global_kurallar().values() if b["site"].lower() == site]
+        kaynak = "kayıtlı kural (0 LLM)"
+    if not adaylar:
+        return None
+    soup = C.corba(html)
+    sonuclar = [(S.uygula(soup, kural), layout, f1) for kural, layout, f1 in adaylar]
+    veri, layout, _ = max(sonuclar, key=lambda x: (sum(v not in (None, "") for v in x[0].values()),
+                                              x[0].get("guncel_fiyat") is not None, x[2]))
+    return sirala(veri), layout, kaynak
 
 
 @app.route("/api/rulelab/ozet")
 def api_rulelab_ozet():
-    cikti = []
-    for anahtar, bilgi in KURALLAR.items():
-        cikti.append({
-            "anahtar": anahtar,
-            "site": bilgi["site"],
-            "layout": bilgi.get("layout", "ogrenilen"),
-            "kume": bilgi.get("kume", "??renilen (Kullan?c?)"),
-            "grup": bilgi.get("grup", "ogrenilen"),
-            "test_f1": bilgi.get("test_f1"),
-            "test_precision": bilgi.get("test_precision"),
-            "test_recall": bilgi.get("test_recall"),
-            "test_sayfa": bilgi.get("test_sayfa"),
-            "kural": bilgi["kural"],
-        })
-    if OGRENILEN.exists():
-        try:
-            ozel = json.loads(OGRENILEN.read_text(encoding="utf-8"))
-            if isinstance(ozel, dict):
-                for site_adi, veri in ozel.items():
-                    cikti.append({
-                        "anahtar": f"{site_adi} | ogrenilen",
-                        "site": site_adi,
-                        "layout": "otomatik-v1",
-                        "kume": "Öğrenilen (Kullanıcı)",
-                        "grup": "ogrenilen",
-                        "test_f1": None,
-                        "test_precision": None,
-                        "test_recall": None,
-                        "test_sayfa": 1,
-                        "kural": veri.get("kural", veri),
-                    })
-        except Exception:
-            pass
+    alanlar = ("site", "layout", "kume", "grup", "test_f1", "test_precision",
+               "test_recall", "test_sayfa", "kural")
+    cikti = [{"anahtar": a, **{x: b.get(x) for x in alanlar}} for a, b in _global_kurallar().items()]
+    for site, kural in _kullanici_kurallari().items():
+        cikti.append({"anahtar": f"{site} | ozel", "site": site, "layout": "ozel",
+                      "kume": "Öğrenilen (size özel)", "grup": "ogrenilen", "test_f1": None,
+                      "test_precision": None, "test_recall": None, "test_sayfa": 1, "kural": kural})
     return jsonify(cikti)
 
 
 @app.route("/api/rulelab/siteler")
 def api_rulelab_siteler():
-    global_kurallar = kurallari_yukle() if "kurallari_yukle" in globals() else {}
-    global_siteler = sorted(global_kurallar.keys()) if isinstance(global_kurallar, dict) else []
+    kayitli = sorted({b["site"] for b in _global_kurallar().values()})
+    ozel = sorted(_kullanici_kurallari())
+    items = [{"site": s, "scope": "global", "label": s} for s in kayitli if s not in ozel]
+    items += [{"site": s, "scope": "private", "label": f"{s} (size özel)"} for s in ozel]
+    return jsonify({"ok": True, "items": items})
 
-    user_id = session.get("user_id")
-    ozel_kurallar = {}
-    if user_id:
-        try:
-            ozel_kurallar = list_user_rules(user_id)
-        except Exception as exc:
-            print("Ozel kurallar okunamadi:", exc)
 
-    ozel_siteler = [
-        s for s in sorted(ozel_kurallar.keys())
-        if s not in global_kurallar
-    ]
-
-    items = [{"site": s, "scope": "global", "label": s} for s in global_siteler] + [
-        {"site": s, "scope": "private", "label": f"{s} (Ozel)"} for s in ozel_siteler
-    ]
-
-    return jsonify({
-        "ok": True,
-        "authenticated": bool(user_id),
-        "user": {"id": user_id, "username": session.get("username")} if user_id else None,
-        "siteler": [x["site"] for x in items],
-        "items": items,
-    })
-
-@app.route("/api/rulelab/otomatik-cikar", methods=["POST"])
-
-def _user_can_access_site(site: str) -> bool:
-    if not site:
-        return True
-    global_kurallar = kurallari_yukle() if "kurallari_yukle" in globals() else {}
-    if isinstance(global_kurallar, dict) and site in global_kurallar:
-        return True
-    uid = session.get("user_id")
-    if not uid:
-        return False
+@app.route("/api/rulelab/otomatik-cikar-toplu", methods=["POST"])
+def api_rulelab_otomatik_cikar_toplu():
+    """Bir veya cok .html/.zip; hepsi ayni siteden olmali. LLM cagrisi yok."""
     try:
-        return site in list_user_rules(uid)
-    except Exception:
-        return False
+        sayfalar = sayfalari_oku(request.files.getlist("files"))
+    except (ValueError, zipfile.BadZipFile) as exc:
+        return jsonify({"ok": False, "error": f"Dosya okunamadı: {exc}"}), 400
+    sayfalar = [(ad, html) for ad, html in sayfalar if "__MACOSX" not in ad]
+    if not sayfalar:
+        return jsonify({"ok": False, "error": "En az bir .html/.htm veya .zip dosyası yükleyin."}), 400
 
-@app.route("/api/rulelab/otomatik-cikar", methods=["POST"])
-def api_rulelab_otomatik_cikar():
-    site = request.form.get("site", "").strip()
-    yuklenen = request.files.get("html_dosya")
-    html_icerik = ""
-    if yuklenen and yuklenen.filename:
-        html_icerik = yuklenen.read().decode("utf-8", errors="ignore")
-        if not site:
-            site = _html_site_adi_bul(html_icerik, varsayilan="bilinmeyen-site")
-    else:
-        return jsonify({"hata": "Lütfen bir HTML dosyası yükleyin."}), 400
+    secili = (request.form.get("site") or "").strip().lower()
+    tespitler = [_site_tespit(html) for _, html in sayfalar]
+    bulunan = sorted({t for t in tespitler if t} | ({secili} if secili else set()))
+    if len(bulunan) > 1:
+        return jsonify({"ok": False, "error": "Tüm dosyalar aynı siteden olmalı. Bulunan siteler: "
+                        + ", ".join(bulunan)}), 400
 
-    adaylar = [
-        (anahtar, bilgi) for anahtar, bilgi in KURALLAR.items()
-        if bilgi["site"].lower() == site.lower()
-    ]
-    if adaylar:
-        en_iyi_anahtar, en_iyi_bilgi = max(
-            adaylar, key=lambda kv: kv[1].get("test_f1") if kv[1].get("test_f1") is not None else -1
-        )
+    ozel = _kullanici_kurallari()
+    sonuclar = []
+    for (ad, html), tespit in zip(sayfalar, tespitler):
+        site = secili or tespit
+        satir = {"dosya": ad, "site": site, "durum": "hata", "veri": None}
         try:
-            sonuc = sirala(C.uygula({"alanlar": en_iyi_bilgi["kural"]}, html_icerik))
-        except Exception as e:
-            sonuc = {"hata": str(e)}
-        return jsonify({
-            "durum": "basarili",
-            "tespit_edilen_site": site,
-            "otomatik_layout": en_iyi_bilgi.get("layout", "ogrenilen"),
-            "kaynak": "kayıtlı kural (0 LLM)",
-            "veri": sonuc,
-            "kural": en_iyi_bilgi["kural"],
-        })
+            secim = _cikar(site, html, ozel) if site else None
+            if not site:
+                satir["hata"] = "Site tespit edilemedi; listeden site seçin."
+            elif not secim:
+                satir["hata"] = f"'{site}' için kayıtlı kural yok."
+            else:
+                veri, layout, kaynak = secim
+                satir.update(veri=veri, layout=layout, kaynak=kaynak)
+                if any(v not in (None, "") for v in veri.values()):
+                    satir["durum"] = "ok"
+                else:
+                    satir["hata"] = "Kural bu sayfada hiçbir alan bulamadı."
+        except Exception as exc:
+            satir["hata"] = str(exc)
+        sonuclar.append(satir)
 
-    if OGRENILEN.exists():
-        ozel = json.loads(OGRENILEN.read_text(encoding="utf-8"))
-        if site in ozel:
-            try:
-                sonuc = C.uygula(html_icerik, ozel[site].get("kural", {}))
-            except Exception as e:
-                sonuc = {"hata": str(e)}
-            return jsonify({
-                "durum": "basarili",
-                "tespit_edilen_site": site,
-                "otomatik_layout": "ogrenilen-v1",
-                "kaynak": "öğrenilen kural (0 LLM)",
-                "veri": sonuc,
-                "kural": ozel[site].get("kural", {}),
-            })
-
-    return jsonify({
-        "durum": "yeni_site",
-        "tespit_edilen_site": site,
-        "mesaj": f"'{site}' için henüz kayıtlı bir kural yok. 'Yeni Siteden Kural Öğren' sekmesini kullanabilirsiniz."
-    })
+    basarili = sum(x["durum"] == "ok" for x in sonuclar)
+    return jsonify({"ok": True, "toplam": len(sonuclar), "basarili": basarili, "sonuclar": sonuclar})
 
 
 @app.route("/api/rulelab/kural-kaydet", methods=["POST"])
 @login_required_api
 def api_rulelab_kural_kaydet():
-    _uid = session["user_id"]
-    _body = request.get_json(silent=True) or request.form
-    _site = (_body.get("site") or _body.get("site_id") or "").strip().lower()
-    _rule = _body.get("kural") or _body.get("kural_json") or {}
-    if _site:
-        upsert_user_rule(_uid, _site, _rule if isinstance(_rule, dict) else {"raw": _rule})
-
+    site = (request.form.get("site") or "").strip().lower()
     yuklenen = request.files.get("html_dosya")
-    site = request.form.get("site", "").strip()
-    kural_json = request.form.get("kural_json", "").strip()
-
-    if yuklenen and yuklenen.filename and not site:
-        html_icerik = yuklenen.read().decode("utf-8", errors="ignore")
-        site = _html_site_adi_bul(html_icerik, varsayilan=Path(yuklenen.filename).stem)
-
+    if not site and yuklenen and yuklenen.filename:
+        site = _site_tespit(yuklenen.read().decode("utf-8", errors="ignore"))
     if not site:
-        return jsonify({"hata": "Site adı tespit edilemedi."}), 400
-
-    try:
-        kural_obj = json.loads(kural_json) if kural_json else {}
-    except Exception:
-        return jsonify({"hata": "Geçersiz kural JSON formatı."}), 400
-
-    OGRENILEN.parent.mkdir(parents=True, exist_ok=True)
-    mevcut = {}
-    if OGRENILEN.exists():
-        try:
-            mevcut = json.loads(OGRENILEN.read_text(encoding="utf-8"))
-        except Exception:
-            mevcut = {}
-
-    mevcut[site] = {
-        "site": site,
-        "eklenme_zamani": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "kural": kural_obj,
-    }
-    OGRENILEN.write_text(json.dumps(mevcut, ensure_ascii=False, indent=2), encoding="utf-8")
-    return jsonify({"durum": "kaydedildi", "site": site, "dosya": str(OGRENILEN)})
+        return jsonify({"hata": "Site adı tespit edilemedi; site adını yazın."}), 400
+    kural = _alanlar(request.form.get("kural_json", ""))
+    if not kural:
+        return jsonify({"hata": "Geçersiz kural JSON: en az bir alanda 'secici' olmalı."}), 400
+    upsert_user_rule(session["user_id"], site, kural)
+    return jsonify({"durum": "kaydedildi", "site": site})
 
 
 
@@ -1326,100 +1278,17 @@ def api_toplu_llm_cikarim():
     })
 
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))
-    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
-    print(f"Yüklenen layout sayısı: {len(KURALLAR)}")
-    app.run(host="0.0.0.0", port=port, debug=debug)
-
-
-
-
-
-
-
-
-
-@app.route("/api/rulelab/otomatik-cikar-toplu", methods=["POST"])
-def api_rulelab_otomatik_cikar_toplu():
-    import io, zipfile
-    from flask import request, jsonify
-
-    site_id = (request.form.get("site_id") or "").strip()
-    files = request.files.getlist("files")
-    if not files or all(not f.filename for f in files):
-        return jsonify({"ok": False, "error": "En az bir HTML veya ZIP dosyasi yukleyin."}), 400
-
-    items = []
-    for f in files:
-        name = f.filename or "isimsiz.html"
-        low = name.lower()
-        if low.endswith(".zip"):
-            try:
-                with zipfile.ZipFile(io.BytesIO(f.read())) as zf:
-                    for member in zf.namelist():
-                        if member.endswith("/") or "__MACOSX" in member:
-                            continue
-                        if member.lower().endswith((".html", ".htm")):
-                            items.append((member, zf.read(member).decode("utf-8", errors="ignore")))
-            except Exception as exc:
-                return jsonify({"ok": False, "error": f"ZIP okunamadi ({name}): {exc}"}), 400
-        elif low.endswith((".html", ".htm")):
-            items.append((name, f.read().decode("utf-8", errors="ignore")))
-
-    if not items:
-        return jsonify({"ok": False, "error": "Gecerli .html/.htm dosyasi bulunamadi."}), 400
-
-    kurallar = kurallari_yukle() if "kurallari_yukle" in globals() else {}
-    results, ok_count = [], 0
-
-    for name, html_text in items:
-        try:
-            tespit = site_id or (_html_site_adi_bul(html_text, "") if "_html_site_adi_bul" in globals() else "")
-            if "kural_ogren" in globals() and tespit not in kurallar:
-                veri = kural_ogren(html_text)
-            elif "sayfalari_oku" in globals():
-                okunan = sayfalari_oku([(name, html_text)])
-                veri = okunan[0][1] if okunan else {}
-            else:
-                veri = {"site": tespit, "karakter": len(html_text)}
-
-            results.append({
-                "dosya": name,
-                "durum": "ok",
-                "tespit_edilen_site": tespit,
-                "veri": veri,
-            })
-            ok_count += 1
-        except Exception as exc:
-            results.append({
-                "dosya": name,
-                "durum": "error",
-                "tespit_edilen_site": site_id,
-                "hata": str(exc),
-                "veri": None,
-            })
-
-    return jsonify({
-        "ok": True,
-        "toplam": len(items),
-        "basarili": ok_count,
-        "hatali": len(items) - ok_count,
-        "sonuclar": results,
-    })
-
-
 @app.route("/api/auth/register", methods=["POST"])
 def api_auth_register():
     body = request.get_json(silent=True) or request.form
     username = (body.get("username") or "").strip()
     password = body.get("password") or ""
     if len(username) < 3 or len(password) < 4:
-        return jsonify({"ok": False, "error": "Kullanici adi en az 3, sifre en az 4 karakter olmali."}), 400
+        return jsonify({"ok": False, "error": "Kullanıcı adı en az 3, şifre en az 4 karakter olmalı."}), 400
     try:
         create_user(username, password)
     except Exception:
-        return jsonify({"ok": False, "error": "Bu kullanici adi zaten kayitli."}), 409
+        return jsonify({"ok": False, "error": "Bu kullanıcı adı zaten kayıtlı."}), 409
     return jsonify({"ok": True, "username": username.lower()})
 
 @app.route("/api/auth/login", methods=["POST"])
@@ -1427,7 +1296,7 @@ def api_auth_login():
     body = request.get_json(silent=True) or request.form
     user = verify_user(body.get("username") or "", body.get("password") or "")
     if not user:
-        return jsonify({"ok": False, "error": "Kullanici adi veya sifre hatali."}), 401
+        return jsonify({"ok": False, "error": "Kullanıcı adı veya şifre hatalı."}), 401
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     return jsonify({"ok": True, "user": user})
@@ -1443,3 +1312,10 @@ def api_auth_me():
     if not uid:
         return jsonify({"authenticated": False, "user": None})
     return jsonify({"authenticated": True, "user": {"id": uid, "username": session.get("username")}})
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
+    print(f"Yüklenen layout sayısı: {len(KURALLAR)}")
+    app.run(host="0.0.0.0", port=port, debug=debug)

@@ -120,6 +120,6 @@ def login_required_api(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
         if not session.get("user_id"):
-            return jsonify({"ok": False, "error": "Kural kaydetmek icin giris yapin."}), 401
+            return jsonify({"ok": False, "error": "Kural kaydetmek için giriş yapın."}), 401
         return fn(*args, **kwargs)
     return wrapper
