@@ -1292,3 +1292,72 @@ if __name__ == "__main__":
 
 
 
+
+
+@app.route("/api/rulelab/otomatik-cikar-toplu", methods=["POST"])
+def api_rulelab_otomatik_cikar_toplu():
+    import io, zipfile
+    from flask import request, jsonify
+
+    site_id = (request.form.get("site_id") or "").strip()
+    files = request.files.getlist("files")
+    if not files or all(not f.filename for f in files):
+        return jsonify({"ok": False, "error": "En az bir HTML veya ZIP dosyasi yukleyin."}), 400
+
+    items = []
+    for f in files:
+        name = f.filename or "isimsiz.html"
+        low = name.lower()
+        if low.endswith(".zip"):
+            try:
+                with zipfile.ZipFile(io.BytesIO(f.read())) as zf:
+                    for member in zf.namelist():
+                        if member.endswith("/") or "__MACOSX" in member:
+                            continue
+                        if member.lower().endswith((".html", ".htm")):
+                            items.append((member, zf.read(member).decode("utf-8", errors="ignore")))
+            except Exception as exc:
+                return jsonify({"ok": False, "error": f"ZIP okunamadi ({name}): {exc}"}), 400
+        elif low.endswith((".html", ".htm")):
+            items.append((name, f.read().decode("utf-8", errors="ignore")))
+
+    if not items:
+        return jsonify({"ok": False, "error": "Gecerli .html/.htm dosyasi bulunamadi."}), 400
+
+    kurallar = kurallari_yukle() if "kurallari_yukle" in globals() else {}
+    results, ok_count = [], 0
+
+    for name, html_text in items:
+        try:
+            tespit = site_id or (_html_site_adi_bul(html_text, "") if "_html_site_adi_bul" in globals() else "")
+            if "kural_ogren" in globals() and tespit not in kurallar:
+                veri = kural_ogren(html_text)
+            elif "sayfalari_oku" in globals():
+                okunan = sayfalari_oku([(name, html_text)])
+                veri = okunan[0][1] if okunan else {}
+            else:
+                veri = {"site": tespit, "karakter": len(html_text)}
+
+            results.append({
+                "dosya": name,
+                "durum": "ok",
+                "tespit_edilen_site": tespit,
+                "veri": veri,
+            })
+            ok_count += 1
+        except Exception as exc:
+            results.append({
+                "dosya": name,
+                "durum": "error",
+                "tespit_edilen_site": site_id,
+                "hata": str(exc),
+                "veri": None,
+            })
+
+    return jsonify({
+        "ok": True,
+        "toplam": len(items),
+        "basarili": ok_count,
+        "hatali": len(items) - ok_count,
+        "sonuclar": results,
+    })
