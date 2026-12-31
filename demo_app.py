@@ -1058,24 +1058,49 @@ def api_rulelab_ozet():
 
 @app.route("/api/rulelab/siteler")
 def api_rulelab_siteler():
-    siteler = {}
-    for anahtar, bilgi in KURALLAR.items():
-        s = bilgi["site"]
-        f1 = bilgi.get("test_f1") if bilgi.get("test_f1") is not None else -1
-        if s not in siteler or f1 > (siteler[s]["en_iyi_f1"] if siteler[s]["en_iyi_f1"] is not None else -1):
-            siteler[s] = {
-                "site": s,
-                "en_iyi_anahtar": anahtar,
-                "otomatik_layout": bilgi.get("layout", "ogrenilen"),
-                "grup": bilgi.get("grup", "ogrenilen"),
-                "kume": bilgi.get("kume", "??renilen (Kullan?c?)"),
-                "en_iyi_f1": bilgi.get("test_f1"),
-                "layout_sayisi": siteler[s]["layout_sayisi"] + 1 if s in siteler else 1,
-            }
-        else:
-            siteler[s]["layout_sayisi"] += 1
-    return jsonify(sorted(siteler.values(), key=lambda x: x["site"]))
+    global_kurallar = kurallari_yukle() if "kurallari_yukle" in globals() else {}
+    global_siteler = sorted(global_kurallar.keys()) if isinstance(global_kurallar, dict) else []
 
+    user_id = session.get("user_id")
+    ozel_kurallar = {}
+    if user_id:
+        try:
+            ozel_kurallar = list_user_rules(user_id)
+        except Exception as exc:
+            print("Ozel kurallar okunamadi:", exc)
+
+    ozel_siteler = [
+        s for s in sorted(ozel_kurallar.keys())
+        if s not in global_kurallar
+    ]
+
+    items = [{"site": s, "scope": "global", "label": s} for s in global_siteler] + [
+        {"site": s, "scope": "private", "label": f"{s} (Ozel)"} for s in ozel_siteler
+    ]
+
+    return jsonify({
+        "ok": True,
+        "authenticated": bool(user_id),
+        "user": {"id": user_id, "username": session.get("username")} if user_id else None,
+        "siteler": [x["site"] for x in items],
+        "items": items,
+    })
+
+@app.route("/api/rulelab/otomatik-cikar", methods=["POST"])
+
+def _user_can_access_site(site: str) -> bool:
+    if not site:
+        return True
+    global_kurallar = kurallari_yukle() if "kurallari_yukle" in globals() else {}
+    if isinstance(global_kurallar, dict) and site in global_kurallar:
+        return True
+    uid = session.get("user_id")
+    if not uid:
+        return False
+    try:
+        return site in list_user_rules(uid)
+    except Exception:
+        return False
 
 @app.route("/api/rulelab/otomatik-cikar", methods=["POST"])
 def api_rulelab_otomatik_cikar():
